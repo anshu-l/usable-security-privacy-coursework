@@ -1,0 +1,35 @@
+{
+  "cli": { "version": ">= 16.0.0", "appVersionSource": "local" },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "APP_VARIANT": "development",
+        "PXP_VM_HOST": "192.168.43.10",
+        "EXPO_PUBLIC_API_BASE_URL": "https://192.168.43.10",
+        "EXPO_PUBLIC_EMAIL_DOMAIN": "iiitd.ac.in"
+      }
+    },
+    "preview": {
+      "distribution": "internal",
+      "android": { "buildType": "apk" },
+      "env": {
+        "APP_VARIANT": "preview",
+        "PXP_VM_HOST": "192.168.43.10",
+        "EXPO_PUBLIC_API_BASE_URL": "https://192.168.43.10",
+        "EXPO_PUBLIC_EMAIL_DOMAIN": "iiitd.ac.in"
+      }
+    },
+    "production": {
+      "android": { "buildType": "app-bundle" },
+      "env": {
+        "APP_VARIANT": "production",
+        "PXP_VM_HOST": "192.168.43.10",
+        "EXPO_PUBLIC_API_BASE_URL": "https://192.168.43.10",
+        "EXPO_PUBLIC_EMAIL_DOMAIN": "iiitd.ac.in"
+      }
+    }
+  }
+}

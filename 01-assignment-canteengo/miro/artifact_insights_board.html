@@ -1,0 +1,404 @@
+<title>CanteenGo Insight Board</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#14181c; --ink-muted:#565f66; --line:#d8dad5;
+  --accent:#2a3d66; --accent-soft:#e4e9f2; --amber:#a8671c;
+  --green:#2e6b2e; --red:#a13d2f;
+  --board:#eceee9; --board-line:#d3d6cf;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181c; --surface:#1d2126; --ink:#eceef0; --ink-muted:#9aa3ab; --line:#33383e;
+    --accent:#8fa8dd; --accent-soft:#232c3e; --amber:#d99a4e;
+    --green:#7fbf7f; --red:#d98a7c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181c; --surface:#1d2126; --ink:#eceef0; --ink-muted:#9aa3ab; --line:#33383e;
+  --accent:#8fa8dd; --accent-soft:#232c3e; --amber:#d99a4e;
+  --green:#7fbf7f; --red:#d98a7c;
+}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",Arial,sans-serif;margin:0;padding-block:40px;}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:34px;}
+
+.masthead{display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:20px;}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(28px,4vw,40px);margin:0;text-wrap:balance;}
+.sub{color:var(--ink-muted);font-size:15px;max-width:76ch;line-height:1.55;margin:0;}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-muted);}
+.meta-chip{border:1px solid var(--line);border-radius:3px;padding:3px 9px;background:var(--surface);}
+.meta-chip.real{border-color:var(--green);color:var(--green);}
+
+.frame{display:flex;flex-direction:column;gap:4px;}
+.frame-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;}
+.frame-num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);}
+.frame-title{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:21px;margin:0;}
+.frame-desc{font-size:13px;color:var(--ink-muted);max-width:86ch;margin:2px 0 12px;line-height:1.5;}
+
+.board{
+  background:
+    linear-gradient(var(--board-line) 1px, transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg, var(--board-line) 1px, transparent 1px) 0 0/28px 28px,
+    var(--board);
+  border:1px solid var(--line);
+  border-radius:8px;
+  padding:26px;
+}
+
+.sticky{
+  font-family:"IBM Plex Sans",Arial,sans-serif;
+  color:#2a2a26;
+  border-radius:2px;
+  padding:12px 13px;
+  font-size:13px;
+  line-height:1.42;
+  box-shadow:0 3px 7px rgba(0,0,0,.18), 0 1px 2px rgba(0,0,0,.12);
+  position:relative;
+}
+.sticky b{display:block;font-weight:700;margin-bottom:4px;font-size:12.5px;}
+.sticky .tag{font-family:"IBM Plex Mono",monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em;opacity:.7;display:block;margin-top:7px;}
+.sticky.yellow{background:#fbe98a;} .sticky.pink{background:#f8c7c0;} .sticky.blue{background:#bfd9f7;}
+.sticky.green{background:#c3e6bd;} .sticky.lavender{background:#dcc9f2;} .sticky.orange{background:#f7cd9a;}
+.r1{transform:rotate(-1.4deg);} .r2{transform:rotate(1.6deg);} .r3{transform:rotate(-0.6deg);}
+.r4{transform:rotate(1deg);} .r5{transform:rotate(-2deg);} .r6{transform:rotate(0.4deg);}
+
+.grid-notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px;}
+
+.persona-card{background:#bfd9f7;border-radius:3px;padding:12px 13px;box-shadow:0 3px 7px rgba(0,0,0,.16);color:#152741;}
+.persona-card .pname{font-weight:700;font-size:13.5px;}
+.persona-card .prole{font-size:11.5px;opacity:.85;margin-bottom:6px;}
+.persona-card .ptrait{font-size:12px;line-height:1.4;}
+.sus-pill{display:inline-block;margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;background:rgba(255,255,255,.6);border-radius:10px;padding:2px 8px;}
+
+.chart-card{background:#fbfbf9;border-radius:6px;padding:20px 18px 12px;color:#1d1d1a;}
+.chart-card svg text{fill:#1d1d1a;font-family:"IBM Plex Sans",Arial,sans-serif;}
+.chart-legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:#4a4a44;margin-top:8px;}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;}
+
+.cluster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;}
+.cluster{background:rgba(255,255,255,.35);border:1px dashed var(--board-line);border-radius:8px;padding:14px;}
+.cluster-title{font-family:"IBM Plex Mono",monospace;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);background:var(--surface);display:inline-block;padding:3px 8px;border-radius:3px;margin-bottom:10px;border:1px solid var(--line);}
+.cluster .sticky{margin-bottom:10px;}
+.cluster .sticky:last-child{margin-bottom:0;}
+.cluster-count{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink-muted);display:block;margin-bottom:8px;}
+
+.swot{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.swot-quad{border-radius:8px;padding:16px;}
+.swot-quad h3{margin:0 0 10px;font-family:"Source Serif 4",Georgia,serif;font-size:16px;}
+.swot-quad ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.5;}
+.swot-quad li{margin-bottom:7px;}
+.swot-s{background:#fbe98a;color:#3a3103;}
+.swot-w{background:#f8c7c0;color:#4a1810;}
+.swot-o{background:#bfd9f7;color:#15304f;}
+.swot-t{background:#dcc9f2;color:#33184d;}
+
+.matrix-wrap{background:#fbfbf9;border-radius:6px;padding:20px 18px;color:#1d1d1a;}
+.matrix-wrap svg text{fill:#1d1d1a;font-family:"IBM Plex Sans",Arial,sans-serif;}
+
+.insight-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+.insight-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:14px;}
+.insight-card .inum{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-size:11px;}
+.insight-card h4{margin:4px 0 6px;font-size:14px;font-family:"Source Serif 4",Georgia,serif;}
+.insight-card p{margin:0;font-size:12.5px;color:var(--ink-muted);line-height:1.5;}
+
+.change-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.change-card{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:4px;padding:13px 15px;}
+.change-card .said{font-size:12.5px;font-style:italic;color:var(--ink);line-height:1.45;}
+.change-card .who{font-family:"IBM Plex Mono",monospace;font-size:10px;color:var(--ink-muted);margin:4px 0 8px;display:block;}
+.change-card .built{font-size:12.5px;color:var(--ink);border-top:1px dashed var(--line);padding-top:8px;}
+.change-card .built b{color:var(--green);}
+
+footer{font-size:12px;color:var(--ink-muted);border-top:1px solid var(--line);padding-top:16px;line-height:1.6;}
+code{font-family:"IBM Plex Mono",monospace;font-size:12px;}
+
+@media (max-width:700px){ .swot{grid-template-columns:1fr;} }
+</style>
+
+<div class="wrap">
+  <div class="masthead">
+    <span class="eyebrow">CanteenGo · Usability Study — Visual Insight Board</span>
+    <h1>Research insight board</h1>
+    <p class="sub">A Miro-style compilation of findings from seven real participant sessions on 15 September 2026 — who they were, where the friction actually was, what they said, and what changed in the prototype as a result. Every card traces to a specific participant, task or statistic in <code>research/03_quantitative_analysis.md</code> and <code>research/04_qualitative_analysis.md</code>, and is structured so it can be copied straight onto sticky notes in a real Miro board.</p>
+    <div class="meta-row">
+      <span class="meta-chip real">7 real participants</span>
+      <span class="meta-chip">6 themes</span>
+      <span class="meta-chip">SUS mean 85.4 (SD 12.5)</span>
+      <span class="meta-chip real">17 prototype changes</span>
+    </div>
+  </div>
+
+  <!-- FRAME 1 -->
+  <div class="frame">
+    <div class="frame-head"><span class="frame-num">01</span><h2 class="frame-title">Who we actually talked to</h2></div>
+    <p class="frame-desc">Seven undergraduates recruited from the researcher's campus peer group. Note how similar they are — that homogeneity is the study's biggest limitation and the reason the high scores are treated as a ceiling rather than a verdict.</p>
+    <div class="board">
+      <div class="grid-notes">
+        <div class="persona-card"><div class="pname">P1</div><div class="prole">22 · 4th-yr UG · daily visitor</div><div class="ptrait">Brief, low-engagement answers. The only person who found order tracking confusing — useful counter-evidence.</div><span class="sus-pill">SUS 62.5</span></div>
+        <div class="persona-card"><div class="pname">P2</div><div class="prole">19 · 2nd-yr UG · 8+ visits/wk</div><div class="ptrait">Sharpest critic of the sold-out problem; identified both the defect and its fix. Only person to raise location tracking.</div><span class="sus-pill">SUS 82.5</span></div>
+        <div class="persona-card"><div class="pname">P3</div><div class="prole">21 · 4th-yr UG · 12 visits/wk</div><div class="ptrait">Heaviest user; the only cash-preferrer — and still rated it 97.5. Bluntest on the disabled-button problem.</div><span class="sus-pill">SUS 97.5</span></div>
+        <div class="persona-card"><div class="pname">P4</div><div class="prole">21 · 4th-yr UG · 10 visits/wk</div><div class="ptrait">Gave the only perfect score and still produced two actionable defects. Wants clearer icons and a notify-me.</div><span class="sus-pill">SUS 100</span></div>
+        <div class="persona-card"><div class="pname">P5</div><div class="prole">20 · 3rd-yr UG · 6 visits/wk</div><div class="ptrait">Rated finding privacy settings 3/5 — joint lowest of any task. Asked for settings in the bottom nav (they were already there).</div><span class="sus-pill">SUS 80</span></div>
+        <div class="persona-card"><div class="pname">P6</div><div class="prole">22 · 4th-yr UG (ECE) · 5 visits/wk</div><div class="ptrait">Frames the problem as collection, not queueing: noisy counters. Asked for Payment &amp; Security at the top of Profile.</div><span class="sus-pill">SUS 90</span></div>
+        <div class="persona-card"><div class="pname">P7</div><div class="prole">22 · 4th-yr UG · 7 visits/wk</div><div class="ptrait">Gave the lowest ease rating in the study (3/5 on sold-out). Wants prep times before adding to cart.</div><span class="sus-pill">SUS 85</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAME 2 -->
+  <div class="frame">
+    <div class="frame-head"><span class="frame-num">02</span><h2 class="frame-title">Where the friction actually is</h2></div>
+    <p class="frame-desc">Mean ease rating per task (1–5, as rated by participants) with total error counts. Everyone completed every task, so outcome alone separates nothing — ease and errors are what expose the two weak points. T3 and T6 are worst on both at once.</p>
+    <div class="board">
+      <div class="chart-card">
+        <svg viewBox="0 0 900 330" role="img" aria-label="Bar chart of mean ease rating per task on a 1 to 5 scale with error counts. T1 find veg item 4.86 with 3 errors, T2 add to cart 5.00 with 0 errors, T3 sold-out recovery 4.14 with 6 errors, T4 checkout 4.71 with 0 errors, T5 track order 4.71 with 4 errors, T6 find privacy controls 4.00 with 5 errors. T3 and T6 are the lowest rated and among the highest error counts.">
+          <line x1="215" y1="20" x2="215" y2="290" stroke="#8a8a80" stroke-width="1"></line>
+          <line x1="215" y1="290" x2="860" y2="290" stroke="#8a8a80" stroke-width="1"></line>
+          <text x="215" y="308" font-size="11" text-anchor="middle" fill="#6a6a60">1</text>
+          <text x="376" y="308" font-size="11" text-anchor="middle" fill="#6a6a60">2</text>
+          <text x="537" y="308" font-size="11" text-anchor="middle" fill="#6a6a60">3</text>
+          <text x="698" y="308" font-size="11" text-anchor="middle" fill="#6a6a60">4</text>
+          <text x="859" y="308" font-size="11" text-anchor="middle" fill="#6a6a60">5</text>
+          <text x="537" y="325" font-size="11" text-anchor="middle" fill="#6a6a60">Mean ease rating (1 = very difficult, 5 = very easy)</text>
+
+          <line x1="376" y1="20" x2="376" y2="290" stroke="#e2e2d8"></line>
+          <line x1="537" y1="20" x2="537" y2="290" stroke="#e2e2d8"></line>
+          <line x1="698" y1="20" x2="698" y2="290" stroke="#e2e2d8"></line>
+
+          <!-- x = 215 + (val-1)*161 -->
+          <text x="205" y="41" font-size="12.5" text-anchor="end">T1 Find veg item</text>
+          <rect x="215" y="28" width="621" height="20" fill="#7a9ac4"></rect>
+          <text x="846" y="43" font-size="11.5" text-anchor="start" font-weight="600">4.86</text>
+          <text x="205" y="56" font-size="10" text-anchor="end" fill="#6a6a60">3 errors</text>
+
+          <text x="205" y="86" font-size="12.5" text-anchor="end">T2 Add to cart</text>
+          <rect x="215" y="73" width="644" height="20" fill="#2e6b2e"></rect>
+          <text x="846" y="88" font-size="11.5" text-anchor="start" font-weight="600" fill="#fff">5.00</text>
+          <text x="205" y="101" font-size="10" text-anchor="end" fill="#2e6b2e">0 errors — best task</text>
+
+          <text x="205" y="131" font-size="12.5" text-anchor="end" font-weight="700">T3 Sold-out recovery</text>
+          <rect x="215" y="118" width="506" height="20" fill="#a13d2f"></rect>
+          <text x="731" y="133" font-size="11.5" text-anchor="start" font-weight="600">4.14</text>
+          <text x="205" y="146" font-size="10" text-anchor="end" fill="#a13d2f" font-weight="600">6 errors — most in study</text>
+
+          <text x="205" y="176" font-size="12.5" text-anchor="end">T4 Checkout + pay</text>
+          <rect x="215" y="163" width="597" height="20" fill="#7a9ac4"></rect>
+          <text x="822" y="178" font-size="11.5" text-anchor="start" font-weight="600">4.71</text>
+          <text x="205" y="191" font-size="10" text-anchor="end" fill="#6a6a60">0 errors</text>
+
+          <text x="205" y="221" font-size="12.5" text-anchor="end">T5 Track order</text>
+          <rect x="215" y="208" width="597" height="20" fill="#7a9ac4"></rect>
+          <text x="822" y="223" font-size="11.5" text-anchor="start" font-weight="600">4.71</text>
+          <text x="205" y="236" font-size="10" text-anchor="end" fill="#6a6a60">4 errors (2 each from P1 and P2)</text>
+
+          <text x="205" y="266" font-size="12.5" text-anchor="end" font-weight="700">T6 Find privacy controls</text>
+          <rect x="215" y="253" width="483" height="20" fill="#a13d2f"></rect>
+          <text x="708" y="268" font-size="11.5" text-anchor="start" font-weight="600">4.00</text>
+          <text x="205" y="281" font-size="10" text-anchor="end" fill="#a13d2f" font-weight="600">5 errors · slowest task (33.1s)</text>
+        </svg>
+        <div class="chart-legend">
+          <span><span class="legend-dot" style="background:#2e6b2e;"></span>Strongest task</span>
+          <span><span class="legend-dot" style="background:#7a9ac4;"></span>No action needed</span>
+          <span><span class="legend-dot" style="background:#a13d2f;"></span>Redesigned in v2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAME 3 -->
+  <div class="frame">
+    <div class="frame-head"><span class="frame-num">03</span><h2 class="frame-title">Affinity map — what they said, clustered</h2></div>
+    <p class="frame-desc">Verbatim quotes from task notes and debrief answers, grouped into the six themes. Cluster size is itself the finding: availability and data questions dominate.</p>
+    <div class="board">
+      <div class="cluster-grid">
+        <div class="cluster">
+          <span class="cluster-title">Theme 1 · Unavailability</span>
+          <span class="cluster-count">6 of 7 participants</span>
+          <div class="sticky pink r1"><b>P2</b>"Discovering an item was sold out only after clicking into its detailed view."</div>
+          <div class="sticky pink r2"><b>P6</b>"The item card was still clickable even though the action button inside was disabled."</div>
+          <div class="sticky pink r3"><b>P3</b>"Greyed out chole bhature should give a feel that it is not available."</div>
+          <div class="sticky pink r1"><b>P7</b>"No popup explanation or restock timer appeared when tapping the unavailable item."</div>
+        </div>
+        <div class="cluster">
+          <span class="cluster-title">Theme 2 · Data questions</span>
+          <span class="cluster-count">7 of 7 participants · C5 = 3.43, lowest item</span>
+          <div class="sticky orange r2"><b>P6</b>"A clear statement on how long order records and payment tokens are stored on the server."</div>
+          <div class="sticky orange r1"><b>P3</b>"Whether order histories are visible to canteen staff or strictly kept private to the account holder."</div>
+          <div class="sticky orange r3"><b>P5</b>"Whether student phone numbers and purchase histories are shared with individual canteen vendor staff."</div>
+          <div class="sticky orange r2"><b>P1</b>What would earn his trust: "That don't track my spending habits."</div>
+        </div>
+        <div class="cluster">
+          <span class="cluster-title">Theme 3 · Conditional trust</span>
+          <span class="cluster-count">7 of 7 · every "yes" had a condition</span>
+          <div class="sticky lavender r1"><b>P6</b>"Yes, because standard UPI app-switch flows do not require storing permanent card numbers."</div>
+          <div class="sticky lavender r3"><b>P7</b>"Integration with the standard institute SSO portal and direct bank UPI redirects with no card auto-saving."</div>
+          <div class="sticky lavender r2"><b>P3</b>"Yes/may be, because Campus Wallet limits exposure by keeping balances capped."</div>
+          <div class="sticky lavender r1"><b>The data</b>6 of 7 prefer UPI. 1 prefers cash. <b>0 preferred the wallet the prototype defaulted to.</b></div>
+        </div>
+        <div class="cluster">
+          <span class="cluster-title">Theme 4 · Finding the controls</span>
+          <span class="cluster-count">6 of 7 · T6 slowest task in study</span>
+          <div class="sticky pink r2"><b>P3</b>"Looked inside 'Order History' initially before checking the main Profile tab."</div>
+          <div class="sticky pink r1"><b>P6</b>"Reorganize the profile tab so that 'Payment Methods &amp; Security' sits at the top of the menu."</div>
+          <div class="sticky pink r3"><b>P5</b>"Navigating through settings to find saved payment details took longer than expected."</div>
+          <div class="sticky pink r2"><b>P4</b>"The icon … looked like a generic archive box rather than a direct trash/delete action."</div>
+        </div>
+        <div class="cluster">
+          <span class="cluster-title">Theme 5 · Waiting &amp; prep time</span>
+          <span class="cluster-count">7 of 7 motivation · C4 = 4.71, highest item</span>
+          <div class="sticky green r1"><b>P6</b>"Crowded pick-up counters where people shout token numbers over background noise."</div>
+          <div class="sticky orange r2"><b>P7</b>"The inability to see estimated preparation times for individual items prior to placing them in the cart."</div>
+          <div class="sticky green r3"><b>P4</b>Liked most: "the high-visibility token card on the confirmation screen."</div>
+          <div class="sticky pink r1"><b>P1</b>Counter-evidence: found tracking "a bit confusing to navigate" — 2 errors, 60s.</div>
+        </div>
+        <div class="cluster">
+          <span class="cluster-title">Theme 6 · Imported expectations</span>
+          <span class="cluster-count">5 of 7 · all are Swiggy/Zomato users</span>
+          <div class="sticky blue r2"><b>P3</b>"The price filter slider … skipped from ₹50 directly to ₹75 on the first drag." — the prototype has no slider.</div>
+          <div class="sticky blue r1"><b>P4</b>"Micro-interactions and haptic feedback were clear." — the prototype has neither.</div>
+          <div class="sticky blue r3"><b>Interpretation</b>Not noise: a consistent expectation the product fails to meet is a design finding (Jakob's Law).</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAME 4 -->
+  <div class="frame">
+    <div class="frame-head"><span class="frame-num">04</span><h2 class="frame-title">What already works — protect these</h2></div>
+    <p class="frame-desc">Being evidence-led means leaving strong things alone. These held across the sample and were deliberately not touched in v2.</p>
+    <div class="board">
+      <div class="grid-notes">
+        <div class="sticky green r1"><b>Cart interaction</b>Perfect 5.00/5 ease, zero errors, 12s median. The best-performing element in the study.<span class="tag">7 / 7 participants</span></div>
+        <div class="sticky green r2"><b>Token &amp; live tracker</b>Highest-rated item (C4 4.71) and fastest median task (11s). Named as "liked most" by five participants.<span class="tag">6 / 7 participants</span></div>
+        <div class="sticky green r3"><b>Confirm-before-pay</b>P4 cited "the explicit confirmation dialogs" as a reason the app felt reliable. Kept — and only at payment.<span class="tag">Validated by P4</span></div>
+        <div class="sticky green r4"><b>Concept clarity</b>Nobody asked what the app was for, or why it exists. 100% task completion, zero failures.<span class="tag">7 / 7 participants</span></div>
+        <div class="sticky green r5"><b>Filter &amp; sort</b>"None. Sort option made it immediate." — works well once found.<span class="tag">P6, P2, P4</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAME 5 -->
+  <div class="frame">
+    <div class="frame-head"><span class="frame-num">05</span><h2 class="frame-title">SWOT</h2></div>
+    <p class="frame-desc">Synthesised from the task data, the survey items and the debrief answers.</p>
+    <div class="swot">
+      <div class="swot-quad swot-s"><h3>Strengths</h3><ul>
+        <li>100% task completion, zero failures, SUS 85.4 — roughly 17 points above the published benchmark.</li>
+        <li>The token and live tracker directly answer the queue-and-noise frustration all seven named.</li>
+        <li>Cart interaction is flawless: 5.00/5 ease, zero errors.</li>
+        <li>The confirm-before-pay dialog actively builds trust rather than annoying people.</li>
+      </ul></div>
+      <div class="swot-quad swot-w"><h3>Weaknesses</h3><ul>
+        <li>Unavailability was the worst task: most errors in the study, no explanation, no way out.</li>
+        <li>Nobody could say what the app retains or who else sees it — the lowest-rated item, and no one scored it 5.</li>
+        <li>Account and privacy controls were the slowest thing to find in the entire study.</li>
+        <li>The default payment method was one that <em>no</em> participant prefers.</li>
+      </ul></div>
+      <div class="swot-quad swot-o"><h3>Opportunities</h3><ul>
+        <li>7.9 canteen visits/week means small fixes compound into daily value fast.</li>
+        <li>Retention and vendor-visibility statements are pure copy — the cheapest high-impact fix available.</li>
+        <li>Institute SSO + UPI redirect satisfies every trust condition participants named, and removes credential storage entirely.</li>
+        <li>Prep-time estimates before ordering turn the tracker's value upstream, into the decision itself.</li>
+      </ul></div>
+      <div class="swot-quad swot-t"><h3>Threats</h3><ul>
+        <li>The sample is seven app-fluent undergraduates from one peer group — the high scores may be a ceiling effect, not a verdict.</li>
+        <li>No staff, first-time users or participants with accessibility needs were tested, so nothing is known about them.</li>
+        <li>Self-reported timings and self-classified errors limit how far the behavioural data can be pushed.</li>
+        <li>Participants expect Swiggy/Zomato conventions; falling short of them reads as the app being broken.</li>
+      </ul></div>
+    </div>
+  </div>
+
+  <!-- FRAME 6 -->
+  <div class="frame">
+    <div class="frame-head"><span class="frame-num">06</span><h2 class="frame-title">Priority matrix — impact vs effort</h2></div>
+    <p class="frame-desc">Where each recommendation landed. Everything in the "quick wins" and "major projects" quadrants below has now been built into prototype v2; the two hollow markers are deferred to the next round.</p>
+    <div class="board">
+      <div class="matrix-wrap">
+        <svg viewBox="0 0 760 520" role="img" aria-label="Impact versus effort matrix. Data transparency copy is high impact and low effort. Profile reordering is medium-high impact and low effort. Sold-out redesign is highest impact and medium effort. Payment rail change to UPI plus SSO is high impact and medium effort. Prep time upstream is medium impact and low-medium effort. Max-price filter chips are low-medium impact and low effort. Deferred: order cancel window and live stall busy-ness.">
+          <line x1="90" y1="30" x2="90" y2="460" stroke="#8a8a80" stroke-width="1"></line>
+          <line x1="90" y1="460" x2="720" y2="460" stroke="#8a8a80" stroke-width="1"></line>
+          <line x1="405" y1="30" x2="405" y2="460" stroke="#d9d9cf" stroke-width="1" stroke-dasharray="4 4"></line>
+          <line x1="90" y1="245" x2="720" y2="245" stroke="#d9d9cf" stroke-width="1" stroke-dasharray="4 4"></line>
+
+          <text x="8" y="250" font-size="12" text-anchor="middle" transform="rotate(-90 8 250)">Impact →</text>
+          <text x="405" y="492" font-size="12" text-anchor="middle">Effort →</text>
+          <text x="150" y="52" font-size="12" fill="#2e6b2e" font-weight="600">Quick wins</text>
+          <text x="700" y="52" font-size="12" fill="#a8671c" font-weight="600" text-anchor="end">Major projects</text>
+          <text x="150" y="450" font-size="12" fill="#6a6a60">Fill-ins</text>
+          <text x="700" y="450" font-size="12" fill="#a13d2f" font-weight="600" text-anchor="end">Reconsider</text>
+
+          <circle cx="200" cy="80" r="9" fill="#a8671c"></circle>
+          <text x="215" y="76" font-size="12.5" font-weight="600">Data retention &amp; visibility copy</text>
+          <text x="215" y="92" font-size="10.5" fill="#6a6a60">low effort, high impact · 7 of 7 asked</text>
+
+          <circle cx="205" cy="150" r="9" fill="#a8671c"></circle>
+          <text x="220" y="146" font-size="12.5">Reorder Profile menu + icons</text>
+          <text x="220" y="162" font-size="10.5" fill="#6a6a60">low effort, med-high impact · T6 slowest</text>
+
+          <circle cx="430" cy="60" r="11" fill="#a13d2f"></circle>
+          <text x="448" y="56" font-size="12.5" font-weight="600">Sold-out redesign (grid, notify, alternatives)</text>
+          <text x="448" y="72" font-size="10.5" fill="#6a6a60">medium effort, highest impact · 6 of 7</text>
+
+          <circle cx="455" cy="128" r="10" fill="#a13d2f"></circle>
+          <text x="472" y="124" font-size="12.5">UPI default + Campus SSO</text>
+          <text x="472" y="140" font-size="10.5" fill="#6a6a60">medium effort, high impact · 0 of 7 chose wallet</text>
+
+          <circle cx="330" cy="215" r="9" fill="#2a3d66"></circle>
+          <text x="345" y="211" font-size="12.5">Prep time before ordering</text>
+          <text x="345" y="227" font-size="10.5" fill="#6a6a60">low-med effort, medium impact · 3 of 7</text>
+
+          <circle cx="185" cy="330" r="8" fill="#2a3d66"></circle>
+          <text x="200" y="326" font-size="12.5">Max-price filter chips</text>
+          <text x="200" y="342" font-size="10.5" fill="#6a6a60">low effort, low-med impact · 2 of 7</text>
+
+          <circle cx="330" cy="390" r="8" fill="none" stroke="#6a6a60" stroke-width="2" stroke-dasharray="3 2"></circle>
+          <text x="345" y="386" font-size="12.5" fill="#4a4a44">Order-cancel window (deferred)</text>
+          <text x="345" y="402" font-size="10.5" fill="#6a6a60">flagged by C3 = 3.71, no quote — validate first</text>
+
+          <circle cx="545" cy="300" r="8" fill="none" stroke="#6a6a60" stroke-width="2" stroke-dasharray="3 2"></circle>
+          <text x="560" y="296" font-size="12.5" fill="#4a4a44">Live stall busy-ness (deferred)</text>
+          <text x="560" y="312" font-size="10.5" fill="#6a6a60">raised by P4 only</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- FRAME 7 -->
+  <div class="frame">
+    <div class="frame-head"><span class="frame-num">07</span><h2 class="frame-title">They said → we built</h2></div>
+    <p class="frame-desc">The point of the study. Each card pairs a participant's own words with the change now in prototype v2 — the full 17-row table is in <code>prototype/README.md</code>.</p>
+    <div class="change-grid">
+      <div class="change-card"><div class="said">"Display 'Sold Out' overlays directly on the stall menu grid so users don't open unavailable items."</div><span class="who">— P2</span><div class="built"><b>Built:</b> SOLD OUT ribbon with an icon on every grid card, visible before any tap.</div></div>
+      <div class="change-card"><div class="said">"Add a 'Notify Me When Restocked' button on sold-out item cards."</div><span class="who">— P4</span><div class="built"><b>Built:</b> working notify-me toggle plus suggested in-stock alternatives from the same stall.</div></div>
+      <div class="change-card"><div class="said">"Include a quick toggle on the main home screen to hide sold-out items entirely."</div><span class="who">— P7</span><div class="built"><b>Built:</b> "Hide sold-out items" checkbox in the filter panel.</div></div>
+      <div class="change-card"><div class="said">"A clear statement on how long order records and payment tokens are stored on the server."</div><span class="who">— P6</span><div class="built"><b>Built:</b> privacy screen states 90-day retention, and that history is not carried between semesters.</div></div>
+      <div class="change-card"><div class="said">"Whether order histories are visible to canteen staff or strictly kept private."</div><span class="who">— P3</span><div class="built"><b>Built:</b> screen now states the stall sees only token, items and pickup time — not your name, phone or other orders.</div></div>
+      <div class="change-card"><div class="said">"Reorganize the profile tab so that 'Payment Methods &amp; Security' sits at the top of the menu."</div><span class="who">— P6</span><div class="built"><b>Built:</b> Payment &amp; Security and Data &amp; Privacy are now the first two rows, with icons and descriptions.</div></div>
+      <div class="change-card"><div class="said">Three participants checked "Order History" first when hunting for privacy controls.</div><span class="who">— P2, P3, P7</span><div class="built"><b>Built:</b> a privacy link now sits inside Order History, meeting users where they actually look.</div></div>
+      <div class="change-card"><div class="said">"The inability to see estimated preparation times for individual items prior to placing them in the cart."</div><span class="who">— P7</span><div class="built"><b>Built:</b> prep-time estimates on every item card, detail view, cart line and checkout.</div></div>
+      <div class="change-card"><div class="said">"Crowded pick-up counters where people shout token numbers over background noise."</div><span class="who">— P6</span><div class="built"><b>Built:</b> a full-width "READY — collect at Counter N" banner, plus copy promising an alert.</div></div>
+      <div class="change-card"><div class="said">"The price filter slider … skipped from ₹50 directly to ₹75 on the first drag."</div><span class="who">— P3</span><div class="built"><b>Built:</b> discrete max-price chips instead of a slider — they cannot skip a value.</div></div>
+      <div class="change-card"><div class="said">6 of 7 prefer UPI. 1 prefers cash. <b>0 prefer Campus Wallet</b> — which the prototype defaulted to.</div><span class="who">— pre-study questionnaire (D6)</span><div class="built"><b>Built:</b> UPI is now first and pre-selected; Campus SSO added as the primary login path.</div></div>
+      <div class="change-card"><div class="said">"Wallet balance was not shown upfront until the payment method was selected."</div><span class="who">— P2</span><div class="built"><b>Built:</b> balance and "covers this order" shown without selecting, plus an explicit deduction receipt.</div></div>
+    </div>
+  </div>
+
+  <!-- FRAME 8 -->
+  <div class="frame">
+    <div class="frame-head"><span class="frame-num">08</span><h2 class="frame-title">Key insights</h2></div>
+    <div class="insight-grid">
+      <div class="insight-card"><span class="inum">INSIGHT 01</span><h4>The friction moved off the happy path</h4><p>100% completion and SUS 85.4 mean "can they use it" is answered. What failed was recovering from unavailability and understanding what is kept — both outside the core flow.</p></div>
+      <div class="insight-card"><span class="inum">INSIGHT 02</span><h4>Unavailability is a flow state, not an edge case</h4><p>The most convergent finding in the study, and the only one where four participants each designed a different fix unprompted.</p></div>
+      <div class="insight-card"><span class="inum">INSIGHT 03</span><h4>A correct privacy screen answering the wrong question buys no trust</h4><p>All four asks — retention, who sees it, location, profiling — were answerable with copy. None needed a feature.</p></div>
+      <div class="insight-card"><span class="inum">INSIGHT 04</span><h4>Trust is architectural, not decorative</h4><p>Every condition was about where the credential lives. The trustworthy design is the one never in a position to lose the secret.</p></div>
+      <div class="insight-card"><span class="inum">INSIGHT 05</span><h4>Only the questionnaire caught the wrong default</h4><p>Nobody preferred the wallet the prototype defaulted to. Task observation missed it entirely — the script <em>told</em> them to use it.</p></div>
+      <div class="insight-card"><span class="inum">INSIGHT 06</span><h4>A high SUS with a uniform sample is a ceiling, not a verdict</h4><p>Seven app-fluent undergraduates from one peer group. The findings that survive are the ones that appeared <em>despite</em> an expert sample.</p></div>
+    </div>
+  </div>
+
+  <footer>
+    Sticky-note colours follow a consistent convention: pink = friction, orange = data/trust gap, lavender = trust conditions, blue = people/expectations, green = validated strength. Copy any frame's cards straight into Miro (or FigJam / draw.io) using the same grouping. Full mapping back to source data: <code>research/04_qualitative_analysis.md</code> and §9 of the Usability Study Report.
+  </footer>
+</div>

@@ -1,0 +1,15 @@
+# Extends the default rules. The generic-api-key rule fires on test fixtures:
+# `keyId: 'KEY_...'` is a public identifier, and spec/vectors holds the public
+# RFC 8032 test seed. Only these paths are allowlisted; every other file is scanned.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "public test fixtures, golden vectors and PRD examples"
+paths = [
+  '''app/__tests__/.*''',
+  '''server/tests/.*''',
+  '''spec/vectors/.*''',
+  '''packages/proto/scripts/gen-vectors\.ts''',
+  '''docs/PRD\.md''',
+]

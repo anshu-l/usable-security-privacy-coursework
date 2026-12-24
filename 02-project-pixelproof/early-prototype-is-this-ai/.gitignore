@@ -1,0 +1,28 @@
+# Dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Model files are large and downloaded from Colab (see docs/MODELS.md)
+public/models/*
+!public/models/.gitkeep
+
+# Runtime files copied (and hash-checked) from node_modules at build time
+public/ort/
+public/c2pa/
+
+# Researcher's local study packs (may contain images). Only the sample pack is tracked.
+study-packs/*
+!study-packs/sample/
+
+# Local course material and personal test images (never commit)
+/course work\ /
+/test-images/
+/eval-images/
+
+# OS / editor noise
+.DS_Store
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,34 @@
+{
+  "description": "Ed25519 (RFC 8032) vectors over the PixelProof canonical messages.",
+  "seed_hex": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+  "public_key_b64": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+  "public_key_hex": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+  "cases": [
+    {
+      "name": "reg",
+      "message": "PXP1-REG\n808eabce95ad39ee0e58f13bba1ba861571bf729f9f99ce334f331fe0d335c03\n11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+      "signature_b64": "5tHQa178M7+sfNKNTDh3mnb/EY79q1/OJ/c7cNZMKpbGUL/ytwycLJW+c2k911ZjqqX6CbxNUXtWCW62+C7ACA=="
+    },
+    {
+      "name": "req_patch_me",
+      "message": "PXP1-REQ\nPATCH\n/v1/creators/me\n\n1792321327\nAAECAwQFBgcICQoLDA0ODw\n407e99bbd9b80cf4a4d346645079420493b4016efc3a66a92cc3116c5196b02e",
+      "signature_b64": "ioe/soJT0Qa4g76cnNT+DfF8BK5qEvrhof1J4H4sjVG9DHKTEOwzarN2iW8PXRL0V3ZOGqD+v217Ydq68NtHBA==",
+      "body": "{\"display_mode\":\"named\",\"display_name\":\"Kabir Mehta\"}"
+    },
+    {
+      "name": "req_list_records",
+      "message": "PXP1-REQ\nGET\n/v1/records\ncursor=abc%20d&limit=20\n1792321327\nEBESExQVFhcYGRobHB0eHw\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "signature_b64": "GkylxrF4SrZMjigWN1ejhpgTK8q7pdeBEIUNh48XYAlNwE19Ythub3H4BGz95SXS/ijiLe/xiXLLJR89i9t5Aw=="
+    },
+    {
+      "name": "rec",
+      "message": "PXP1-REC\n9f3a1c20b7d84e55\ne1f3be3580dfe268f232f4be6ef2e770537d0e973a2f83f8471f10b5f02e126c\ndhash64:a5f0c3d1e2b49687\n1600x1200\n1\n2026-10-18T10:42:07Z\nKEY_8F2K9Q1ZP3TA",
+      "signature_b64": "yiWNNO8ve9vgrsZDpr0EiH2pDe3z0DqoWJmuGwkDlkohiygN5MesXsH7rtNEf3fh9je38l8CW6xUmsSwbJHcDg=="
+    },
+    {
+      "name": "rec_no_phash",
+      "message": "PXP1-REC\n0123456789abcdef\ne1f3be3580dfe268f232f4be6ef2e770537d0e973a2f83f8471f10b5f02e126c\n-\n1600x1200\n1\n2026-10-18T10:42:07Z\nKEY_8F2K9Q1ZP3TA",
+      "signature_b64": "qavegie0padd985Q2ZryOBwws8X3QADN73uq6Wb20vUoWiKfsZYUbiTIUQO8nEtAqhdrhfSopybeqpVbnDIICw=="
+    }
+  ]
+}

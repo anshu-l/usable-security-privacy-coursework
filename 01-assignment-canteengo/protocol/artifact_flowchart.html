@@ -1,0 +1,268 @@
+<title>CanteenGo Task Flow</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#14181c; --ink-muted:#565f66; --line:#d8dad5;
+  --accent:#2a3d66; --accent-soft:#e4e9f2; --amber:#a8671c; --amber-soft:#f4e6d3;
+  --green:#2e6b2e; --green-soft:#e3f0e0; --red:#a13d2f;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15181c; --surface:#1d2126; --ink:#eceef0; --ink-muted:#9aa3ab; --line:#33383e;
+    --accent:#8fa8dd; --accent-soft:#232c3e; --amber:#d99a4e; --amber-soft:#3a2c18;
+    --green:#7fbf7f; --green-soft:#1f2e1f; --red:#d98a7c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15181c; --surface:#1d2126; --ink:#eceef0; --ink-muted:#9aa3ab; --line:#33383e;
+  --accent:#8fa8dd; --accent-soft:#232c3e; --amber:#d99a4e; --amber-soft:#3a2c18;
+  --green:#7fbf7f; --green-soft:#1f2e1f; --red:#d98a7c;
+}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",Arial,sans-serif;margin:0;padding-block:40px;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:36px;}
+.masthead{display:flex;flex-direction:column;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:20px;}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(28px,4vw,40px);margin:0;text-wrap:balance;}
+.sub{color:var(--ink-muted);font-size:15px;max-width:72ch;line-height:1.55;margin:0;}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-muted);}
+.meta-chip{border:1px solid var(--line);border-radius:3px;padding:3px 9px;background:var(--surface);}
+.meta-chip.v2{border-color:var(--green);color:var(--green);}
+
+figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 18px 16px;}
+figcaption{font-size:13px;color:var(--ink-muted);margin-top:12px;line-height:1.55;max-width:80ch;}
+figcaption strong{color:var(--ink);}
+.fig-title{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:19px;margin:0 0 4px;}
+.fig-intro{font-size:13px;color:var(--ink-muted);margin:0 0 14px;max-width:82ch;line-height:1.5;}
+svg{width:100%;height:auto;display:block;}
+svg text{fill:currentColor;font-family:"IBM Plex Sans",Arial,sans-serif;}
+.node-box{fill:var(--surface);stroke:var(--ink);stroke-width:1.6;}
+.node-start{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;}
+.node-decision{fill:var(--amber-soft);stroke:var(--amber);stroke-width:1.6;}
+.node-changed{fill:var(--green-soft);stroke:var(--green);stroke-width:1.8;}
+.node-side{fill:var(--surface);stroke:var(--ink-muted);stroke-width:1.4;stroke-dasharray:4 3;}
+.lbl-main{font-size:12.5px;font-weight:500;}
+.lbl-task{font-family:"IBM Plex Mono",monospace;font-size:10.5px;fill:var(--amber);}
+.lbl-v2{font-family:"IBM Plex Mono",monospace;font-size:10px;fill:var(--green);font-weight:500;}
+.edge{stroke:var(--ink);stroke-width:1.6;fill:none;}
+.edge-dashed{stroke:var(--ink-muted);stroke-width:1.4;fill:none;stroke-dasharray:5 4;}
+.edge-label{font-size:11px;fill:var(--ink-muted);}
+.edge-label-yes{font-size:11px;fill:var(--red);font-weight:500;}
+.edge-label-no{font-size:11px;fill:var(--green);font-weight:500;}
+
+.legend{display:flex;flex-wrap:wrap;gap:18px;font-size:12px;color:var(--ink-muted);margin-top:14px;padding-top:12px;border-top:1px solid var(--line);}
+.legend-item{display:flex;align-items:center;gap:7px;}
+.swatch-line{width:22px;height:0;border-top:1.8px solid var(--ink);}
+.swatch-dashed{width:22px;height:0;border-top:1.8px dashed var(--ink-muted);}
+.swatch-box{width:14px;height:14px;border:1.6px solid var(--ink);border-radius:3px;background:var(--surface);}
+.swatch-changed{width:14px;height:14px;border:1.8px solid var(--green);border-radius:3px;background:var(--green-soft);}
+.swatch-decision{width:14px;height:14px;border:1.6px solid var(--amber);background:var(--amber-soft);transform:rotate(45deg);}
+
+.protocol-row{display:flex;flex-wrap:wrap;gap:10px;}
+.step-card{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 12px 10px;}
+.step-num{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);margin-bottom:6px;}
+.step-name{font-weight:600;font-size:13.5px;margin-bottom:4px;}
+.step-desc{font-size:12px;color:var(--ink-muted);line-height:1.4;}
+.step-card.warn{border-color:var(--amber);}
+.step-card.warn .step-num{color:var(--amber);}
+
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px;}
+th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-muted);border-bottom:2px solid var(--ink);padding:7px 10px;}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:var(--accent-soft);}
+
+footer{font-size:12px;color:var(--ink-muted);border-top:1px solid var(--line);padding-top:16px;line-height:1.6;}
+code{font-family:"IBM Plex Mono",monospace;font-size:12px;}
+
+@media (max-width: 620px){ .protocol-row{flex-direction:column;} }
+</style>
+
+<div class="wrap">
+  <div class="masthead">
+    <span class="eyebrow">CanteenGo · Usability Study — Protocol Artifact</span>
+    <h1>Task flow &amp; study protocol</h1>
+    <p class="sub">The sequence a participant follows to complete each core task in the CanteenGo prototype, and the procedure used to observe it. This is the <strong>v2 flow</strong>, revised after testing v1 with seven participants on 15 September 2026 — green nodes are steps the interview findings changed.</p>
+    <div class="meta-row">
+      <span class="meta-chip">Prototype v2</span>
+      <span class="meta-chip">6 tasks (T1–T6)</span>
+      <span class="meta-chip">7 participants</span>
+      <span class="meta-chip v2">10 nodes changed after round 1</span>
+    </div>
+  </div>
+
+  <figure>
+    <p class="fig-title">Figure 1 — User task flow through the prototype (v2)</p>
+    <p class="fig-intro">Reads left→right then down. The diamond is the only branch in the core purchase flow: an unavailable item now routes into a real sub-flow (notify me / suggested alternatives) instead of a dead end. Amber labels mark which study task exercises each step; green outlines and <em>v2</em> markers show what the interviews changed.</p>
+
+    <svg viewBox="0 0 1180 880" role="img" aria-label="Flowchart of the CanteenGo v2 task flow: open the app and sign in with Campus SSO, student ID or as a guest; browse the menu with veg, max-price and hide-sold-out filters; open an item detail showing price and prep time; decide whether the item is sold out. If sold out, the user reaches an explained sold-out panel and can request a restock notification or pick a suggested alternative, then returns to browsing. If available, the user sets quantity and adds to cart, reviews the cart with its ready-time estimate, checks out choosing a pickup time, selects a payment method defaulting to UPI, confirms in a modal, reaches an order confirmation with token and receipt, tracks the order until a ready-for-pickup banner appears, and collects it. Separately, the Profile tab is always available from the bottom navigation and leads to Payment and Security and Data and Privacy.">
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"></path>
+        </marker>
+        <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-muted)"></path>
+        </marker>
+      </defs>
+
+      <!-- ===== Row 1 ===== -->
+      <rect class="node-changed" x="35" y="70" width="190" height="62" rx="31"></rect>
+      <text x="130" y="96" text-anchor="middle" class="lbl-main">Open app — Campus SSO,</text>
+      <text x="130" y="112" text-anchor="middle" class="lbl-main">student ID, or guest</text>
+      <text x="41" y="61" class="lbl-v2">v2</text>
+
+      <rect class="node-changed" x="325" y="70" width="190" height="62" rx="8"></rect>
+      <text x="420" y="96" text-anchor="middle" class="lbl-main">Browse menu — veg,</text>
+      <text x="420" y="112" text-anchor="middle" class="lbl-main">max price, hide sold-out</text>
+      <text x="331" y="61" class="lbl-v2">v2</text>
+      <text x="505" y="61" text-anchor="end" class="lbl-task">T1</text>
+
+      <rect class="node-changed" x="615" y="70" width="190" height="62" rx="8"></rect>
+      <text x="710" y="96" text-anchor="middle" class="lbl-main">Item detail — price +</text>
+      <text x="710" y="112" text-anchor="middle" class="lbl-main">prep-time estimate</text>
+      <text x="621" y="61" class="lbl-v2">v2</text>
+      <text x="795" y="61" text-anchor="end" class="lbl-task">T1</text>
+
+      <polygon class="node-decision" points="1000,46 1085,101 1000,156 915,101"></polygon>
+      <text x="1000" y="97" text-anchor="middle" class="lbl-main">Item sold</text>
+      <text x="1000" y="112" text-anchor="middle" class="lbl-main">out?</text>
+      <text x="1080" y="37" text-anchor="end" class="lbl-task">T3</text>
+
+      <line class="edge" x1="225" y1="101" x2="317" y2="101" marker-end="url(#arrow)"></line>
+      <line class="edge" x1="515" y1="101" x2="607" y2="101" marker-end="url(#arrow)"></line>
+      <line class="edge" x1="805" y1="101" x2="908" y2="101" marker-end="url(#arrow)"></line>
+
+      <!-- ===== Row 2 — sold-out sub-flow (new in v2) ===== -->
+      <path class="edge" d="M 912 108 C 878 165, 836 215, 814 268" marker-end="url(#arrow)"></path>
+      <text x="893" y="192" text-anchor="end" class="edge-label-yes">Yes</text>
+
+      <rect class="node-changed" x="615" y="250" width="190" height="62" rx="8"></rect>
+      <text x="710" y="276" text-anchor="middle" class="lbl-main">Sold out — back tomorrow,</text>
+      <text x="710" y="292" text-anchor="middle" class="lbl-main">stated on the card</text>
+      <text x="621" y="241" class="lbl-v2">v2</text>
+      <text x="795" y="241" text-anchor="end" class="lbl-task">T3</text>
+
+      <rect class="node-changed" x="325" y="250" width="190" height="62" rx="8"></rect>
+      <text x="420" y="276" text-anchor="middle" class="lbl-main">Notify me when back /</text>
+      <text x="420" y="292" text-anchor="middle" class="lbl-main">suggested alternatives</text>
+      <text x="331" y="241" class="lbl-v2">v2</text>
+      <text x="505" y="241" text-anchor="end" class="lbl-task">T3</text>
+
+      <line class="edge" x1="615" y1="281" x2="523" y2="281" marker-end="url(#arrow)"></line>
+      <line class="edge" x1="420" y1="250" x2="420" y2="140" marker-end="url(#arrow)"></line>
+      <text x="410" y="200" text-anchor="end" class="edge-label">back to browsing</text>
+
+      <!-- ===== Row 3 — available path, right to left ===== -->
+      <line class="edge" x1="1000" y1="156" x2="1000" y2="422" marker-end="url(#arrow)"></line>
+      <text x="1010" y="300" text-anchor="start" class="edge-label-no">No — available</text>
+
+      <rect class="node-box" x="905" y="430" width="190" height="62" rx="8"></rect>
+      <text x="1000" y="456" text-anchor="middle" class="lbl-main">Set quantity →</text>
+      <text x="1000" y="472" text-anchor="middle" class="lbl-main">add to cart</text>
+      <text x="1085" y="421" text-anchor="end" class="lbl-task">T2</text>
+
+      <rect class="node-changed" x="615" y="430" width="190" height="62" rx="8"></rect>
+      <text x="710" y="456" text-anchor="middle" class="lbl-main">Review cart — edit qty,</text>
+      <text x="710" y="472" text-anchor="middle" class="lbl-main">see ready-time estimate</text>
+      <text x="621" y="421" class="lbl-v2">v2</text>
+      <text x="795" y="421" text-anchor="end" class="lbl-task">T2</text>
+
+      <rect class="node-box" x="325" y="430" width="190" height="62" rx="8"></rect>
+      <text x="420" y="456" text-anchor="middle" class="lbl-main">Checkout — pickup</text>
+      <text x="420" y="472" text-anchor="middle" class="lbl-main">time &amp; notes</text>
+      <text x="505" y="421" text-anchor="end" class="lbl-task">T4</text>
+
+      <rect class="node-changed" x="35" y="430" width="190" height="62" rx="8"></rect>
+      <text x="130" y="456" text-anchor="middle" class="lbl-main">Select payment —</text>
+      <text x="130" y="472" text-anchor="middle" class="lbl-main">UPI default, wallet balance</text>
+      <text x="41" y="421" class="lbl-v2">v2</text>
+      <text x="215" y="421" text-anchor="end" class="lbl-task">T4</text>
+
+      <line class="edge" x1="905" y1="461" x2="813" y2="461" marker-end="url(#arrow)"></line>
+      <line class="edge" x1="615" y1="461" x2="523" y2="461" marker-end="url(#arrow)"></line>
+      <line class="edge" x1="325" y1="461" x2="233" y2="461" marker-end="url(#arrow)"></line>
+      <line class="edge" x1="130" y1="492" x2="130" y2="602" marker-end="url(#arrow)"></line>
+
+      <!-- ===== Row 4 — confirm, track, collect ===== -->
+      <rect class="node-box" x="35" y="610" width="190" height="62" rx="8"></rect>
+      <text x="130" y="636" text-anchor="middle" class="lbl-main">Confirm &amp; pay</text>
+      <text x="130" y="652" text-anchor="middle" class="lbl-main">(modal — error prevention)</text>
+      <text x="215" y="601" text-anchor="end" class="lbl-task">T4</text>
+
+      <rect class="node-changed" x="325" y="610" width="190" height="62" rx="8"></rect>
+      <text x="420" y="636" text-anchor="middle" class="lbl-main">Confirmation — token,</text>
+      <text x="420" y="652" text-anchor="middle" class="lbl-main">counter, payment receipt</text>
+      <text x="331" y="601" class="lbl-v2">v2</text>
+      <text x="505" y="601" text-anchor="end" class="lbl-task">T5</text>
+
+      <rect class="node-changed" x="615" y="610" width="190" height="62" rx="8"></rect>
+      <text x="710" y="636" text-anchor="middle" class="lbl-main">Track order — live status</text>
+      <text x="710" y="652" text-anchor="middle" class="lbl-main">+ READY banner</text>
+      <text x="621" y="601" class="lbl-v2">v2</text>
+      <text x="795" y="601" text-anchor="end" class="lbl-task">T5</text>
+
+      <rect class="node-start" x="905" y="610" width="190" height="62" rx="31"></rect>
+      <text x="1000" y="647" text-anchor="middle" class="lbl-main">Pickup complete</text>
+
+      <line class="edge" x1="225" y1="641" x2="317" y2="641" marker-end="url(#arrow)"></line>
+      <line class="edge" x1="515" y1="641" x2="607" y2="641" marker-end="url(#arrow)"></line>
+      <line class="edge" x1="805" y1="641" x2="897" y2="641" marker-end="url(#arrow)"></line>
+
+      <!-- ===== Row 5 — always-available account path ===== -->
+      <line class="edge-dashed" x1="710" y1="672" x2="710" y2="748" marker-end="url(#arrowMuted)"></line>
+      <text x="722" y="706" text-anchor="start" class="edge-label">always available via bottom nav</text>
+
+      <rect class="node-side" x="615" y="756" width="190" height="62" rx="8"></rect>
+      <text x="710" y="793" text-anchor="middle" class="lbl-main">Profile tab</text>
+
+      <rect class="node-changed" x="905" y="756" width="230" height="62" rx="8"></rect>
+      <text x="1020" y="782" text-anchor="middle" class="lbl-main">Payment &amp; Security ·</text>
+      <text x="1020" y="798" text-anchor="middle" class="lbl-main">Data &amp; Privacy</text>
+      <text x="911" y="747" class="lbl-v2">v2 — moved to top of menu</text>
+      <text x="1129" y="747" text-anchor="end" class="lbl-task">T6</text>
+
+      <line class="edge" x1="805" y1="787" x2="897" y2="787" marker-end="url(#arrow)"></line>
+      <text x="1020" y="838" text-anchor="middle" class="edge-label">v2 also links here from Order History — 3 of 7 looked there first</text>
+    </svg>
+
+    <div class="legend">
+      <div class="legend-item"><span class="swatch-box"></span> required step</div>
+      <div class="legend-item"><span class="swatch-changed"></span> changed by the interview findings (v2)</div>
+      <div class="legend-item"><span class="swatch-decision"></span> decision point</div>
+      <div class="legend-item"><span class="swatch-line"></span> next step</div>
+      <div class="legend-item"><span class="swatch-dashed"></span> always-available path (bottom nav)</div>
+    </div>
+    <figcaption><strong>What changed and why:</strong> in v1 the sold-out branch simply looped back to browsing — a dead end that produced the study's highest error count (6) and lowest ease rating. It is now a real sub-flow with a stated return time, a restock notification and suggested alternatives. Availability is also resolved one step earlier, on the menu grid, so the branch is often never entered at all. Account and privacy controls (T6) were the slowest task in the study; they remain architecturally a sibling of Home/Cart/Orders rather than a step in the purchase sequence, but are now the first two items in the Profile menu and are additionally reachable from Order History, where three of seven participants looked first.</figcaption>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Figure 2 — Session procedure, as designed and as run</p>
+    <p class="fig-intro">Round 1 was administered as a self-completed structured form rather than a moderated think-aloud session. The task definitions were unchanged; the measurement procedure was not, and that limits what the numbers can support.</p>
+    <div class="protocol-row">
+      <div class="step-card"><div class="step-num">01</div><div class="step-name">Welcome &amp; consent</div><div class="step-desc">Purpose, think-aloud, verbal consent. ~2 min.</div></div>
+      <div class="step-card"><div class="step-num">02</div><div class="step-name">Pre-study questionnaire</div><div class="step-desc">D1–D10: habits, comfort, payment preference, privacy concern. ~3–5 min.</div></div>
+      <div class="step-card"><div class="step-num">03</div><div class="step-name">Orientation</div><div class="step-desc">Frame the prototype as low-fidelity; invite think-aloud. ~1 min.</div></div>
+      <div class="step-card warn"><div class="step-num">04</div><div class="step-name">Task block T1–T6</div><div class="step-desc">Figure 1's flow. <strong>Round 1: participants self-reported time and errors</strong> instead of being observed. ~10–15 min.</div></div>
+      <div class="step-card"><div class="step-num">05</div><div class="step-name">Post-study questionnaire</div><div class="step-desc">SUS (10 items) + 6 custom trust/privacy items. ~5 min.</div></div>
+      <div class="step-card"><div class="step-num">06</div><div class="step-name">Debrief</div><div class="step-desc">Five open questions. Produced more insight than the Likert items. ~2 min.</div></div>
+    </div>
+    <figcaption><strong>Known deviations in round 1:</strong> self-estimated timings (one participant reported 45 seconds for four consecutive tasks), self-classified error counts, and several answers describing controls the prototype does not have. These are treated as limitations in the report rather than smoothed over, and Section 8 of <code>study_protocol.md</code> lists the six protocol fixes for round 2 — moderation and recruiting outside the researcher's peer group being the first two.</figcaption>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Figure 3 — What each task measured, and what it found</p>
+    <table>
+      <tr><th>Task</th><th>Question it answers</th><th>Round-1 result</th></tr>
+      <tr><td>T1</td><td>Can users find an item matching diet + price constraints?</td><td>100% clean, ease 4.86 — filters work when found</td></tr>
+      <tr><td>T2</td><td>Is cart quantity control fast and error-free?</td><td>Best task: ease 5.00, zero errors</td></tr>
+      <tr><td>T3</td><td>Do users notice and recover from an unavailable item?</td><td><strong>Weakest: 6 errors, ease 4.14 — drove the v2 redesign</strong></td></tr>
+      <tr><td>T4</td><td>Is checkout clear enough to complete with confidence?</td><td>100% clean, but 3 flagged wallet-balance confusion</td></tr>
+      <tr><td>T5</td><td>Does the app resolve queue-wait uncertainty?</td><td>Fastest median (11s); highest-rated feature overall</td></tr>
+      <tr><td>T6</td><td>Can users find and control stored payment/order data?</td><td><strong>Slowest (33.1s), lowest ease (4.00), 5 of 7 erred</strong></td></tr>
+    </table>
+    <figcaption>The two weak tasks (T3, T6) were weak on every measure simultaneously — clean success, errors, time and ease — which is what makes them trustworthy findings rather than noise, and why both were redesigned rather than annotated.</figcaption>
+  </figure>
+
+  <footer>
+    Part of the CanteenGo Usability Study package (CSE 347/547 · DES306/525, Assignment I). Companion documents: <code>protocol/study_protocol.md</code> (full task scripts, observation sheet and round-2 protocol changes), <code>research/01_research_instrument.md</code>, and the Usability Study Report.
+  </footer>
+</div>

@@ -1,0 +1,207 @@
+{
+  "task_stats": {
+    "T1": {
+      "task_name": "Find a veg item under Rs.60 at Dosa Corner",
+      "n": 7,
+      "success_no_difficulty": 7,
+      "success_with_difficulty": 0,
+      "failure_recovered": 0,
+      "failure": 0,
+      "completion_rate_pct": 100.0,
+      "clean_success_rate_pct": 100.0,
+      "avg_time_seconds": 22.4,
+      "median_time_seconds": 19,
+      "max_time_seconds": 45,
+      "total_errors": 3,
+      "avg_errors": 0.43,
+      "avg_ease_rating": 4.86
+    },
+    "T2": {
+      "task_name": "Add item to cart and change quantity to 2",
+      "n": 7,
+      "success_no_difficulty": 6,
+      "success_with_difficulty": 1,
+      "failure_recovered": 0,
+      "failure": 0,
+      "completion_rate_pct": 100.0,
+      "clean_success_rate_pct": 85.7,
+      "avg_time_seconds": 16.3,
+      "median_time_seconds": 12,
+      "max_time_seconds": 45,
+      "total_errors": 0,
+      "avg_errors": 0,
+      "avg_ease_rating": 5
+    },
+    "T3": {
+      "task_name": "Attempt to order a sold-out item and recover",
+      "n": 7,
+      "success_no_difficulty": 5,
+      "success_with_difficulty": 2,
+      "failure_recovered": 0,
+      "failure": 0,
+      "completion_rate_pct": 100.0,
+      "clean_success_rate_pct": 71.4,
+      "avg_time_seconds": 26.9,
+      "median_time_seconds": 26,
+      "max_time_seconds": 45,
+      "total_errors": 6,
+      "avg_errors": 0.86,
+      "avg_ease_rating": 4.14
+    },
+    "T4": {
+      "task_name": "Checkout and confirm order",
+      "n": 7,
+      "success_no_difficulty": 7,
+      "success_with_difficulty": 0,
+      "failure_recovered": 0,
+      "failure": 0,
+      "completion_rate_pct": 100.0,
+      "clean_success_rate_pct": 100.0,
+      "avg_time_seconds": 23.9,
+      "median_time_seconds": 21,
+      "max_time_seconds": 45,
+      "total_errors": 0,
+      "avg_errors": 0,
+      "avg_ease_rating": 4.71
+    },
+    "T5": {
+      "task_name": "Locate pickup token and check live order status",
+      "n": 7,
+      "success_no_difficulty": 7,
+      "success_with_difficulty": 0,
+      "failure_recovered": 0,
+      "failure": 0,
+      "completion_rate_pct": 100.0,
+      "clean_success_rate_pct": 100.0,
+      "avg_time_seconds": 21.1,
+      "median_time_seconds": 11,
+      "max_time_seconds": 60,
+      "total_errors": 4,
+      "avg_errors": 0.57,
+      "avg_ease_rating": 4.71
+    },
+    "T6": {
+      "task_name": "Locate stored payment info / privacy controls",
+      "n": 7,
+      "success_no_difficulty": 5,
+      "success_with_difficulty": 2,
+      "failure_recovered": 0,
+      "failure": 0,
+      "completion_rate_pct": 100.0,
+      "clean_success_rate_pct": 71.4,
+      "avg_time_seconds": 33.1,
+      "median_time_seconds": 30,
+      "max_time_seconds": 60,
+      "total_errors": 5,
+      "avg_errors": 0.71,
+      "avg_ease_rating": 4
+    }
+  },
+  "overall_completion_rate_pct": 100.0,
+  "overall_clean_success_rate_pct": 88.1,
+  "overall_avg_ease_rating": 4.57,
+  "total_errors_all_tasks": 18,
+  "sus_scores": {
+    "P1": 62.5,
+    "P2": 82.5,
+    "P3": 97.5,
+    "P4": 100.0,
+    "P5": 80.0,
+    "P6": 90.0,
+    "P7": 85.0
+  },
+  "sus_average": 85.4,
+  "sus_stdev": 12.5,
+  "sus_min": 62.5,
+  "sus_max": 100.0,
+  "custom_item_stats": {
+    "C1_trust_payment": {
+      "average": 4.14,
+      "min": 4,
+      "max": 5,
+      "values": [
+        4,
+        4,
+        4,
+        5,
+        4,
+        4,
+        4
+      ]
+    },
+    "C2_clarity_next_step": {
+      "average": 4.29,
+      "min": 4,
+      "max": 5,
+      "values": [
+        4,
+        4,
+        5,
+        5,
+        4,
+        4,
+        4
+      ]
+    },
+    "C3_control_undo": {
+      "average": 3.71,
+      "min": 3,
+      "max": 4,
+      "values": [
+        4,
+        4,
+        3,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    "C4_status_tracking_clarity": {
+      "average": 4.71,
+      "min": 4,
+      "max": 5,
+      "values": [
+        4,
+        5,
+        5,
+        5,
+        4,
+        5,
+        5
+      ]
+    },
+    "C5_understood_data_stored": {
+      "average": 3.43,
+      "min": 3,
+      "max": 4,
+      "values": [
+        4,
+        3,
+        4,
+        4,
+        3,
+        3,
+        3
+      ]
+    },
+    "C6_comfort_daily_use": {
+      "average": 4.43,
+      "min": 4,
+      "max": 5,
+      "values": [
+        5,
+        4,
+        5,
+        5,
+        4,
+        4,
+        4
+      ]
+    }
+  },
+  "n_participants": 7,
+  "avg_app_comfort": 4.71,
+  "avg_privacy_concern": 3.71,
+  "avg_canteen_visits_per_week": 7.9
+}

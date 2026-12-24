@@ -1,0 +1,1632 @@
+<title>CanteenGo Prototype v2</title>
+<style>
+:root{color-scheme:light;}
+/* CanteenGo — Low-Fidelity Prototype Styles (v2)
+   Intentionally wireframe-grade: grayscale palette, boxy shapes, no shadows/
+   gradients, minimal ornamentation.
+
+   v2 follows the September 2026 interview round (n=7). The v1 stylesheet
+   carried deliberate defects (low-contrast "Sold Out" text, an understated
+   privacy link); the interviews confirmed the availability state was a real
+   failure and it has been fixed here, at the grid level, with an icon and a
+   text label rather than shading alone (WCAG 2.1 "use of colour", S6).
+   The cart stepper is UNCHANGED: T2 scored a perfect 5.00/5 ease with zero
+   errors across all seven participants, so there is no evidence to act on.
+   See research/04_qualitative_analysis.md before changing anything here.
+*/
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #ffffff;
+  color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  padding: 24px 12px;
+}
+
+.phone {
+  width: 380px;
+  max-width: 100%;
+  min-height: 700px;
+  background: #f4f4f4;
+  border: 2px solid #222;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.statusbar {
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 11px;
+  padding: 5px 14px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.topbar {
+  background: #e4e4e4;
+  border-bottom: 2px solid #222;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 26px;
+}
+
+.topbar .title {
+  font-weight: 700;
+  font-size: 16px;
+  flex: 1;
+}
+
+.back-btn {
+  background: none;
+  border: 1px solid #222;
+  border-radius: 4px;
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.icon-btn {
+  background: #fff;
+  border: 1px solid #222;
+  border-radius: 4px;
+  min-width: 32px;
+  height: 32px;
+  font-size: 13px;
+  cursor: pointer;
+  position: relative;
+  padding: 0 6px;
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: #222;
+  color: #fff;
+  font-size: 10px;
+  border-radius: 8px;
+  padding: 1px 5px;
+  min-width: 14px;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  flex: 1;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: 14px;
+  padding-bottom: 84px; /* room for bottom nav */
+}
+
+.screen.active { display: flex; }
+
+.screen.no-nav { padding-bottom: 14px; }
+
+h1 { font-size: 20px; margin: 4px 0 12px; }
+h2 { font-size: 16px; margin: 0 0 8px; }
+p { line-height: 1.4; font-size: 13px; }
+
+.field {
+  margin-bottom: 12px;
+}
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  border: 1px solid #222;
+  border-radius: 3px;
+  padding: 8px;
+  font-size: 14px;
+  background: #fff;
+  font-family: inherit;
+}
+.error-text {
+  color: #a10000;
+  font-size: 12px;
+  margin-top: 4px;
+  display: none;
+}
+.error-text.show { display: block; }
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #222;
+  border-radius: 3px;
+  background: #222;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  margin-top: 8px;
+}
+.btn:disabled {
+  background: #bbb;
+  border-color: #999;
+  color: #666;
+  cursor: not-allowed;
+}
+.btn.secondary {
+  background: #fff;
+  color: #222;
+}
+.btn.link {
+  background: none;
+  border: none;
+  color: #222;
+  text-decoration: underline;
+  padding: 8px 0;
+  font-weight: 400;
+}
+
+.search-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.search-row input {
+  flex: 1;
+  border: 1px solid #222;
+  border-radius: 3px;
+  padding: 8px;
+  font-size: 13px;
+}
+.filter-toggle {
+  border: 1px solid #222;
+  border-radius: 3px;
+  background: #fff;
+  width: 34px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.filter-panel {
+  display: none;
+  border: 1px solid #999;
+  background: #eaeaea;
+  padding: 8px;
+  font-size: 12px;
+  margin-bottom: 8px;
+  border-radius: 3px;
+}
+.filter-panel.show { display: block; }
+.filter-panel label { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+
+.vendor-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 10px;
+  padding-bottom: 4px;
+}
+.vendor-tab {
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 6px 12px;
+  font-size: 12px;
+  background: #fff;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vendor-tab.active { background: #222; color: #fff; }
+
+.item-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.item-card {
+  border: 1px solid #222;
+  border-radius: 4px;
+  background: #fff;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.item-img {
+  background: repeating-linear-gradient(45deg, #ddd, #ddd 6px, #eee 6px, #eee 12px);
+  border: 1px solid #999;
+  height: 60px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #777;
+}
+.item-name { font-size: 13px; font-weight: 600; }
+.item-price { font-size: 13px; }
+.veg-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  border: 1px solid #2e6b2e;
+  color: #2e6b2e;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 2px;
+  width: fit-content;
+}
+.veg-badge::before { content: "●"; font-size: 8px; }
+
+/* v2 [Theme 1]: availability must be legible on the grid, before any tap.
+   Ribbon + icon + uppercase label, not a faint italic caption. */
+.item-card.soldout { background: #ededed; border-style: dashed; }
+.item-card.soldout .item-img { opacity: 0.45; position: relative; }
+.item-card.soldout .item-name { color: #333; }
+.soldout-ribbon {
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  transform: translateY(-50%);
+  background: #1a1a1a;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-align: center;
+  padding: 3px 0;
+  opacity: 1;
+}
+.soldout-icon { font-weight: 700; }
+.soldout-sub {
+  font-size: 10.5px;
+  color: #333;
+  border-top: 1px dashed #888;
+  padding-top: 4px;
+}
+
+.item-add-btn {
+  border: 1px solid #222;
+  background: #fff;
+  border-radius: 3px;
+  font-size: 12px;
+  padding: 5px;
+  cursor: pointer;
+}
+.item-add-btn:disabled {
+  color: #999;
+  border-color: #bbb;
+  cursor: not-allowed;
+}
+
+.detail-img {
+  background: repeating-linear-gradient(45deg, #ddd, #ddd 8px, #eee 8px, #eee 16px);
+  border: 1px solid #999;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #777;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+.allergen-tag {
+  font-size: 11px;
+  color: #555;
+  margin: 6px 0;
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #222;
+  border-radius: 3px;
+  overflow: hidden;
+}
+/* Unchanged in v2 — T2 was the best-performing task in the study. */
+.stepper button {
+  width: 26px;
+  height: 26px;
+  border: none;
+  background: #eee;
+  font-size: 13px;
+  cursor: pointer;
+}
+.stepper .qty {
+  width: 26px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.cart-line {
+  border-bottom: 1px solid #ccc;
+  padding: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.cart-line-name { font-size: 13px; font-weight: 600; }
+.cart-line-sub { font-size: 11px; color: #555; }
+.remove-link {
+  background: none;
+  border: none;
+  color: #a10000;
+  font-size: 11px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 4px 0;
+}
+.summary-row.total { font-weight: 700; border-top: 1px solid #222; margin-top: 6px; padding-top: 8px; }
+
+.empty-state {
+  text-align: center;
+  padding: 40px 10px;
+  color: #555;
+}
+
+.pay-option {
+  border: 1px solid #222;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 8px;
+  cursor: pointer;
+}
+.pay-option.selected { background: #e4e4e4; }
+.pay-option-head { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 600; }
+.info-toggle {
+  border: 1px solid #999;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+  background: #fff;
+  cursor: pointer;
+  line-height: 1;
+}
+.info-tooltip {
+  display: none;
+  font-size: 11px;
+  color: #444;
+  margin-top: 6px;
+  background: #f0f0f0;
+  padding: 6px;
+  border-radius: 3px;
+}
+.info-tooltip.show { display: block; }
+.microcopy { font-size: 10.5px; color: #666; margin-top: 4px; }
+
+.modal-backdrop {
+  display: none;
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  padding: 20px;
+}
+.modal-backdrop.show { display: flex; }
+.modal-box {
+  background: #fff;
+  border: 2px solid #222;
+  border-radius: 6px;
+  padding: 16px;
+  width: 100%;
+}
+.modal-actions { display: flex; gap: 8px; margin-top: 10px; }
+.modal-actions .btn { margin-top: 0; }
+
+.token-box {
+  border: 2px solid #222;
+  border-radius: 6px;
+  padding: 18px;
+  text-align: center;
+  margin: 10px 0;
+}
+.token-num { font-size: 34px; font-weight: 700; letter-spacing: 1px; }
+
+.status-stepper { margin: 16px 0; }
+.status-step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 13px;
+  color: #999;
+}
+.status-step .dot {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid #999;
+  flex-shrink: 0;
+}
+.status-step.done { color: #222; }
+.status-step.done .dot { background: #222; border-color: #222; }
+.status-step.current { color: #222; font-weight: 700; }
+.status-step.current .dot { border-color: #222; background: #fff; }
+
+.hint {
+  font-size: 10.5px;
+  color: #777;
+  text-align: center;
+  margin-top: 4px;
+}
+
+.menu-list { border: 1px solid #222; border-radius: 4px; overflow: hidden; }
+.menu-item {
+  padding: 12px;
+  border-bottom: 1px solid #ccc;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  background: #fff;
+}
+.menu-item:last-child { border-bottom: none; }
+.menu-item .chev { color: #999; }
+
+.privacy-list { font-size: 13px; }
+.privacy-list li { margin-bottom: 8px; }
+
+.toast {
+  position: absolute;
+  bottom: 90px;
+  left: 14px;
+  right: 14px;
+  background: #222;
+  color: #fff;
+  padding: 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  text-align: center;
+  display: none;
+  z-index: 30;
+}
+.toast.show { display: block; }
+
+.bottom-nav {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: #e4e4e4;
+  border-top: 2px solid #222;
+  display: flex;
+}
+.nav-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 10px 4px 8px;
+  font-size: 10px;
+  cursor: pointer;
+  color: #555;
+  position: relative;
+}
+.nav-btn .nav-icon { display: block; font-size: 16px; margin-bottom: 2px; }
+.nav-btn.active { color: #111; font-weight: 700; }
+
+.past-order {
+  border: 1px solid #999;
+  border-radius: 3px;
+  padding: 8px;
+  font-size: 12px;
+  margin-bottom: 6px;
+  color: #444;
+}
+
+.section-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #777;
+  margin: 14px 0 6px;
+}
+
+.sim-btn {
+  margin-top: 14px;
+  border: 1px dashed #666;
+  background: #eee;
+  color: #333;
+}
+
+/* ============================================================
+   v2 components — added after the Sept 2026 interview round.
+   Each block notes the theme in research/04_qualitative_analysis.md
+   that produced it.
+   ============================================================ */
+
+/* [Theme 3] SSO-first login */
+.trust-note {
+  font-size: 11px;
+  color: #444;
+  line-height: 1.45;
+  margin: 6px 0 4px;
+}
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 10px;
+  font-size: 11px;
+  color: #555;
+}
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid #bbb;
+}
+
+/* [Theme 6] discrete max-price chips (a slider skipped values for P3) */
+.chip-label {
+  font-size: 11px;
+  font-weight: 600;
+  margin: 8px 0 4px;
+}
+.chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.chip {
+  border: 1px solid #222;
+  background: #fff;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+.chip.active { background: #222; color: #fff; }
+
+/* [Theme 5] prep time surfaced before ordering */
+.prep-badge {
+  font-size: 10.5px;
+  color: #333;
+  border: 1px solid #bbb;
+  border-radius: 3px;
+  padding: 1px 5px;
+  width: fit-content;
+}
+.prep-line {
+  font-size: 12.5px;
+  color: #222;
+  border: 1px solid #bbb;
+  background: #f0f0f0;
+  border-radius: 3px;
+  padding: 5px 8px;
+  margin: 6px 0;
+  width: fit-content;
+}
+
+/* [Theme 1] sold-out detail state: explains itself, offers a next action */
+.soldout-panel {
+  border: 2px solid #222;
+  border-radius: 4px;
+  padding: 12px;
+  margin: 10px 0;
+  background: #ededed;
+}
+.soldout-panel-head {
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.soldout-panel-body { font-size: 12.5px; margin: 0 0 10px; }
+#notifyBtn.active { background: #222; color: #fff; }
+.alt-list { border: 1px solid #222; border-radius: 4px; overflow: hidden; }
+.alt-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  border-bottom: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+.alt-row:last-child { border-bottom: none; }
+.alt-name { flex: 1; font-weight: 600; }
+.alt-meta { color: #444; font-size: 11.5px; }
+
+/* [Theme 3] payment: balance/coverage visible without selecting first */
+.pay-tag {
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1px solid #222;
+  border-radius: 8px;
+  padding: 1px 6px;
+}
+.wallet-line { font-size: 12px; margin-top: 4px; }
+.pay-receipt {
+  border: 1px solid #222;
+  border-left: 4px solid #222;
+  background: #f0f0f0;
+  padding: 8px 10px;
+  font-size: 12.5px;
+  margin: 10px 0;
+}
+
+/* [Theme 2/4] inline route to the privacy screen from where users look */
+.privacy-inline {
+  border-top: 1px dashed #999;
+  margin-top: 12px;
+  padding-top: 8px;
+  font-size: 11.5px;
+  color: #333;
+}
+.btn.link.inline {
+  display: inline;
+  width: auto;
+  padding: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* [Theme 5] unmissable ready state — P6's pickup counter is noisy */
+.ready-banner {
+  border: 2px solid #222;
+  background: #222;
+  color: #fff;
+  border-radius: 4px;
+  padding: 12px;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.ready-title { font-size: 15px; font-weight: 700; letter-spacing: 0.04em; }
+.ready-sub { font-size: 12px; margin-top: 4px; }
+.token-box.ready { border-width: 3px; }
+
+/* [Theme 4] profile rows with icons, payment + privacy promoted to top */
+.menu-item .mi-icon {
+  font-size: 15px;
+  width: 22px;
+  flex-shrink: 0;
+}
+.menu-item .mi-text { flex: 1; display: flex; flex-direction: column; }
+.menu-item .mi-text small {
+  font-size: 10.5px;
+  color: #555;
+  margin-top: 1px;
+}
+.menu-item { align-items: center; gap: 8px; }
+
+.saved-method {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #222;
+  border-radius: 4px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: #fff;
+  font-size: 12.5px;
+}
+.saved-method small { color: #444; }
+.danger-btn {
+  border: 1px solid #a10000;
+  color: #a10000;
+  background: #fff;
+  border-radius: 3px;
+  font-size: 11.5px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.muted-tag { font-size: 10.5px; color: #555; }
+
+</style>
+
+<div class="phone" id="phone">
+  <div class="statusbar"><span>9:41</span><span>CanteenGo Prototype v2</span></div>
+
+  <!-- LOGIN -->
+  <div class="screen active no-nav" id="screen-login">
+    <h1>CanteenGo</h1>
+    <p>Campus canteen ordering — skip the line, order ahead.</p>
+
+    <!-- v2: SSO promoted to primary path (Theme 3 — P2, P7 named institute
+         SSO as a precondition for trusting the app with payment) -->
+    <button class="btn" onclick="handleSSO()">Continue with Campus SSO</button>
+    <p class="trust-note">Signs you in through the university portal. CanteenGo
+      never sees your portal password. Data is stored on campus servers.</p>
+
+    <div class="divider"><span>or use a Student/Staff ID</span></div>
+
+    <div class="field">
+      <label for="loginId">Student / Staff ID</label>
+      <input type="text" id="loginId" placeholder="e.g. 21BCS045">
+    </div>
+    <div class="field">
+      <label for="loginPin">PIN (4 digits)</label>
+      <input type="password" id="loginPin" maxlength="4" placeholder="••••">
+      <div class="error-text" id="loginError">Please enter your ID and a 4-digit PIN.</div>
+    </div>
+    <button class="btn secondary" onclick="handleLogin()">Log In</button>
+    <button class="btn link" onclick="showScreen('home', true)">Continue as Guest</button>
+  </div>
+
+  <!-- HOME / BROWSE -->
+  <div class="screen" id="screen-home">
+    <div class="topbar">
+      <span class="title">CanteenGo</span>
+      <button class="icon-btn" onclick="showScreen('cart', true)">Cart<span class="badge" id="cartBadge" style="display:none">0</span></button>
+    </div>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search menu..." oninput="renderItems()">
+      <button class="filter-toggle" onclick="toggleFilterPanel()" title="Filter">Filter &#9660;</button>
+    </div>
+    <div class="filter-panel" id="filterPanel">
+      <label><input type="checkbox" id="vegOnly" onchange="renderItems()"> Vegetarian only</label>
+
+      <!-- v2: hide sold-out toggle (Theme 1 — P7 asked for exactly this) -->
+      <label><input type="checkbox" id="hideSoldOut" onchange="renderItems()"> Hide sold-out items</label>
+
+      <!-- v2: discrete max-price chips instead of a slider (Theme 6 — P3's
+           complaint was that a slider skipped ₹50 straight to ₹75) -->
+      <div class="chip-label">Max price</div>
+      <div class="chip-row" id="priceChips"></div>
+
+      <label>Sort by price:
+        <select id="sortSelect" onchange="renderItems()">
+          <option value="none">Default</option>
+          <option value="low">Low to High</option>
+          <option value="high">High to Low</option>
+        </select>
+      </label>
+    </div>
+    <div class="vendor-tabs" id="vendorTabs"></div>
+    <div class="item-grid" id="itemGrid"></div>
+  </div>
+
+  <!-- ITEM DETAIL -->
+  <div class="screen no-nav" id="screen-item">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title" id="itemVendorName">Item</span>
+    </div>
+    <div class="detail-img">IMG</div>
+    <h2 id="itemName"></h2>
+    <div class="veg-badge">VEG</div>
+    <p id="itemPrice" style="font-weight:700;"></p>
+    <!-- v2: prep time shown BEFORE adding to cart (Theme 5 — P7, P5, P2) -->
+    <div class="prep-line" id="itemPrep"></div>
+    <p id="itemDesc"></p>
+    <div class="allergen-tag" id="itemAllergens"></div>
+
+    <!-- v2: sold-out state now explains itself and offers a next action
+         (Theme 1 — P3 "the disabled msg should have a small written down
+         thing also"; P7 "no popup explanation or restock timer";
+         P4 "lacked a Suggest Similar or Notify when available affordance") -->
+    <div id="itemSoldOutBlock" style="display:none;">
+      <div class="soldout-panel">
+        <div class="soldout-panel-head"><span class="soldout-icon">&#10005;</span> Sold out for today</div>
+        <p class="soldout-panel-body">This stall expects it back <strong>tomorrow from 11:00 AM</strong>.
+          You can't order it right now.</p>
+        <button class="btn secondary" id="notifyBtn" onclick="toggleNotify()">Notify me when it's back</button>
+      </div>
+      <div class="section-label">Available now at this stall</div>
+      <div id="altItems" class="alt-list"></div>
+    </div>
+
+    <div id="itemAvailableBlock">
+      <div class="section-label">Quantity</div>
+      <div class="stepper">
+        <button onclick="changeDetailQty(-1)">&minus;</button>
+        <span class="qty" id="detailQty">1</span>
+        <button onclick="changeDetailQty(1)">+</button>
+      </div>
+      <button class="btn" id="addToCartBtn" onclick="addDetailToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <div class="screen" id="screen-cart">
+    <div class="topbar"><span class="title">Your Cart</span></div>
+    <div id="cartContent"></div>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div class="screen no-nav" id="screen-checkout">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title">Checkout</span>
+    </div>
+    <div class="section-label">Order Summary</div>
+    <div id="checkoutSummary"></div>
+    <div class="section-label">Pickup Time</div>
+    <div class="field">
+      <label><input type="radio" name="pickupTime" value="asap" checked> ASAP (<span id="checkoutEta">~15 min</span>)</label>
+    </div>
+    <div class="field">
+      <label><input type="radio" name="pickupTime" value="slot"> Choose a slot</label>
+      <select id="slotSelect">
+        <option>12:30 PM</option>
+        <option>12:45 PM</option>
+        <option>1:00 PM</option>
+        <option>1:15 PM</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="instructions">Special instructions (optional)</label>
+      <textarea id="instructions" rows="2" placeholder="e.g. no onions"></textarea>
+    </div>
+    <button class="btn" onclick="showScreen('payment')">Continue to Payment</button>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="screen no-nav" id="screen-payment">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title">Payment</span>
+    </div>
+    <div class="summary-row total"><span>Total to pay</span><span id="paymentTotal">₹0</span></div>
+
+    <!-- v2: UPI is first and default. 6 of 7 participants prefer UPI; none
+         preferred the wallet the v1 prototype defaulted to (Theme 3). -->
+    <div class="pay-option selected" data-method="upi" onclick="selectPayment('upi')">
+      <div class="pay-option-head"><span><input type="radio" name="payMethod" checked> UPI</span>
+        <span class="pay-tag">Most used</span></div>
+      <div class="microcopy">You'll be redirected to your UPI app to approve the payment.
+        CanteenGo never sees or stores your UPI PIN, card number or CVV.</div>
+    </div>
+
+    <div class="pay-option" data-method="wallet" onclick="selectPayment('wallet')">
+      <div class="pay-option-head"><span><input type="radio" name="payMethod"> Campus Wallet</span></div>
+      <!-- v2: balance + coverage shown without needing to select first
+           (Theme 3 — P2, P5, P7 all had to hunt for the balance) -->
+      <div class="wallet-line" id="walletLine">Balance ₹450</div>
+      <div class="microcopy">Pre-loaded from the Student Portal. Deducted immediately on confirmation.</div>
+    </div>
+
+    <div class="pay-option" data-method="cash" onclick="selectPayment('cash')">
+      <div class="pay-option-head"><span><input type="radio" name="payMethod"> Cash on Pickup</span></div>
+      <div class="microcopy">Pay at the counter when you collect. Nothing is stored.</div>
+    </div>
+
+    <div class="privacy-inline">
+      What happens to this order's data? <button class="btn link inline" onclick="showScreen('privacy', true)">Data &amp; Privacy &rsaquo;</button>
+    </div>
+
+    <button class="btn" onclick="openConfirmModal()">Pay &amp; Confirm Order</button>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div class="screen no-nav" id="screen-confirmation">
+    <div class="topbar"><span class="title">Order Placed</span></div>
+    <h2>Your order is confirmed</h2>
+    <div class="token-box">
+      <div style="font-size:11px;color:#444;">PICKUP TOKEN</div>
+      <div class="token-num" id="confTokenNum">#000</div>
+      <div style="font-size:12px;margin-top:6px;" id="confVendorCounter"></div>
+    </div>
+    <!-- v2: explicit deduction + resulting balance (Theme 3 — P7 found the
+         deduction confirmation "subtle") -->
+    <div class="pay-receipt" id="confReceipt"></div>
+    <p id="confEta"></p>
+    <button class="btn" onclick="showScreen('tracking', true)">Track Order</button>
+    <button class="btn secondary" onclick="showScreen('home', true)">Back to Home</button>
+  </div>
+
+  <!-- TRACKING / ORDERS -->
+  <div class="screen" id="screen-tracking">
+    <div class="topbar"><span class="title">Orders</span></div>
+    <div id="trackingContent"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="screen-profile">
+    <div class="topbar"><span class="title">Profile</span></div>
+    <p style="font-size:12px;color:#444;" id="profileAccountLine">Guest session</p>
+    <!-- v2: payment + privacy promoted to the top of the menu and given
+         icons (Theme 4 — P6 asked for exactly this ordering; P4 asked for
+         clearer icons; T6 was the slowest task in the study) -->
+    <div class="menu-list">
+      <div class="menu-item" onclick="showScreen('payments', true)">
+        <span class="mi-icon">&#128179;</span>
+        <span class="mi-text"><strong>Payment Methods &amp; Security</strong><small>UPI IDs, wallet, saved methods</small></span>
+        <span class="chev">&rsaquo;</span>
+      </div>
+      <div class="menu-item" onclick="showScreen('privacy', true)">
+        <span class="mi-icon">&#128274;</span>
+        <span class="mi-text"><strong>Data &amp; Privacy</strong><small>What's stored, for how long, who sees it</small></span>
+        <span class="chev">&rsaquo;</span>
+      </div>
+      <div class="menu-item" onclick="showScreen('tracking', true)">
+        <span class="mi-icon">&#128203;</span>
+        <span class="mi-text"><strong>Order History</strong><small>Past and active orders</small></span>
+        <span class="chev">&rsaquo;</span>
+      </div>
+      <div class="menu-item" onclick="handleLogout()">
+        <span class="mi-icon">&#8629;</span>
+        <span class="mi-text"><strong>Log Out</strong></span>
+        <span class="chev">&rsaquo;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT METHODS & SECURITY -->
+  <div class="screen no-nav" id="screen-payments">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title">Payment Methods &amp; Security</span>
+    </div>
+    <div class="section-label">Saved methods</div>
+    <div class="saved-method">
+      <span><strong>UPI</strong><br><small id="savedUpiLine">student@upi</small></span>
+      <button class="danger-btn" onclick="removeUpi()">&#128465; Remove</button>
+    </div>
+    <div class="saved-method">
+      <span><strong>Campus Wallet</strong><br><small>Balance ₹<span id="savedWalletBal">450</span></small></span>
+      <span class="muted-tag">Managed in Student Portal</span>
+    </div>
+    <ul class="privacy-list">
+      <li><strong>No card numbers or CVV are stored.</strong> Card payments, if used, go through the gateway only.</li>
+      <li>UPI payments are approved in your own UPI app — CanteenGo never receives your PIN.</li>
+    </ul>
+    <button class="btn secondary" onclick="showScreen('privacy', true)">View Data &amp; Privacy &rsaquo;</button>
+  </div>
+
+  <!-- DATA & PRIVACY -->
+  <div class="screen no-nav" id="screen-privacy">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title">Data &amp; Privacy</span>
+    </div>
+    <!-- v2: rewritten to answer the four questions participants actually
+         asked (Theme 2). Every line below maps to a participant question. -->
+    <div class="section-label">How long we keep things</div>
+    <ul class="privacy-list">
+      <li><strong>Order history: 90 days</strong>, then permanently deleted. It is not carried over between semesters.</li>
+      <li><strong>Payment records: 90 days</strong> for refund and dispute handling, then deleted.</li>
+    </ul>
+
+    <div class="section-label">Who can see your orders</div>
+    <ul class="privacy-list">
+      <li>The <strong>stall preparing your order</strong> sees your token number, the items, and the pickup time — <strong>not</strong> your name, phone number, or any other order you've placed.</li>
+      <li><strong>Canteen vendors cannot see</strong> your transaction history or personal details.</li>
+      <li>Campus administrators can see anonymised totals only (e.g. "180 orders on Tuesday").</li>
+    </ul>
+
+    <div class="section-label">What we never collect</div>
+    <ul class="privacy-list">
+      <li><strong>Location is never collected</strong> — not in the background, and not at pickup.</li>
+      <li><strong>No spending profile is built</strong>, and nothing is sold or shared with advertisers.</li>
+      <li>No card number or CVV is ever stored.</li>
+    </ul>
+
+    <div class="section-label">Your controls</div>
+    <button class="btn secondary" onclick="clearHistory()">Clear Order History Now</button>
+    <button class="btn secondary" onclick="downloadData()">Download My Data</button>
+  </div>
+
+  <!-- Payment confirm modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <h2>Confirm &amp; Pay</h2>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button class="btn secondary" onclick="closeConfirmModal()">Cancel</button>
+        <button class="btn" onclick="confirmPayment()">Confirm &amp; Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="bottom-nav" id="bottomNav">
+    <button class="nav-btn" data-tab="home" onclick="showScreen('home', true)"><span class="nav-icon">&#8962;</span>Home</button>
+    <button class="nav-btn" data-tab="cart" onclick="showScreen('cart', true)"><span class="nav-icon">&#128722;</span>Cart</button>
+    <button class="nav-btn" data-tab="tracking" onclick="showScreen('tracking', true)"><span class="nav-icon">&#9201;</span>Orders</button>
+    <button class="nav-btn" data-tab="profile" onclick="showScreen('profile', true)"><span class="nav-icon">&#9782;</span>Profile</button>
+  </div>
+</div>
+
+<script>
+/* CanteenGo — Low-Fidelity Prototype v2
+   Plain JS, in-memory state (no backend). Built to support the task flow in
+   protocol/study_protocol.md (T1-T6).
+
+   v2 changes are driven by the September 2026 interview round (n=7); each is
+   marked [Theme N] against the theme in research/04_qualitative_analysis.md.
+*/
+
+// ---------- Data ----------
+const vendors = [
+  { id: 'all', name: 'All' },
+  { id: 'tandoori', name: 'Tandoori Treats' },
+  { id: 'dosa', name: 'Dosa Corner' },
+  { id: 'wok', name: 'Wok This Way' },
+  { id: 'brew', name: 'Brew & Bake' },
+];
+
+// prep = minutes to prepare, surfaced before ordering [Theme 5]
+const items = [
+  { id: 'i1', vendor: 'tandoori', name: 'Paneer Butter Masala Thali', price: 120, veg: true, soldOut: false, prep: 14, allergens: ['Dairy'], desc: 'Cottage cheese simmered in a rich tomato-butter gravy, served with rice.' },
+  { id: 'i2', vendor: 'tandoori', name: 'Dal Makhani Roll', price: 60, veg: true, soldOut: false, prep: 8, allergens: ['Dairy', 'Gluten'], desc: 'Slow-cooked black lentils wrapped in a soft roti roll.' },
+  { id: 'i3', vendor: 'tandoori', name: 'Chole Bhature', price: 80, veg: true, soldOut: true, prep: 12, allergens: ['Gluten'], desc: 'Spiced chickpea curry with fried bread.' },
+  { id: 'i4', vendor: 'tandoori', name: 'Butter Naan', price: 30, veg: true, soldOut: false, prep: 6, allergens: ['Gluten', 'Dairy'], desc: 'Tandoor-baked leavened bread brushed with butter.' },
+  { id: 'i5', vendor: 'dosa', name: 'Masala Dosa', price: 70, veg: true, soldOut: false, prep: 10, allergens: [], desc: 'Crisp rice crepe filled with spiced potato masala, served with sambar and chutney.' },
+  { id: 'i6', vendor: 'dosa', name: 'Idli Sambar', price: 50, veg: true, soldOut: false, prep: 5, allergens: [], desc: 'Steamed rice cakes served with lentil sambar and coconut chutney.' },
+  { id: 'i7', vendor: 'dosa', name: 'Filter Coffee', price: 25, veg: true, soldOut: false, prep: 3, allergens: ['Dairy'], desc: 'South Indian style filter coffee.' },
+  { id: 'i8', vendor: 'dosa', name: 'Rava Upma', price: 55, veg: true, soldOut: false, prep: 7, allergens: ['Gluten'], desc: 'Savoury semolina porridge with vegetables and curry leaves.' },
+  { id: 'i9', vendor: 'wok', name: 'Veg Hakka Noodles', price: 90, veg: true, soldOut: false, prep: 11, allergens: ['Gluten', 'Soy'], desc: 'Stir-fried noodles with mixed vegetables in a light soy sauce.' },
+  { id: 'i10', vendor: 'wok', name: 'Chilli Paneer', price: 100, veg: true, soldOut: false, prep: 13, allergens: ['Dairy', 'Soy'], desc: 'Crispy cottage cheese tossed in a spicy Indo-Chinese sauce.' },
+  { id: 'i11', vendor: 'wok', name: 'Spring Rolls', price: 70, veg: true, soldOut: true, prep: 9, allergens: ['Gluten'], desc: 'Crispy rolls stuffed with vegetables.' },
+  { id: 'i12', vendor: 'brew', name: 'Cold Coffee', price: 60, veg: true, soldOut: false, prep: 4, allergens: ['Dairy'], desc: 'Blended chilled coffee with milk.' },
+  { id: 'i13', vendor: 'brew', name: 'Blueberry Muffin', price: 45, veg: true, soldOut: false, prep: 2, allergens: ['Gluten', 'Egg', 'Dairy'], desc: 'Freshly baked muffin with blueberries.' },
+  { id: 'i14', vendor: 'brew', name: 'Veg Sandwich', price: 65, veg: true, soldOut: false, prep: 6, allergens: ['Gluten'], desc: 'Grilled sandwich with mixed vegetables and chutney.' },
+  { id: 'i15', vendor: 'brew', name: 'Choco Croissant', price: 55, veg: true, soldOut: false, prep: 3, allergens: ['Gluten', 'Egg', 'Dairy'], desc: 'Flaky croissant filled with chocolate.' },
+];
+
+const PRICE_CAPS = [
+  { label: 'Any', value: 0 },
+  { label: '≤ ₹50', value: 50 },
+  { label: '≤ ₹75', value: 75 },
+  { label: '≤ ₹100', value: 100 },
+];
+
+// ---------- State ----------
+let cart = [];
+let activeVendor = 'all';
+let currentDetailItem = null;
+let detailQty = 1;
+let selectedPayMethod = 'upi';   // [Theme 3] UPI is the default, not the wallet
+let maxPrice = 0;                // [Theme 6] discrete cap, not a slider
+let currentOrder = null;
+let orderCounter = 481;
+let walletBalance = 450;
+let savedUpi = 'student@upi';
+let statusStages = ['Placed', 'Preparing', 'Ready for Pickup', 'Picked Up'];
+let statusIndex = 0;
+let statusTimer = null;
+let notifyList = [];             // [Theme 1] restock notification requests
+let pastOrders = [
+  { token: '#356', vendor: 'Dosa Corner', total: 95, when: 'Yesterday, 1:04 PM' },
+];
+let orderHistoryCleared = false;
+let isGuest = true;
+
+// ---------- Navigation ----------
+// The four bottom-nav tabs are root screens: landing on one always starts a
+// fresh back-stack for whatever you drill into next from there.
+const TAB_SCREENS = ['home', 'cart', 'tracking', 'profile'];
+let navStack = [];
+
+function activateScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + id).classList.add('active');
+
+  const nav = document.getElementById('bottomNav');
+  if (TAB_SCREENS.includes(id)) {
+    nav.style.display = 'flex';
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.tab === id);
+    });
+  } else {
+    nav.style.display = 'none';
+  }
+
+  if (id === 'home') renderItems();
+  if (id === 'cart') renderCart();
+  if (id === 'tracking') renderTracking();
+  if (id === 'profile') renderProfile();
+  if (id === 'payments') renderPayments();
+  if (id === 'checkout') renderCheckout();
+  if (id === 'payment') renderPayment();
+}
+
+function showScreen(id, isTab) {
+  const activeEl = document.querySelector('.screen.active');
+  const fromId = activeEl ? activeEl.id.replace('screen-', '') : null;
+
+  if (fromId && fromId !== id) {
+    // Jumping to a tab root (Home/Cart/Orders/Profile) starts a clean
+    // back-stack. Any other move records where we came from, so the
+    // topbar back button can return to the real previous screen instead
+    // of a single hardcoded destination.
+    navStack = TAB_SCREENS.includes(id) ? [] : [...navStack, fromId];
+  }
+
+  activateScreen(id);
+}
+
+// Used by every topbar back button. Pops the actual screen the user
+// arrived from (falls back to Home if the stack is empty, e.g. on a
+// hard refresh mid-flow).
+function goBack() {
+  activateScreen(navStack.pop() || 'home');
+}
+
+// ---------- Login ----------
+function handleSSO() {
+  // [Theme 3] Simulated institute single sign-on, requested by P2 and P7.
+  isGuest = false;
+  showToast('Signed in via Campus SSO');
+  showScreen('home', true);
+}
+
+function handleLogin() {
+  const idVal = document.getElementById('loginId').value.trim();
+  const pin = document.getElementById('loginPin').value.trim();
+  const err = document.getElementById('loginError');
+  if (!idVal || !/^\d{4}$/.test(pin)) {
+    err.textContent = !idVal ? 'Please enter your Student/Staff ID.' : 'PIN must be exactly 4 digits.';
+    err.classList.add('show');
+    return;
+  }
+  err.classList.remove('show');
+  isGuest = false;
+  showScreen('home', true);
+}
+
+function handleLogout() {
+  isGuest = true;
+  cart = [];
+  navStack = [];
+  updateCartBadge();
+  document.getElementById('loginId').value = '';
+  document.getElementById('loginPin').value = '';
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-login').classList.add('active');
+  document.getElementById('bottomNav').style.display = 'none';
+}
+
+// ---------- Home / browse ----------
+function renderVendorTabs() {
+  const wrap = document.getElementById('vendorTabs');
+  wrap.innerHTML = '';
+  vendors.forEach(v => {
+    const btn = document.createElement('button');
+    btn.className = 'vendor-tab' + (v.id === activeVendor ? ' active' : '');
+    btn.textContent = v.name;
+    btn.onclick = () => { activeVendor = v.id; renderVendorTabs(); renderItems(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderPriceChips() {
+  const wrap = document.getElementById('priceChips');
+  wrap.innerHTML = '';
+  PRICE_CAPS.forEach(c => {
+    const btn = document.createElement('button');
+    btn.className = 'chip' + (c.value === maxPrice ? ' active' : '');
+    btn.textContent = c.label;
+    btn.onclick = () => { maxPrice = c.value; renderPriceChips(); renderItems(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function toggleFilterPanel() {
+  document.getElementById('filterPanel').classList.toggle('show');
+}
+
+function renderItems() {
+  renderVendorTabs();
+  renderPriceChips();
+  const search = (document.getElementById('searchInput').value || '').toLowerCase();
+  const vegOnly = document.getElementById('vegOnly').checked;
+  const hideSoldOut = document.getElementById('hideSoldOut').checked;
+  const sort = document.getElementById('sortSelect').value;
+
+  let list = items.filter(it => {
+    if (activeVendor !== 'all' && it.vendor !== activeVendor) return false;
+    if (search && !it.name.toLowerCase().includes(search)) return false;
+    if (vegOnly && !it.veg) return false;
+    if (maxPrice && it.price > maxPrice) return false;
+    if (hideSoldOut && it.soldOut) return false;   // [Theme 1] P7's request
+    return true;
+  });
+
+  if (sort === 'low') list = [...list].sort((a, b) => a.price - b.price);
+  if (sort === 'high') list = [...list].sort((a, b) => b.price - a.price);
+
+  const grid = document.getElementById('itemGrid');
+  grid.innerHTML = '';
+  if (list.length === 0) {
+    grid.innerHTML = '<p style="grid-column:1/-1;color:#555;">No items match your search/filters.</p>';
+    return;
+  }
+  list.forEach(it => {
+    const card = document.createElement('div');
+    card.className = 'item-card' + (it.soldOut ? ' soldout' : '');
+    card.onclick = () => openItemDetail(it.id);
+    // [Theme 1] Availability is now legible on the grid, before any tap:
+    // a ribbon over the image plus an icon + text label, not grey shading.
+    card.innerHTML = `
+      <div class="item-img">IMG
+        ${it.soldOut ? '<span class="soldout-ribbon"><span class="soldout-icon">&#10005;</span> SOLD OUT</span>' : ''}
+      </div>
+      <div class="item-name">${it.name}</div>
+      <div class="veg-badge">VEG</div>
+      <div class="item-price">₹${it.price}</div>
+      ${it.soldOut
+        ? '<div class="soldout-sub">Back tomorrow · tap for alternatives</div>'
+        : `<div class="prep-badge">&#9201; ~${it.prep} min</div>
+           <button class="item-add-btn" data-add>Add</button>`}
+    `;
+    if (!it.soldOut) {
+      card.querySelector('[data-add]').onclick = (e) => {
+        e.stopPropagation();
+        addToCart(it.id, 1);
+        showToast(it.name + ' added to cart');
+      };
+    }
+    grid.appendChild(card);
+  });
+}
+
+// ---------- Item detail ----------
+function openItemDetail(itemId) {
+  const it = items.find(x => x.id === itemId);
+  currentDetailItem = it;
+  detailQty = 1;
+  const vendorName = vendors.find(v => v.id === it.vendor).name;
+  document.getElementById('itemVendorName').textContent = vendorName;
+  document.getElementById('itemName').textContent = it.name;
+  document.getElementById('itemPrice').textContent = '₹' + it.price;
+  document.getElementById('itemDesc').textContent = it.desc;
+  document.getElementById('itemAllergens').textContent = it.allergens.length ? 'Contains: ' + it.allergens.join(', ') : '';
+  document.getElementById('detailQty').textContent = detailQty;
+  document.getElementById('itemPrep').innerHTML = it.soldOut
+    ? ''
+    : `&#9201; Usually ready in <strong>~${it.prep} min</strong>`;
+
+  const soldOutBlock = document.getElementById('itemSoldOutBlock');
+  const availBlock = document.getElementById('itemAvailableBlock');
+  if (it.soldOut) {
+    soldOutBlock.style.display = 'block';
+    availBlock.style.display = 'none';
+    renderNotifyBtn();
+    renderAlternatives(it);
+  } else {
+    soldOutBlock.style.display = 'none';
+    availBlock.style.display = 'block';
+    updateAddBtnLabel();
+  }
+  showScreen('item');
+}
+
+// [Theme 1] P4 asked for a "Suggest Similar" affordance on unavailable items.
+function renderAlternatives(it) {
+  const wrap = document.getElementById('altItems');
+  const alts = items.filter(x => x.vendor === it.vendor && !x.soldOut).slice(0, 3);
+  wrap.innerHTML = alts.map(a => `
+    <div class="alt-row" onclick="openItemDetail('${a.id}')">
+      <span class="alt-name">${a.name}</span>
+      <span class="alt-meta">₹${a.price} · ~${a.prep} min</span>
+      <span class="chev">&rsaquo;</span>
+    </div>`).join('');
+}
+
+// [Theme 1] P4/P7 asked for a restock notification instead of a dead end.
+function toggleNotify() {
+  const id = currentDetailItem.id;
+  const i = notifyList.indexOf(id);
+  if (i === -1) {
+    notifyList.push(id);
+    showToast("We'll notify you when " + currentDetailItem.name + ' is back');
+  } else {
+    notifyList.splice(i, 1);
+    showToast('Notification cancelled');
+  }
+  renderNotifyBtn();
+}
+
+function renderNotifyBtn() {
+  const btn = document.getElementById('notifyBtn');
+  const on = notifyList.includes(currentDetailItem.id);
+  btn.textContent = on ? "✓ We'll notify you — tap to cancel" : "Notify me when it's back";
+  btn.classList.toggle('active', on);
+}
+
+function changeDetailQty(delta) {
+  detailQty = Math.max(1, detailQty + delta);
+  document.getElementById('detailQty').textContent = detailQty;
+  updateAddBtnLabel();
+}
+
+function updateAddBtnLabel() {
+  if (!currentDetailItem) return;
+  document.getElementById('addToCartBtn').textContent = `Add to Cart — ₹${currentDetailItem.price * detailQty}`;
+}
+
+function addDetailToCart() {
+  addToCart(currentDetailItem.id, detailQty);
+  showToast(currentDetailItem.name + ' added to cart');
+  showScreen('home', true);
+}
+
+// ---------- Cart ----------
+function addToCart(itemId, qty) {
+  const existing = cart.find(c => c.itemId === itemId);
+  if (existing) existing.qty += qty;
+  else cart.push({ itemId, qty });
+  updateCartBadge();
+}
+
+function changeCartQty(itemId, delta) {
+  const line = cart.find(c => c.itemId === itemId);
+  if (!line) return;
+  line.qty = Math.max(1, line.qty + delta);
+  renderCart();
+  updateCartBadge();
+}
+
+function removeFromCart(itemId) {
+  cart = cart.filter(c => c.itemId !== itemId);
+  renderCart();
+  updateCartBadge();
+}
+
+function updateCartBadge() {
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  const badge = document.getElementById('cartBadge');
+  if (count > 0) {
+    badge.style.display = 'inline-block';
+    badge.textContent = count;
+  } else {
+    badge.style.display = 'none';
+  }
+}
+
+function cartTotal() {
+  return cart.reduce((sum, c) => {
+    const it = items.find(x => x.id === c.itemId);
+    return sum + it.price * c.qty;
+  }, 0);
+}
+
+// [Theme 5] Prep estimate for the whole cart = the slowest item in it.
+function cartPrepMinutes() {
+  if (cart.length === 0) return 0;
+  return Math.max(...cart.map(c => items.find(x => x.id === c.itemId).prep));
+}
+
+function renderCart() {
+  const wrap = document.getElementById('cartContent');
+  if (cart.length === 0) {
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <p>Your cart is empty.</p>
+        <p>Browse the menu to add items.</p>
+        <button class="btn" onclick="showScreen('home', true)">Browse Menu</button>
+      </div>`;
+    return;
+  }
+  let html = '';
+  cart.forEach(c => {
+    const it = items.find(x => x.id === c.itemId);
+    html += `
+      <div class="cart-line">
+        <div>
+          <div class="cart-line-name">${it.name}</div>
+          <div class="cart-line-sub">₹${it.price} each · ~${it.prep} min</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <div class="stepper">
+            <button onclick="changeCartQty('${it.id}', -1)">&minus;</button>
+            <span class="qty">${c.qty}</span>
+            <button onclick="changeCartQty('${it.id}', 1)">+</button>
+          </div>
+          <button class="remove-link" onclick="removeFromCart('${it.id}')">remove</button>
+        </div>
+      </div>`;
+  });
+  const total = cartTotal();
+  html += `
+    <div class="summary-row"><span>Estimated ready time</span><span>~${cartPrepMinutes()} min</span></div>
+    <div class="summary-row total"><span>Subtotal</span><span>₹${total}</span></div>
+    <button class="btn" onclick="showScreen('checkout')">Proceed to Checkout</button>`;
+  wrap.innerHTML = html;
+}
+
+// ---------- Checkout ----------
+function renderCheckout() {
+  const wrap = document.getElementById('checkoutSummary');
+  let html = '';
+  cart.forEach(c => {
+    const it = items.find(x => x.id === c.itemId);
+    html += `<div class="summary-row"><span>${it.name} × ${c.qty}</span><span>₹${it.price * c.qty}</span></div>`;
+  });
+  html += `<div class="summary-row total"><span>Total</span><span>₹${cartTotal()}</span></div>`;
+  wrap.innerHTML = html;
+  document.getElementById('checkoutEta').textContent = `~${cartPrepMinutes()} min`;
+}
+
+// ---------- Payment ----------
+function renderPayment() {
+  const total = cartTotal();
+  document.getElementById('paymentTotal').textContent = '₹' + total;
+  // [Theme 3] Balance and whether it covers this order, visible without
+  // selecting the method first (P2, P5, P7 all had to go looking).
+  const covers = walletBalance >= total;
+  document.getElementById('walletLine').innerHTML = covers
+    ? `Balance ₹${walletBalance} — <strong>covers this order</strong> (₹${walletBalance - total} left after)`
+    : `Balance ₹${walletBalance} — <strong>not enough</strong> for this ₹${total} order`;
+}
+
+function selectPayment(method) {
+  selectedPayMethod = method;
+  document.querySelectorAll('.pay-option').forEach(el => {
+    const isSel = el.dataset.method === method;
+    el.classList.toggle('selected', isSel);
+    el.querySelector('input[type=radio]').checked = isSel;
+  });
+}
+
+function openConfirmModal() {
+  if (cart.length === 0) { showToast('Your cart is empty'); return; }
+  const methodLabel = { upi: 'UPI', wallet: 'Campus Wallet', cash: 'Cash on Pickup' }[selectedPayMethod];
+  const total = cartTotal();
+  let extra = '';
+  if (selectedPayMethod === 'wallet') extra = ` Your wallet balance will go from ₹${walletBalance} to ₹${walletBalance - total}.`;
+  if (selectedPayMethod === 'upi') extra = ' You will approve this in your UPI app.';
+  if (selectedPayMethod === 'cash') extra = ' You will pay at the counter on pickup.';
+  document.getElementById('modalText').textContent =
+    `Confirm your order for ₹${total} using ${methodLabel}?` + extra;
+  document.getElementById('confirmModal').classList.add('show');
+}
+
+function closeConfirmModal() {
+  document.getElementById('confirmModal').classList.remove('show');
+}
+
+function confirmPayment() {
+  closeConfirmModal();
+  const total = cartTotal();
+  const vendorIds = [...new Set(cart.map(c => items.find(x => x.id === c.itemId).vendor))];
+  const vendorName = vendorIds.length === 1 ? vendors.find(v => v.id === vendorIds[0]).name : 'Multiple Vendors';
+  const prep = cartPrepMinutes();
+  orderCounter += 1;
+
+  let receipt;
+  if (selectedPayMethod === 'wallet') {
+    walletBalance -= total;
+    receipt = `₹${total} deducted from Campus Wallet. New balance: ₹${walletBalance}.`;
+  } else if (selectedPayMethod === 'upi') {
+    receipt = `₹${total} paid via UPI. No card number or PIN was stored.`;
+  } else {
+    receipt = `₹${total} due in cash at the counter. Nothing has been charged.`;
+  }
+
+  currentOrder = {
+    token: '#' + orderCounter,
+    vendor: vendorName,
+    total,
+    prep,
+    counter: vendorIds.length === 1 ? (vendorIds[0] === 'tandoori' ? 1 : vendorIds[0] === 'dosa' ? 2 : vendorIds[0] === 'wok' ? 3 : 4) : '—',
+  };
+  statusIndex = 0;
+  cart = [];
+  updateCartBadge();
+
+  document.getElementById('confTokenNum').textContent = currentOrder.token;
+  document.getElementById('confVendorCounter').textContent = `${currentOrder.vendor} — Counter ${currentOrder.counter}`;
+  document.getElementById('confReceipt').textContent = receipt;
+  document.getElementById('confEta').textContent = `Estimated ready in ~${prep} minutes. We'll alert you when it's ready — you don't need to listen for your number.`;
+  showScreen('confirmation');
+
+  if (statusTimer) clearInterval(statusTimer);
+  statusTimer = setInterval(() => {
+    if (statusIndex < statusStages.length - 1) {
+      statusIndex += 1;
+      if (statusIndex === 2) showToast('Order ' + currentOrder.token + ' is READY — Counter ' + currentOrder.counter);
+      if (document.getElementById('screen-tracking').classList.contains('active')) renderTracking();
+    } else {
+      clearInterval(statusTimer);
+    }
+  }, 10000);
+}
+
+// ---------- Tracking ----------
+function renderTracking() {
+  const wrap = document.getElementById('trackingContent');
+  let html = '';
+  if (currentOrder) {
+    const isReady = statusIndex === 2;
+    // [Theme 5] P6's frustration is the noisy pickup counter, not the queue:
+    // the ready state has to be unmissable on the user's own screen.
+    if (isReady) {
+      html += `<div class="ready-banner">
+        <div class="ready-title">&#9989; READY FOR PICKUP</div>
+        <div class="ready-sub">Collect token ${currentOrder.token} at Counter ${currentOrder.counter}</div>
+      </div>`;
+    }
+    html += `
+      <div class="token-box${isReady ? ' ready' : ''}">
+        <div style="font-size:11px;color:#444;">PICKUP TOKEN</div>
+        <div class="token-num">${currentOrder.token}</div>
+        <div style="font-size:12px;margin-top:6px;">${currentOrder.vendor} — Counter ${currentOrder.counter}</div>
+      </div>
+      <div class="status-stepper">`;
+    statusStages.forEach((stage, i) => {
+      const cls = i < statusIndex ? 'done' : (i === statusIndex ? 'current' : '');
+      html += `<div class="status-step ${cls}"><span class="dot"></span>${stage}</div>`;
+    });
+    html += `</div>
+      <button class="btn secondary sim-btn" onclick="advanceOrderStatus()">Simulate next stage →</button>
+      <div class="hint">(Prototype control — advances status for demo purposes; updates automatically every 10s in a real session.)</div>`;
+  } else {
+    html += `<div class="empty-state"><p>No active orders.</p><button class="btn" onclick="showScreen('home', true)">Place an Order</button></div>`;
+  }
+
+  html += `<div class="section-label">Past Orders</div>`;
+  if (orderHistoryCleared || pastOrders.length === 0) {
+    html += `<p style="font-size:12px;color:#555;">No past orders.</p>`;
+  } else {
+    pastOrders.forEach(o => {
+      html += `<div class="past-order">${o.token} — ${o.vendor} — ₹${o.total} <br>${o.when}</div>`;
+    });
+  }
+  // [Theme 4] Three participants looked for privacy controls in Order History
+  // before finding Profile, so the link is placed where they actually go.
+  html += `<div class="privacy-inline">Order history is kept for 90 days.
+    <button class="btn link inline" onclick="showScreen('privacy', true)">Manage or clear it &rsaquo;</button></div>`;
+  wrap.innerHTML = html;
+}
+
+function advanceOrderStatus() {
+  if (!currentOrder) return;
+  if (statusIndex < statusStages.length - 1) statusIndex += 1;
+  if (statusIndex === statusStages.length - 1) {
+    pastOrders.unshift({ token: currentOrder.token, vendor: currentOrder.vendor, total: currentOrder.total, when: 'Just now' });
+  }
+  renderTracking();
+}
+
+// ---------- Profile / payments / privacy ----------
+function renderProfile() {
+  document.getElementById('profileAccountLine').textContent = isGuest
+    ? 'Guest session'
+    : 'Logged in as ' + (document.getElementById('loginId').value || 'Campus SSO account');
+}
+
+function renderPayments() {
+  document.getElementById('savedUpiLine').textContent = savedUpi || 'No UPI ID saved';
+  document.getElementById('savedWalletBal').textContent = walletBalance;
+}
+
+function removeUpi() {
+  savedUpi = '';
+  renderPayments();
+  showToast('Saved UPI ID removed');
+}
+
+function clearHistory() {
+  orderHistoryCleared = true;
+  pastOrders = [];
+  showToast('Order history cleared');
+}
+
+function downloadData() {
+  showToast('Your data summary has been prepared (prototype)');
+}
+
+// ---------- Toast ----------
+let toastTimer = null;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+// ---------- Init ----------
+document.getElementById('bottomNav').style.display = 'none';
+renderVendorTabs();
+renderPriceChips();
+
+</script>

@@ -1,0 +1,241 @@
+<title>The CanteenGo Dataset</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#14181c; --ink-muted:#565f66; --line:#dcdfd9;
+  --accent:#2a3d66; --accent-soft:#e4e9f2; --amber-ink:#a8671c; --amber-soft:#f4e6d3;
+  --good:#0ca30c; --warn:#fab219; --crit:#d03b3b;
+  --good-soft:#e3f5e3; --warn-soft:#fef2da; --crit-soft:#fae2e2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171b; --surface:#1c2025; --ink:#eceef0; --ink-muted:#9aa3ab; --line:#33383e;
+    --accent:#8fa8dd; --accent-soft:#212a3c; --amber-ink:#d99a4e; --amber-soft:#3a2c18;
+    --good-soft:#173318; --warn-soft:#3a2c10; --crit-soft:#3a1f1f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171b; --surface:#1c2025; --ink:#eceef0; --ink-muted:#9aa3ab; --line:#33383e;
+  --accent:#8fa8dd; --accent-soft:#212a3c; --amber-ink:#d99a4e; --amber-soft:#3a2c18;
+  --good-soft:#173318; --warn-soft:#3a2c10; --crit-soft:#3a1f1f;
+}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",Arial,sans-serif;margin:0;padding-block:0;}
+.wrap{max-width:920px;margin:0 auto;padding:40px 20px 60px;}
+code{font-family:"IBM Plex Mono",monospace;font-size:0.92em;background:var(--accent-soft);padding:1px 5px;border-radius:3px;}
+
+.masthead{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:8px;display:flex;flex-direction:column;gap:12px;}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber-ink);}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(28px,4.4vw,40px);margin:0;text-wrap:balance;}
+.sub{color:var(--ink-muted);font-size:16px;max-width:70ch;line-height:1.6;margin:0;}
+
+.callout{background:var(--amber-soft);border:1px solid var(--amber-ink);border-radius:6px;padding:14px 16px;font-size:14px;line-height:1.62;margin:22px 0;max-width:78ch;}
+.callout b{color:var(--amber-ink);}
+
+section{margin:44px 0;}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px;}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:22px;margin:0;}
+.sec-desc{color:var(--ink-muted);font-size:14px;max-width:78ch;line-height:1.6;margin:8px 0 18px;}
+p{line-height:1.68;font-size:14.5px;max-width:72ch;}
+
+.persona-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.persona{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;}
+.persona .pname{font-weight:700;font-size:15px;}
+.persona .prole{font-size:12px;color:var(--ink-muted);margin-bottom:8px;}
+.persona .ptrait{font-size:13px;line-height:1.5;margin-bottom:10px;}
+.sus-bar-row{display:flex;align-items:center;gap:8px;}
+.sus-bar-track{flex:1;height:8px;background:var(--accent-soft);border-radius:4px;overflow:hidden;}
+.sus-bar-fill{height:100%;border-radius:4px;}
+.sus-bar-val{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;min-width:38px;text-align:right;}
+.sus-bar-label{font-size:10px;color:var(--ink-muted);margin-top:3px;}
+
+.task-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.task-card{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;}
+.task-card .tid{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);}
+.task-card .tname{font-weight:600;font-size:13.5px;margin:3px 0 5px;}
+.task-card .tdesc{font-size:12.5px;color:var(--ink-muted);line-height:1.5;}
+
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;}
+table.heatmap{border-collapse:collapse;width:100%;font-size:13px;background:var(--surface);}
+table.heatmap th, table.heatmap td{padding:9px 8px;text-align:center;border-bottom:1px solid var(--line);border-right:1px solid var(--line);}
+table.heatmap th:last-child, table.heatmap td:last-child{border-right:none;}
+table.heatmap tr:last-child td{border-bottom:none;}
+table.heatmap th{font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink-muted);font-weight:500;background:var(--bg);}
+table.heatmap td.rowhead{text-align:left;font-weight:600;font-size:12.5px;background:var(--bg);white-space:nowrap;}
+table.heatmap tr.avg-row td{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:12px;border-top:2px solid var(--ink);}
+.cell{display:inline-flex;align-items:center;justify-content:center;width:34px;height:26px;border-radius:5px;font-weight:700;font-size:13px;}
+.cell.good{background:var(--good-soft);color:var(--good);}
+.cell.warn{background:var(--warn-soft);color:#8a5c00;}
+.cell.crit{background:var(--crit-soft);color:var(--crit);}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .cell.warn{color:var(--warn);} }
+:root[data-theme="dark"] .cell.warn{color:var(--warn);}
+.dagger{font-size:10px;vertical-align:super;margin-left:1px;}
+
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink-muted);margin-top:14px;align-items:center;}
+.legend-item{display:flex;align-items:center;gap:7px;}
+
+.chart-card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 22px;}
+.chart-row{display:grid;grid-template-columns:110px 1fr 46px;align-items:center;gap:10px;margin-bottom:10px;font-size:13px;}
+.chart-row .cr-name{font-weight:600;}
+.chart-row .cr-track{position:relative;height:16px;background:var(--accent-soft);border-radius:4px;}
+.chart-row .cr-fill{height:100%;border-radius:4px;}
+.chart-row .cr-val{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;font-weight:600;}
+.benchmark-line{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55;}
+.benchmark-label{font-size:10.5px;color:var(--ink-muted);margin-top:6px;text-align:right;}
+
+.custom-items{display:flex;flex-direction:column;gap:8px;margin-top:6px;}
+.ci-row{display:grid;grid-template-columns:1fr 180px 40px;align-items:center;gap:10px;font-size:13px;}
+.ci-track{height:10px;background:var(--accent-soft);border-radius:4px;overflow:hidden;}
+.ci-fill{height:100%;border-radius:4px;background:var(--accent);}
+.ci-val{font-family:"IBM Plex Mono",monospace;text-align:right;font-size:12px;}
+
+.takeaway-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;}
+.takeaway{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:14px 16px;}
+.takeaway h4{margin:0 0 6px;font-size:14px;font-family:"Source Serif 4",Georgia,serif;}
+.takeaway p{margin:0;font-size:13px;color:var(--ink-muted);}
+
+footer{border-top:1px solid var(--line);padding-top:20px;margin-top:44px;font-size:12px;color:var(--ink-muted);line-height:1.6;}
+footer a{color:var(--accent);}
+
+@media (max-width: 560px){ .chart-row{grid-template-columns:90px 1fr 40px;} }
+</style>
+
+<div class="wrap">
+  <div class="masthead">
+    <span class="eyebrow">CanteenGo · Usability Study — plain-language walkthrough</span>
+    <h1>The dataset, explained</h1>
+    <p class="sub">Seven people tested the CanteenGo prototype on 15 September 2026. This page walks through who they were, what they were asked to do, how each one got on, and how their answers turn into the numbers in the report — without needing to read the report first.</p>
+  </div>
+
+  <div class="callout">
+    <b>How to read these numbers.</b> Everyone finished every task, so "did they succeed?" separates nobody. What actually distinguishes the tasks is how <em>easy</em> people found them and how many mistakes they made along the way. One important caveat: participants recorded their own times and error counts rather than being observed with a stopwatch, so timings are rough estimates and are used to rank tasks, not to measure them precisely. Full detail: <code>research/02_participants.md</code>.
+  </div>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">1</span><h2>The seven people</h2></div>
+    <p class="sec-desc">All were recruited from the researcher's own campus circle. The bar shows their overall System Usability Scale score, explained in section 4. Notice how similar they all are — that similarity is the study's biggest weakness, and section 5 explains why.</p>
+    <div class="persona-grid">
+      <div class="persona"><div class="pname">P1</div><div class="prole">22 · 4th-year · eats on campus daily</div><div class="ptrait">Gave short answers and rough time estimates. The only person who found order tracking confusing.</div>
+        <div class="sus-bar-row"><div class="sus-bar-track"><div class="sus-bar-fill" style="width:62.5%;background:var(--warn);"></div></div><div class="sus-bar-val">62.5</div></div>
+        <div class="sus-bar-label">Below the sample average</div></div>
+      <div class="persona"><div class="pname">P2</div><div class="prole">19 · 2nd-year · 8+ visits a week</div><div class="ptrait">Spotted the sold-out problem most precisely — and proposed the fix that was built.</div>
+        <div class="sus-bar-row"><div class="sus-bar-track"><div class="sus-bar-fill" style="width:82.5%;background:var(--good);"></div></div><div class="sus-bar-val">82.5</div></div>
+        <div class="sus-bar-label">Excellent</div></div>
+      <div class="persona"><div class="pname">P3</div><div class="prole">21 · 4th-year · 12 visits a week</div><div class="ptrait">Heaviest user, and the only one who prefers cash — yet rated the app second-highest.</div>
+        <div class="sus-bar-row"><div class="sus-bar-track"><div class="sus-bar-fill" style="width:97.5%;background:var(--good);"></div></div><div class="sus-bar-val">97.5</div></div>
+        <div class="sus-bar-label">Excellent</div></div>
+      <div class="persona"><div class="pname">P4</div><div class="prole">21 · 4th-year · 10 visits a week</div><div class="ptrait">Gave a perfect score and still found two real problems. Asked for clearer icons.</div>
+        <div class="sus-bar-row"><div class="sus-bar-track"><div class="sus-bar-fill" style="width:100%;background:var(--good);"></div></div><div class="sus-bar-val">100</div></div>
+        <div class="sus-bar-label">Excellent</div></div>
+      <div class="persona"><div class="pname">P5</div><div class="prole">20 · 3rd-year · 6 visits a week</div><div class="ptrait">Struggled most with finding saved payment details — rated that task 3 out of 5.</div>
+        <div class="sus-bar-row"><div class="sus-bar-track"><div class="sus-bar-fill" style="width:80%;background:var(--good);"></div></div><div class="sus-bar-val">80</div></div>
+        <div class="sus-bar-label">Excellent</div></div>
+      <div class="persona"><div class="pname">P6</div><div class="prole">22 · 4th-year (ECE) · 5 visits a week</div><div class="ptrait">Cares about the noisy pickup counter, not the queue. Asked for the profile menu to be reordered.</div>
+        <div class="sus-bar-row"><div class="sus-bar-track"><div class="sus-bar-fill" style="width:90%;background:var(--good);"></div></div><div class="sus-bar-val">90</div></div>
+        <div class="sus-bar-label">Excellent</div></div>
+      <div class="persona"><div class="pname">P7</div><div class="prole">22 · 4th-year · 7 visits a week</div><div class="ptrait">Gave the single lowest ease rating in the study, for the sold-out task.</div>
+        <div class="sus-bar-row"><div class="sus-bar-track"><div class="sus-bar-fill" style="width:85%;background:var(--good);"></div></div><div class="sus-bar-val">85</div></div>
+        <div class="sus-bar-label">Excellent</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">2</span><h2>The six things each person was asked to do</h2></div>
+    <p class="sec-desc">Everyone was walked through the same six tasks on the prototype, in the same order.</p>
+    <div class="task-grid">
+      <div class="task-card"><span class="tid">T1</span><div class="tname">Find a cheap veg item</div><div class="tdesc">Find a vegetarian dish under ₹60 at one specific stall.</div></div>
+      <div class="task-card"><span class="tid">T2</span><div class="tname">Adjust the cart</div><div class="tdesc">Add an item, then change the quantity to 2.</div></div>
+      <div class="task-card"><span class="tid">T3</span><div class="tname">Handle a sold-out item</div><div class="tdesc">Try to order something out of stock, and decide what to do.</div></div>
+      <div class="task-card"><span class="tid">T4</span><div class="tname">Pay for the order</div><div class="tdesc">Go through checkout and pay.</div></div>
+      <div class="task-card"><span class="tid">T5</span><div class="tname">Track the order</div><div class="tdesc">Find the pickup number and check if the food is ready.</div></div>
+      <div class="task-card"><span class="tid">T6</span><div class="tname">Find privacy controls</div><div class="tdesc">Find where saved payment info or order history can be viewed or deleted.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">3</span><h2>How easy each person found each task</h2></div>
+    <p class="sec-desc">Each number is that person's own ease rating for that task, from 1 (very difficult) to 5 (very easy). Read down the columns rather than across the rows — the pattern is in the tasks, not the people.</p>
+    <div class="table-wrap">
+      <table class="heatmap">
+        <tr><th style="text-align:left;">Person</th><th>T1 find</th><th>T2 cart</th><th>T3 sold out</th><th>T4 pay</th><th>T5 track</th><th>T6 privacy</th></tr>
+        <tr><td class="rowhead">P1</td>
+          <td><span class="cell good">5</span></td><td><span class="cell good">5</span></td><td><span class="cell good">5</span></td>
+          <td><span class="cell good">5</span></td><td><span class="cell warn">4</span></td><td><span class="cell good">5</span></td></tr>
+        <tr><td class="rowhead">P2</td>
+          <td><span class="cell good">5</span></td><td><span class="cell good">5<span class="dagger">†</span></span></td><td><span class="cell warn">4</span></td>
+          <td><span class="cell good">5</span></td><td><span class="cell warn">4</span></td><td><span class="cell warn">4<span class="dagger">†</span></span></td></tr>
+        <tr><td class="rowhead">P3</td>
+          <td><span class="cell warn">4</span></td><td><span class="cell good">5</span></td><td><span class="cell warn">4<span class="dagger">†</span></span></td>
+          <td><span class="cell good">5</span></td><td><span class="cell good">5</span></td><td><span class="cell good">5</span></td></tr>
+        <tr><td class="rowhead">P4</td>
+          <td><span class="cell good">5</span></td><td><span class="cell good">5</span></td><td><span class="cell warn">4</span></td>
+          <td><span class="cell good">5</span></td><td><span class="cell good">5</span></td><td><span class="cell warn">4</span></td></tr>
+        <tr><td class="rowhead">P5</td>
+          <td><span class="cell good">5</span></td><td><span class="cell good">5</span></td><td><span class="cell good">5</span></td>
+          <td><span class="cell warn">4</span></td><td><span class="cell good">5</span></td><td><span class="cell crit">3</span></td></tr>
+        <tr><td class="rowhead">P6</td>
+          <td><span class="cell good">5</span></td><td><span class="cell good">5</span></td><td><span class="cell warn">4</span></td>
+          <td><span class="cell good">5</span></td><td><span class="cell good">5</span></td><td><span class="cell crit">3<span class="dagger">†</span></span></td></tr>
+        <tr><td class="rowhead">P7</td>
+          <td><span class="cell good">5</span></td><td><span class="cell good">5</span></td><td><span class="cell crit">3<span class="dagger">†</span></span></td>
+          <td><span class="cell warn">4</span></td><td><span class="cell good">5</span></td><td><span class="cell warn">4</span></td></tr>
+        <tr class="avg-row"><td class="rowhead">Average</td>
+          <td>4.86</td><td style="color:var(--good);">5.00</td><td style="color:var(--crit);">4.14</td>
+          <td>4.71</td><td>4.71</td><td style="color:var(--crit);">4.00</td></tr>
+      </table>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="cell good">5</span> Very easy</div>
+      <div class="legend-item"><span class="cell warn">4</span> Mostly fine</div>
+      <div class="legend-item"><span class="cell crit">3</span> Noticeably hard</div>
+      <div class="legend-item"><span class="dagger">†</span> also logged as "success with difficulty"</div>
+    </div>
+    <p style="margin-top:14px;">Two columns stand out. <strong>T3 (the sold-out item)</strong> collected the single lowest rating anyone gave anything, and <strong>T6 (finding privacy controls)</strong> has the lowest average of all. Those two tasks also produced the most mistakes — 6 and 5 errors respectively, against 0 for the cart and checkout tasks. Everything else scored 4.7 or better. That is the whole study in one table: the ordering flow works, and the two things around the edges don't.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">4</span><h2>The survey scores</h2></div>
+    <p class="sec-desc">After the tasks, each person filled out the <b>System Usability Scale</b> — a real, widely used 10-question survey (not invented for this project) that turns answers into one score from 0–100. Published research puts the average across thousands of studies at about <b>68</b>, marked below.</p>
+    <div class="chart-card">
+      <div class="chart-row"><span class="cr-name">P4</span><div class="cr-track"><div class="cr-fill" style="width:100%;background:var(--good);"></div><div class="benchmark-line" style="left:68%;"></div></div><span class="cr-val">100</span></div>
+      <div class="chart-row"><span class="cr-name">P3</span><div class="cr-track"><div class="cr-fill" style="width:97.5%;background:var(--good);"></div><div class="benchmark-line" style="left:68%;"></div></div><span class="cr-val">97.5</span></div>
+      <div class="chart-row"><span class="cr-name">P6</span><div class="cr-track"><div class="cr-fill" style="width:90%;background:var(--good);"></div><div class="benchmark-line" style="left:68%;"></div></div><span class="cr-val">90.0</span></div>
+      <div class="chart-row"><span class="cr-name">P7</span><div class="cr-track"><div class="cr-fill" style="width:85%;background:var(--good);"></div><div class="benchmark-line" style="left:68%;"></div></div><span class="cr-val">85.0</span></div>
+      <div class="chart-row"><span class="cr-name">P2</span><div class="cr-track"><div class="cr-fill" style="width:82.5%;background:var(--good);"></div><div class="benchmark-line" style="left:68%;"></div></div><span class="cr-val">82.5</span></div>
+      <div class="chart-row"><span class="cr-name">P5</span><div class="cr-track"><div class="cr-fill" style="width:80%;background:var(--good);"></div><div class="benchmark-line" style="left:68%;"></div></div><span class="cr-val">80.0</span></div>
+      <div class="chart-row"><span class="cr-name">P1</span><div class="cr-track"><div class="cr-fill" style="width:62.5%;background:var(--warn);"></div><div class="benchmark-line" style="left:68%;"></div></div><span class="cr-val">62.5</span></div>
+      <div class="benchmark-label">┊ = published average score, ≈68</div>
+    </div>
+    <p style="margin-top:16px;">Average across all seven: <strong>85.4</strong> — about 17 points above the published benchmark, with six of seven scoring 80 or more. That sounds like an unambiguous win, and section 5 explains why it should be treated carefully instead.</p>
+
+    <p style="margin-top:26px;">Everyone was also asked six extra questions written specifically for this project, about trust and privacy. Average agreement out of 5:</p>
+    <div class="chart-card">
+      <div class="custom-items">
+        <div class="ci-row"><span>Order status was clear and reassuring</span><div class="ci-track"><div class="ci-fill" style="width:94.2%;background:var(--good);"></div></div><span class="ci-val">4.71</span></div>
+        <div class="ci-row"><span>Comfortable using this daily</span><div class="ci-track"><div class="ci-fill" style="width:88.6%;"></div></div><span class="ci-val">4.43</span></div>
+        <div class="ci-row"><span>Clear what happens next</span><div class="ci-track"><div class="ci-fill" style="width:85.8%;"></div></div><span class="ci-val">4.29</span></div>
+        <div class="ci-row"><span>Trust this app with payment info</span><div class="ci-track"><div class="ci-fill" style="width:82.8%;"></div></div><span class="ci-val">4.14</span></div>
+        <div class="ci-row"><span>Felt in control, could undo actions</span><div class="ci-track"><div class="ci-fill" style="width:74.2%;background:var(--warn);"></div></div><span class="ci-val">3.71</span></div>
+        <div class="ci-row"><span>Understood what data is stored about me</span><div class="ci-track"><div class="ci-fill" style="width:68.6%;background:var(--crit);"></div></div><span class="ci-val">3.43</span></div>
+      </div>
+    </div>
+    <p style="margin-top:16px;">The interesting bit is the gap between the top and bottom bars. People were happy to trust the app with <em>a payment</em> (4.14) while being unclear what it <em>keeps</em> about them afterwards (3.43) — and that bottom score is the only one where nobody gave a 5, including the two people who said they were least worried about privacy in general. That makes it a problem with the screen, not with the audience.</p>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-num">5</span><h2>What it adds up to — and what it can't tell us</h2></div>
+    <div class="takeaway-grid">
+      <div class="takeaway"><h4>The ordering flow is genuinely good</h4><p>Everybody finished everything, nobody failed a task, and the cart step scored a perfect 5/5 from all seven. That part needs no rework.</p></div>
+      <div class="takeaway"><h4>Sold-out items are the real problem</h4><p>Six of seven complained that you only find out an item is unavailable after opening it, and that the disabled button explains nothing. Four of them independently suggested a different fix — all four were built.</p></div>
+      <div class="takeaway"><h4>Everyone had a data question</h4><p>How long is it kept? Who else can see my orders — the stall, the vendor, the admin? Is my location tracked? The old privacy screen answered none of these.</p></div>
+      <div class="takeaway"><h4>Nobody wanted the default payment method</h4><p>Six preferred UPI and one preferred cash. Zero chose the campus wallet — which is exactly what the prototype defaulted to, and what the task instructions told them to use.</p></div>
+      <div class="takeaway"><h4>These seven are very alike</h4><p>All undergraduates aged 19–22, all already using Swiggy or Zomato, all rating themselves 4–5 out of 5 on app confidence. The high scores may say more about who was asked than about the design.</p></div>
+      <div class="takeaway"><h4>Whole groups are missing</h4><p>No staff, no first-time app users, and nobody reporting an accessibility need — so the study produced no accessibility findings at all, and none are claimed. That is the top priority for the next round.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    Every number on this page comes from <code>research/data_task_performance.csv</code> and <code>research/data_survey_responses.csv</code>, computed by <code>research/analyze.py</code>. The unedited form export is kept at <code>research/raw_form_responses.csv</code>, and every cleaning decision is listed in <code>research/02_participants.md</code>. For the full write-up, methodology and the twelve secondary sources, see the <a href="https://claude.ai/code/artifact/94fe5676-1d71-42db-9fe9-d66a31f09791" target="_blank" rel="noopener">Usability Study Report</a>.
+  </footer>
+</div>

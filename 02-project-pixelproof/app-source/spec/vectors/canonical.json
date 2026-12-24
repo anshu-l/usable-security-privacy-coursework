@@ -1,0 +1,82 @@
+{
+  "description": "Inputs and expected canonical strings (spec/CONTRACTS.md section 2).",
+  "reg": {
+    "token": "a3f1c2d4e5b60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90",
+    "token_sha256": "808eabce95ad39ee0e58f13bba1ba861571bf729f9f99ce334f331fe0d335c03",
+    "public_key_b64": "11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo=",
+    "expected": "PXP1-REG\n808eabce95ad39ee0e58f13bba1ba861571bf729f9f99ce334f331fe0d335c03\n11qYAYKxCrfVS/7TyWQHOg7hcvPapiMlrwIaaPcHURo="
+  },
+  "req": [
+    {
+      "method": "patch",
+      "path": "/v1/creators/me",
+      "query": "",
+      "timestamp": "1792321327",
+      "nonce": "AAECAwQFBgcICQoLDA0ODw",
+      "body": "{\"display_mode\":\"named\",\"display_name\":\"Kabir Mehta\"}",
+      "expected": "PXP1-REQ\nPATCH\n/v1/creators/me\n\n1792321327\nAAECAwQFBgcICQoLDA0ODw\n407e99bbd9b80cf4a4d346645079420493b4016efc3a66a92cc3116c5196b02e"
+    },
+    {
+      "method": "GET",
+      "path": "/v1/records",
+      "query": "limit=20&cursor=abc%20d",
+      "timestamp": "1792321327",
+      "nonce": "EBESExQVFhcYGRobHB0eHw",
+      "body": "",
+      "expected": "PXP1-REQ\nGET\n/v1/records\ncursor=abc%20d&limit=20\n1792321327\nEBESExQVFhcYGRobHB0eHw\ne3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "query": [
+    {
+      "input": "",
+      "expected": ""
+    },
+    {
+      "input": "b=2&a=1",
+      "expected": "a=1&b=2"
+    },
+    {
+      "input": "cursor=abc%20d&limit=20",
+      "expected": "cursor=abc%20d&limit=20"
+    },
+    {
+      "input": "x=a+b&x=%21",
+      "expected": "x=!&x=a%20b"
+    },
+    {
+      "input": "q=%27%28%29*~",
+      "expected": "q='()*~"
+    }
+  ],
+  "rec": [
+    {
+      "fields": {
+        "photo_id": "9f3a1c20b7d84e55",
+        "image_sha256": "e1f3be3580dfe268f232f4be6ef2e770537d0e973a2f83f8471f10b5f02e126c",
+        "phash_alg": "dhash64",
+        "phash": "a5f0c3d1e2b49687",
+        "width": 1600,
+        "height": 1200,
+        "wm_version": 1,
+        "signed_at": "2026-10-18T10:42:07Z",
+        "key_id": "KEY_8F2K9Q1ZP3TA"
+      },
+      "expected": "PXP1-REC\n9f3a1c20b7d84e55\ne1f3be3580dfe268f232f4be6ef2e770537d0e973a2f83f8471f10b5f02e126c\ndhash64:a5f0c3d1e2b49687\n1600x1200\n1\n2026-10-18T10:42:07Z\nKEY_8F2K9Q1ZP3TA"
+    },
+    {
+      "fields": {
+        "photo_id": "0123456789abcdef",
+        "image_sha256": "e1f3be3580dfe268f232f4be6ef2e770537d0e973a2f83f8471f10b5f02e126c",
+        "phash_alg": null,
+        "phash": null,
+        "width": 1600,
+        "height": 1200,
+        "wm_version": 1,
+        "signed_at": "2026-10-18T10:42:07Z",
+        "key_id": "KEY_8F2K9Q1ZP3TA"
+      },
+      "expected": "PXP1-REC\n0123456789abcdef\ne1f3be3580dfe268f232f4be6ef2e770537d0e973a2f83f8471f10b5f02e126c\n-\n1600x1200\n1\n2026-10-18T10:42:07Z\nKEY_8F2K9Q1ZP3TA"
+    }
+  ],
+  "empty_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

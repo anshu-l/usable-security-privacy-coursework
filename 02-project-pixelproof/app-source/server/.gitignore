@@ -1,0 +1,8 @@
+.coverage
+.coverage.*
+*.db
+*.db-wal
+*.db-shm
+dist/
+wheels/
+*.egg-info/

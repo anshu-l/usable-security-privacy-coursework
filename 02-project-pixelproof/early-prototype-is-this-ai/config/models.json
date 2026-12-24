@@ -1,0 +1,111 @@
+{
+  "modelsVersion": "2026-09-30-a",
+  "models": [
+    {
+      "id": "ateeqq",
+      "displayName": "SigLIP detector (Ateeqq)",
+      "file": "models/ateeqq/model.onnx",
+      "sha256": "44ebf1b10cef8a899a67ad307440970d1ecb4e62f8f190a6a806bd364472b4a2",
+      "bytes": 343350773,
+      "variant": "fp32",
+      "labels": [
+        "ai",
+        "hum"
+      ],
+      "aiIndex": 0,
+      "input": {
+        "name": "pixel_values",
+        "width": 224,
+        "height": 224,
+        "resize": {
+          "mode": "exact",
+          "width": 224,
+          "height": 224
+        },
+        "resample": "bilinear",
+        "centerCrop": null,
+        "rescaleFactor": 0.00392156862745098,
+        "mean": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "std": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "layout": "NCHW"
+      },
+      "output": {
+        "name": "logits",
+        "activation": "softmax"
+      },
+      "source": {
+        "repo": "Ateeqq/ai-vs-human-image-detector",
+        "revision": "60e82406916921b823616bee33397baab38af3f0",
+        "license": "Apache-2.0",
+        "url": "https://huggingface.co/Ateeqq/ai-vs-human-image-detector/tree/60e82406916921b823616bee33397baab38af3f0"
+      },
+      "parity": {
+        "maxDeltaFp32": 0.0,
+        "maxDeltaInt8": 0.238544,
+        "argmaxMatchInt8": true
+      },
+      "enabled": true
+    },
+    {
+      "id": "smogy",
+      "displayName": "Swin detector (Smogy)",
+      "file": "models/smogy/model.onnx",
+      "sha256": "55f235e5893a2085c0df97ca8fea98be36f38e8d5426d4d74f7eae7f86416ff7",
+      "bytes": 353495639,
+      "variant": "fp32",
+      "labels": [
+        "artificial",
+        "human"
+      ],
+      "aiIndex": 0,
+      "input": {
+        "name": "pixel_values",
+        "width": 224,
+        "height": 224,
+        "resize": {
+          "mode": "exact",
+          "width": 224,
+          "height": 224
+        },
+        "resample": "bicubic",
+        "centerCrop": null,
+        "rescaleFactor": 0.00392156862745098,
+        "mean": [
+          0.485,
+          0.456,
+          0.406
+        ],
+        "std": [
+          0.229,
+          0.224,
+          0.225
+        ],
+        "layout": "NCHW"
+      },
+      "output": {
+        "name": "logits",
+        "activation": "softmax"
+      },
+      "source": {
+        "repo": "Smogy/SMOGY-Ai-images-detector",
+        "revision": "fb9aadb85642d707f05b40191689d60f75b9a3e6",
+        "license": "CC-BY-NC-4.0",
+        "url": "https://huggingface.co/Smogy/SMOGY-Ai-images-detector/tree/fb9aadb85642d707f05b40191689d60f75b9a3e6"
+      },
+      "parity": {
+        "maxDeltaFp32": 4e-06,
+        "maxDeltaInt8": 0.113708,
+        "argmaxMatchInt8": true
+      },
+      "enabled": true
+    }
+  ]
+}

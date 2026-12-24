@@ -1,0 +1,17 @@
+# Loads deploy/pixelproof-egress.nft before the registry starts (RUNBOOK 4b).
+[Unit]
+Description=PixelProof registry egress allow-list (nftables table inet pxp_egress)
+Before=pixelproof.service
+# `systemctl restart nftables` runs `flush ruleset` and would silently drop this
+# table: PartOf restarts this unit (reloading the table) whenever nftables does.
+After=network-pre.target nftables.service
+PartOf=nftables.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/sbin/nft -f /etc/pixelproof/egress.nft
+ExecStop=/usr/sbin/nft delete table inet pxp_egress
+
+[Install]
+WantedBy=multi-user.target

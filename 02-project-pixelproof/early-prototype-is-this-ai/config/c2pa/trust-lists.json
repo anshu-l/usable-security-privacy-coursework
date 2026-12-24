@@ -1,0 +1,17 @@
+{
+  "_comment": "Official C2PA trust lists (conformance program). Bundled into the app; never fetched at runtime. Update: see config/c2pa/README.md.",
+  "source": "https://github.com/c2pa-org/conformance-public/tree/main/trust-list",
+  "retrieved": "2026-10-01",
+  "files": {
+    "c2pa-trust-list.pem.txt": {
+      "sha256": "75cacc98b79ecac33713c7ecfb58d4a0ef383f3c1f886e7409f9e37e8664aea5",
+      "bytes": 37911,
+      "certificates": 30
+    },
+    "c2pa-tsa-trust-list.pem.txt": {
+      "sha256": "c688d3555f4a2f1f8d663472bbd37888ff234abdd234c25934c0f9292e4eb5c9",
+      "bytes": 28863,
+      "certificates": 22
+    }
+  }
+}

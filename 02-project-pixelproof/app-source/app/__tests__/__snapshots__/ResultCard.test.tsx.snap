@@ -1,0 +1,1150 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ResultCard state 1 snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 18,
+        "borderWidth": 2,
+        "marginVertical": 8,
+        "overflow": "hidden",
+      },
+      {
+        "backgroundColor": "#E7F3EC",
+        "borderColor": "#1B6B3A",
+      },
+    ]
+  }
+  testID="result-card-1"
+>
+  <View
+    accessibilityLabel="Result: Verified original"
+    accessibilityRole="header"
+    accessible={true}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": 8,
+          "padding": 16,
+        },
+        {
+          "backgroundColor": "#1B6B3A",
+        },
+      ]
+    }
+  >
+    <View
+      importantForAccessibility="no-hide-descendants"
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 18,
+            "borderWidth": 2,
+            "justifyContent": "center",
+            "minHeight": 36,
+            "minWidth": 36,
+          },
+          {
+            "borderColor": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      <Text
+        accessibilityLabel="Check mark"
+        style={
+          [
+            {
+              "fontSize": 20,
+              "fontWeight": "700",
+            },
+            {
+              "color": "#FFFFFF",
+            },
+          ]
+        }
+      >
+        ✓
+      </Text>
+    </View>
+    <Text
+      style={
+        [
+          {
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "fontSize": 20,
+            "fontWeight": "700",
+          },
+          {
+            "color": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      Verified original
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "backgroundColor": "#FFFFFF",
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      accessibilityRole="text"
+      accessible={true}
+      style={
+        {
+          "marginBottom": 8,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#1A1D21",
+            "fontSize": 16,
+            "fontWeight": "700",
+          }
+        }
+      >
+        Protected by Kabir Mehta
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Name chosen by the creator · email confirmed
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Creator code KM7F2A
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Protected on 18 Oct 2026
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What this means
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      This is exactly the file Kabir Mehta protected on 18 Oct 2026.
+    </Text>
+    <View
+      style={
+        [
+          {
+            "borderLeftWidth": 4,
+            "marginTop": 16,
+            "paddingLeft": 8,
+          },
+          {
+            "borderLeftColor": "#1B6B3A",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#1A1D21",
+            "fontSize": 16,
+            "fontWeight": "600",
+          }
+        }
+      >
+        It does not tell you whether the scene itself is real or staged.
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What you can do
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      Keep or forward this file as it is to keep this result.
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      If the place or time matters, ask the creator directly.
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`ResultCard state 2 snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 18,
+        "borderWidth": 2,
+        "marginVertical": 8,
+        "overflow": "hidden",
+      },
+      {
+        "backgroundColor": "#FBF1DF",
+        "borderColor": "#8A5300",
+      },
+    ]
+  }
+  testID="result-card-2"
+>
+  <View
+    accessibilityLabel="Result: From Kabir Mehta – file changed"
+    accessibilityRole="header"
+    accessible={true}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": 8,
+          "padding": 16,
+        },
+        {
+          "backgroundColor": "#8A5300",
+        },
+      ]
+    }
+  >
+    <View
+      importantForAccessibility="no-hide-descendants"
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 18,
+            "borderWidth": 2,
+            "justifyContent": "center",
+            "minHeight": 36,
+            "minWidth": 36,
+          },
+          {
+            "borderColor": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      <Text
+        accessibilityLabel="Information"
+        style={
+          [
+            {
+              "fontSize": 20,
+              "fontWeight": "700",
+            },
+            {
+              "color": "#FFFFFF",
+            },
+          ]
+        }
+      >
+        i
+      </Text>
+    </View>
+    <Text
+      style={
+        [
+          {
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "fontSize": 20,
+            "fontWeight": "700",
+          },
+          {
+            "color": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      From Kabir Mehta – file changed
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "backgroundColor": "#FFFFFF",
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      accessibilityRole="text"
+      accessible={true}
+      style={
+        {
+          "marginBottom": 8,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#1A1D21",
+            "fontSize": 16,
+            "fontWeight": "700",
+          }
+        }
+      >
+        Protected by Kabir Mehta
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Name chosen by the creator · email confirmed
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Creator code KM7F2A
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Protected on 18 Oct 2026
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What this means
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      The hidden mark points to Kabir Mehta's record. The file was resized or re-compressed since, for example by WhatsApp. It looks the same overall, but small edits can't be ruled out.
+    </Text>
+    <View
+      style={
+        [
+          {
+            "borderLeftWidth": 4,
+            "marginTop": 16,
+            "paddingLeft": 8,
+          },
+          {
+            "borderLeftColor": "#8A5300",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#1A1D21",
+            "fontSize": 16,
+            "fontWeight": "600",
+          }
+        }
+      >
+        This does not mean the photo is fake.
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What you can do
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      If small details matter, ask Kabir Mehta for the original file, sent as a document.
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      Tap "What changed?" to see the size and quality differences.
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`ResultCard state 3 snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 18,
+        "borderWidth": 2,
+        "marginVertical": 8,
+        "overflow": "hidden",
+      },
+      {
+        "backgroundColor": "#E2F2F3",
+        "borderColor": "#0E6670",
+      },
+    ]
+  }
+  testID="result-card-3"
+>
+  <View
+    accessibilityLabel="Result: Exact match – proof file"
+    accessibilityRole="header"
+    accessible={true}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": 8,
+          "padding": 16,
+        },
+        {
+          "backgroundColor": "#0E6670",
+        },
+      ]
+    }
+  >
+    <View
+      importantForAccessibility="no-hide-descendants"
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 18,
+            "borderWidth": 2,
+            "justifyContent": "center",
+            "minHeight": 36,
+            "minWidth": 36,
+          },
+          {
+            "borderColor": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      <Text
+        accessibilityLabel="Document"
+        style={
+          [
+            {
+              "fontSize": 20,
+              "fontWeight": "700",
+            },
+            {
+              "color": "#FFFFFF",
+            },
+          ]
+        }
+      >
+        ▤
+      </Text>
+    </View>
+    <Text
+      style={
+        [
+          {
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "fontSize": 20,
+            "fontWeight": "700",
+          },
+          {
+            "color": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      Exact match – proof file
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "backgroundColor": "#FFFFFF",
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      accessibilityRole="text"
+      accessible={true}
+      style={
+        {
+          "marginBottom": 8,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#1A1D21",
+            "fontSize": 16,
+            "fontWeight": "700",
+          }
+        }
+      >
+        Protected by Kabir Mehta
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Name chosen by the creator · email confirmed
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Creator code KM7F2A
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Sealed on 18 Oct 2026
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What this means
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      The proof file confirms this is exactly the file Kabir Mehta sealed. The hidden mark could not be read.
+    </Text>
+    <View
+      style={
+        [
+          {
+            "borderLeftWidth": 4,
+            "marginTop": 16,
+            "paddingLeft": 8,
+          },
+          {
+            "borderLeftColor": "#0E6670",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#1A1D21",
+            "fontSize": 16,
+            "fontWeight": "600",
+          }
+        }
+      >
+        This does not mean the photo is fake or edited.
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What you can do
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      Keep the proof file together with this photo.
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      A copy that is resized or re-sent will no longer match the proof file.
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`ResultCard state 4 snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 18,
+        "borderWidth": 2,
+        "marginVertical": 8,
+        "overflow": "hidden",
+      },
+      {
+        "backgroundColor": "#EEF0F2",
+        "borderColor": "#4B5563",
+      },
+    ]
+  }
+  testID="result-card-4"
+>
+  <View
+    accessibilityLabel="Result: No protection found"
+    accessibilityRole="header"
+    accessible={true}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": 8,
+          "padding": 16,
+        },
+        {
+          "backgroundColor": "#4B5563",
+        },
+      ]
+    }
+  >
+    <View
+      importantForAccessibility="no-hide-descendants"
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 18,
+            "borderWidth": 2,
+            "justifyContent": "center",
+            "minHeight": 36,
+            "minWidth": 36,
+          },
+          {
+            "borderColor": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      <Text
+        accessibilityLabel="Question mark"
+        style={
+          [
+            {
+              "fontSize": 20,
+              "fontWeight": "700",
+            },
+            {
+              "color": "#FFFFFF",
+            },
+          ]
+        }
+      >
+        ?
+      </Text>
+    </View>
+    <Text
+      style={
+        [
+          {
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "fontSize": 20,
+            "fontWeight": "700",
+          },
+          {
+            "color": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      No protection found
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "backgroundColor": "#FFFFFF",
+        "padding": 16,
+      }
+    }
+  >
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What this means
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      We found nothing to compare this photo with. It was not protected with PixelProof, or the mark was lost (screenshots and crops often lose it).
+    </Text>
+    <View
+      style={
+        [
+          {
+            "borderLeftWidth": 4,
+            "marginTop": 16,
+            "paddingLeft": 8,
+          },
+          {
+            "borderLeftColor": "#4B5563",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#1A1D21",
+            "fontSize": 16,
+            "fontWeight": "600",
+          }
+        }
+      >
+        This does NOT mean the photo is fake or made by AI.
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What you can do
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      Ask the person who sent it where the photo came from.
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      If you expected a protected photo, ask for the file sent as a document, not as a photo.
+    </Text>
+  </View>
+</View>
+`;
+
+exports[`ResultCard state 5 snapshot 1`] = `
+<View
+  style={
+    [
+      {
+        "borderRadius": 18,
+        "borderWidth": 2,
+        "marginVertical": 8,
+        "overflow": "hidden",
+      },
+      {
+        "backgroundColor": "#FCEBDD",
+        "borderColor": "#9C4A00",
+      },
+    ]
+  }
+  testID="result-card-5"
+>
+  <View
+    accessibilityLabel="Result: Mark found – content doesn't match"
+    accessibilityRole="header"
+    accessible={true}
+    style={
+      [
+        {
+          "alignItems": "center",
+          "flexDirection": "row",
+          "flexWrap": "wrap",
+          "gap": 8,
+          "padding": 16,
+        },
+        {
+          "backgroundColor": "#9C4A00",
+        },
+      ]
+    }
+  >
+    <View
+      importantForAccessibility="no-hide-descendants"
+      style={
+        [
+          {
+            "alignItems": "center",
+            "borderRadius": 18,
+            "borderWidth": 2,
+            "justifyContent": "center",
+            "minHeight": 36,
+            "minWidth": 36,
+          },
+          {
+            "borderColor": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      <Text
+        accessibilityLabel="Alert"
+        style={
+          [
+            {
+              "fontSize": 20,
+              "fontWeight": "700",
+            },
+            {
+              "color": "#FFFFFF",
+            },
+          ]
+        }
+      >
+        !
+      </Text>
+    </View>
+    <Text
+      style={
+        [
+          {
+            "flexGrow": 1,
+            "flexShrink": 1,
+            "fontSize": 20,
+            "fontWeight": "700",
+          },
+          {
+            "color": "#FFFFFF",
+          },
+        ]
+      }
+    >
+      Mark found – content doesn't match
+    </Text>
+  </View>
+  <View
+    style={
+      {
+        "backgroundColor": "#FFFFFF",
+        "padding": 16,
+      }
+    }
+  >
+    <View
+      accessibilityRole="text"
+      accessible={true}
+      style={
+        {
+          "marginBottom": 8,
+        }
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#1A1D21",
+            "fontSize": 16,
+            "fontWeight": "700",
+          }
+        }
+      >
+        Protected by Kabir Mehta
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Name chosen by the creator · email confirmed
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Creator code KM7F2A
+      </Text>
+      <Text
+        style={
+          {
+            "color": "#4A535C",
+            "fontSize": 14,
+          }
+        }
+      >
+        Protected on 18 Oct 2026
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What this means
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      This photo carries Kabir Mehta's mark, but it looks different from what they protected.
+    </Text>
+    <View
+      style={
+        [
+          {
+            "borderLeftWidth": 4,
+            "marginTop": 16,
+            "paddingLeft": 8,
+          },
+          {
+            "borderLeftColor": "#9C4A00",
+          },
+        ]
+      }
+    >
+      <Text
+        style={
+          {
+            "color": "#1A1D21",
+            "fontSize": 16,
+            "fontWeight": "600",
+          }
+        }
+      >
+        It does not prove who made this version, and it does not mean "fake".
+      </Text>
+    </View>
+    <Text
+      accessibilityRole="header"
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "fontWeight": "700",
+          "marginTop": 8,
+        }
+      }
+    >
+      What you can do
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      Ask Kabir Mehta whether this version came from them.
+    </Text>
+    <Text
+      style={
+        {
+          "color": "#1A1D21",
+          "fontSize": 16,
+          "marginTop": 4,
+        }
+      }
+    >
+      •  
+      Treat this copy with care until you know more.
+    </Text>
+  </View>
+</View>
+`;

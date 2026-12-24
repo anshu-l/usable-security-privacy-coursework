@@ -1,0 +1,17 @@
+{
+  "name": "@pixelproof/wm-core",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PixelProof watermark DSP, dHash and JPEG/EXIF parsing (pure TypeScript, no runtime deps)",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.0"
+  }
+}

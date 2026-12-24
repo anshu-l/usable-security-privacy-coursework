@@ -1,0 +1,53 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": [
+      "node"
+    ],
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/image/skiaCodec": [
+        "src/e2e-skia.ts"
+      ],
+      "@/*": [
+        "../app/src/*"
+      ],
+      "@pixelproof/proto": [
+        "../packages/proto/src/index.ts"
+      ],
+      "@pixelproof/wm-core": [
+        "../packages/wm-core/src/index.ts"
+      ],
+      "expo-crypto": [
+        "src/e2e-native.ts"
+      ],
+      "expo-secure-store": [
+        "src/e2e-native.ts"
+      ],
+      "expo-local-authentication": [
+        "src/e2e-native.ts"
+      ],
+      "expo-sqlite": [
+        "src/e2e-native.ts"
+      ],
+      "expo-file-system": [
+        "src/e2e-native.ts"
+      ],
+      "expo-constants": [
+        "src/e2e-native.ts"
+      ],
+      "react-native": [
+        "src/e2e-native.ts"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "_comment": "Pinned runtime files copied from node_modules at build time by scripts/copy-runtime.mjs. The build fails if a copied file does not match. Update only after reviewing a dependency upgrade (see docs/DECISIONS.md).",
+  "onnxruntime-web": {
+    "version": "1.30.0",
+    "files": {
+      "ort/ort-wasm-simd-threaded.mjs": {
+        "from": "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.mjs",
+        "sha256": "e13f7f94fc51b4ca72b12faeb1ee95f4ace6dfbc8939bc718aabdc0a27c4299b",
+        "bytes": 24381
+      },
+      "ort/ort-wasm-simd-threaded.wasm": {
+        "from": "node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.wasm",
+        "sha256": "3398c10d07d229bd91b364548e130e0e51a8e5704b88c7c083ebbeb78842dee2",
+        "bytes": 14239897
+      }
+    }
+  },
+  "@contentauth/c2pa-wasm": {
+    "version": "0.13.2",
+    "files": {
+      "c2pa/c2pa_bg.wasm": {
+        "from": "node_modules/@contentauth/c2pa-wasm/pkg/c2pa_bg.wasm",
+        "sha256": "29e981f3c6c96e5500b476b5ba8970e631f7520b684b8f5610a356fd0238fa92",
+        "bytes": 8987699
+      }
+    }
+  }
+}

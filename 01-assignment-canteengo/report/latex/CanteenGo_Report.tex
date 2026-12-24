@@ -1,0 +1,1010 @@
+% =============================================================================
+%  CanteenGo --- Usability Study Report
+%  CSE 347/547 | DES306/525: Usable Security and Privacy --- Assignment I
+%
+%  SINGLE-FILE VERSION. Plain single-column report, black and white only
+%  (no colour anywhere -- no xcolor, no coloured boxes, no coloured links).
+%  Everything lives in this one file so it can be dropped straight into
+%  Overleaf and edited without juggling includes.
+%
+%  TO COMPILE
+%    Overleaf : new blank project -> upload this file -> Recompile (pdfLaTeX).
+%    Locally  : pdflatex CanteenGo_Report.tex   (run twice, for the ToC)
+%               or: tectonic CanteenGo_Report.tex
+%
+%  BEFORE SUBMITTING: fill in the TODOs just below (name + roll number).
+%
+%  NOTE ON CURRENCY: amounts are written "Rs." rather than the rupee glyph,
+%  because that glyph is not present in the default Latin Modern fonts and
+%  fails under pdfLaTeX. Keep new text ASCII-only for the same reason.
+% =============================================================================
+
+\documentclass[11pt,a4paper]{article}
+
+% ---- Layout ----
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+
+% ---- Fonts / typography ----
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{textcomp}
+
+% ---- Headings (plain black, no colour) ----
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.7em}
+
+% ---- Lists ----
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=0.35em,topsep=0.35em}
+
+% ---- Boxes: plain black rules, no colour, no filled background ----
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+% Simple bordered boxes: white throughout, no filled title bar. The title,
+% if given, is just a bold line inside the box with a thin rule under it.
+\newtcolorbox{infobox}[1][]{
+  enhanced, breakable, colback=white, colframe=black, colbacktitle=white,
+  coltitle=black, boxrule=0.7pt, toprule=0.7pt, titlerule=0.4pt,
+  arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, #1}
+\newtcolorbox{pquote}[1][]{
+  enhanced, breakable, colback=white, colframe=black,
+  boxrule=0pt, leftrule=1.4pt, sharp corners,
+  left=10pt, right=8pt, top=5pt, bottom=5pt,
+  fontupper=\itshape, #1}
+\newtcolorbox{keybox}[1][]{
+  enhanced, breakable, colback=white, colframe=black, colbacktitle=white,
+  coltitle=black, boxrule=0.7pt, toprule=0.7pt, titlerule=0.4pt,
+  arc=1pt, left=8pt, right=8pt, top=6pt, bottom=6pt,
+  fonttitle=\bfseries, #1}
+
+% quote + attribution on its own line
+\newcommand{\attrib}[1]{\\[3pt]\hfill\normalfont\upshape\small\textit{--- #1}}
+
+% ---- Tables ----
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\renewcommand{\arraystretch}{1.25}
+% Ragged-right paragraph column: plain p{} columns justify their text and
+% stretch narrow cells into gappy, ugly lines.
+\newcolumntype{R}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% ---- Header / footer (plain black text) ----
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small CanteenGo Usability Study Report}
+\fancyhead[R]{\small CSE 347/547 \textperiodcentered\ DES306/525}
+\fancyfoot[C]{\small\thepage}
+
+% ---- Links: functional but not coloured ----
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\renewcommand{\UrlFont}{\ttfamily\scriptsize}
+
+% =============================================================================
+%  FILL THESE IN
+% =============================================================================
+\newcommand{\studentName}{TODO: Your Full Name}
+\newcommand{\studentID}{TODO: Student / Roll Number}
+\newcommand{\submissionDate}{18 September 2026}
+
+\title{
+  \vspace{-1.2cm}
+  {\large\textsc{CSE 347/547 \;|\; DES306/525 --- Usable Security and Privacy}}\\[0.4em]
+  {\Huge\bfseries CanteenGo}\\[0.3em]
+  {\Large Usability Study Report}
+}
+\author{\studentName \\ \small \studentID}
+\date{\submissionDate}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\vspace{0.3cm}
+\begin{infobox}[title={Study at a glance}]
+\begin{itemize}
+  \item \textbf{Assignment:} Assignment I --- Usability Study (100 points)
+  \item \textbf{Study:} 7 real participants, structured task-based walkthrough, 15 September 2026
+  \item \textbf{Headline results:} 100\% task completion, zero failures, mean SUS \textbf{85.4} (SD 12.5) against a published benchmark of $\approx$68
+  \item \textbf{Prototype:} low-fidelity, clickable, HTML/CSS/JS --- v1 tested with participants, v2 revised from their findings (17 traceable changes)
+  \item \textbf{Weak points found:} recovering from an unavailable item (T3) and finding privacy controls (T6) --- both redesigned in v2
+\end{itemize}
+\end{infobox}
+
+\vspace{0.2cm}
+\begin{infobox}[title={Live deliverable links}]
+\raggedright\small
+\begin{description}[style=nextline,leftmargin=0pt,itemsep=5pt,topsep=2pt,
+                    font=\bfseries\normalsize]
+  \item[Low-fidelity prototype] \url{https://claude.ai/code/artifact/6cfca620-dc1f-4fb5-b699-5bb48cd61e21}
+  \item[Protocol / task-flow flowchart] \url{https://claude.ai/code/artifact/35ccb99c-a1f0-4f48-a225-d03911439c10}
+  \item[Visual insight board] \url{https://claude.ai/code/artifact/6437dfc2-6021-4e1f-8e70-24c3d8320317}
+  \item[This report (HTML version)] \url{https://claude.ai/code/artifact/94fe5676-1d71-42db-9fe9-d66a31f09791}
+  \item[The dataset, explained] \url{https://claude.ai/code/artifact/4017d007-82c9-4ad9-8a18-725cc7b4a3ff}
+\end{description}
+\end{infobox}
+
+\newpage
+\tableofcontents
+\newpage
+
+
+% =============================================================================
+\section{Project Details}
+% =============================================================================
+
+\subsection*{Product}
+
+CanteenGo is a mobile ordering app for a university food-court--style canteen
+with multiple vendor stalls --- North Indian, South Indian, Chinese/Asian, and
+a caf\'e/bakery counter. It lets a student or staff member browse the live
+menu, place an order ahead of time, pay through a method of their choosing,
+and track the order's preparation status until it is ready for pickup.
+
+\subsection*{Core Problem}
+
+Students and staff have short, fixed breaks between classes or shifts.
+Ordering at a physical counter means queuing without knowing whether an item
+is still available, without a price check beforehand, and without any way to
+know how long the wait will actually be. This is not a hypothetical framing:
+every one of the seven real participants in this study, asked unprompted what
+frustrates them most about ordering food on campus today, described exactly
+this problem in their own words.
+
+\begin{pquote}
+``Rushing between breaks only to wait in line behind 20 people just to punch
+an order token.''
+\attrib{P3, pre-study questionnaire}
+\end{pquote}
+
+\begin{pquote}
+``Long physical queues during peak lunch hours, uncertain preparation times,
+and items running out without notice.''
+\attrib{P2, pre-study questionnaire}
+\end{pquote}
+
+\begin{pquote}
+``Crowded pick-up counters where people shout token numbers over background
+noise.''
+\attrib{P6, pre-study questionnaire}
+\end{pquote}
+
+\subsection*{Why It Matters}
+
+The average participant in this study eats on campus \textbf{7.9 times a
+week} --- more than once a day. Friction in the ordering process is therefore
+repeated friction, not an occasional inconvenience, and even a small usability
+improvement compounds quickly across a population that uses the product daily.
+
+Because this project sits inside a \emph{usable security and privacy} course,
+payment trust and data handling are treated as first-class usability concerns
+from the outset, rather than being bolted on as an afterthought to a
+food-ordering flow. This framing turned out to matter in practice: the study's
+two most durable findings --- how the app handles an unavailable item, and
+what it communicates about stored data --- both sit squarely inside the
+usable-security scope of the course rather than in the core ordering flow.
+
+\subsection*{Target Users}
+
+The primary target population is university students, both undergraduate and
+graduate, who eat on campus regularly, alongside campus staff. The study
+sampled seven such users through convenience sampling; \S13 addresses plainly
+what that sampling choice does and does not let this study claim.
+
+\subsection*{Usability Objectives}
+
+\begin{enumerate}
+  \item \textbf{Task completion without assistance} --- can a user complete
+        the core ordering flow unaided?
+  \item \textbf{Low error rate through the core flow} --- browsing, cart
+        management, and checkout.
+  \item \textbf{Clarity of order status at all times} --- Nielsen's
+        \emph{visibility of system status} heuristic, applied to the
+        queue-and-wait problem above.
+  \item \textbf{Perceived trust and control at the payment step} --- the
+        usable-security dimension.
+  \item \textbf{Comprehension of what the app stores and who can see it} ---
+        the usable-privacy dimension.
+\end{enumerate}
+
+
+% =============================================================================
+\section{Prototype}
+% =============================================================================
+
+A genuinely clickable low-fidelity (wireframe-style) prototype was built in
+plain HTML, CSS and JavaScript --- no framework, no backend, running from a
+single \texttt{index.html}.
+
+\textbf{Two versions matter to this report.} \textbf{v1} is what the seven
+participants tested. \textbf{v2} is the current prototype, revised
+\emph{because of} what they said: seventeen changes, each traceable to a
+specific participant quote or metric (\S9).
+
+The flow: Login (Campus SSO / ID+PIN / guest) $\rightarrow$ Browse, search,
+filter $\rightarrow$ Item detail $\rightarrow$ Add to cart $\rightarrow$ Cart
+$\rightarrow$ Checkout $\rightarrow$ Payment $\rightarrow$ Confirm modal
+$\rightarrow$ Order confirmation (token + receipt) $\rightarrow$ Live tracking
+(status + ready state) $\rightarrow$ Profile $\rightarrow$ Payment Methods \&
+Security / Data \& Privacy.
+
+The visual design is deliberately greyscale and boxy. Low fidelity is the
+appropriate level for evaluating flow and concept at this stage (Rudd, Stern
+\& Isensee, \S8), which is also why one participant's request for ``smooth
+animations'' and haptic feedback was \emph{not} acted on, while his request
+for clearer icons was.
+
+\begin{keybox}[title={Evidence cuts both ways}]
+The v1 notes described the small cart quantity stepper as a deliberate defect
+awaiting discovery. The cart task then scored a \textbf{perfect 5.00/5 ease
+with zero errors across all seven participants} --- the best result in the
+study. There is no evidence for changing it, so it was left alone. Being
+evidence-led means leaving strong things untouched, not only fixing weak ones.
+\end{keybox}
+
+v2 was verified end to end by an automated headless run covering all six task
+paths plus every new state --- 44 checks, all passing. Live in-browser testing
+via a browser extension was unavailable in the build environment, so this
+automated pass substitutes for it.
+
+
+% =============================================================================
+\section{Protocol Design and Task Flow}
+% =============================================================================
+
+The full protocol, observation sheet and round-2 revisions are in
+\texttt{protocol/study\_protocol.md}; the visual flowchart is linked on the
+title page. Six tasks were used, each mapped to a specific usability question.
+
+\begin{center}
+\small
+\begin{tabular}{@{}R{1.1cm}R{6.15cm}R{6.15cm}@{}}
+\toprule
+\textbf{Task} & \textbf{Question it answers} & \textbf{Round-1 result} \\
+\midrule
+T1 & Can users find an item matching diet and price constraints? & 100\% clean success, ease 4.86 \\
+T2 & Is cart quantity control fast and error-free? & Best task: ease 5.00, zero errors \\
+T3 & Do users notice and recover from an unavailable item? & \textbf{Weakest: 6 errors, ease 4.14} \\
+T4 & Is checkout clear enough to complete with confidence? & 100\% clean, but 3 flagged wallet confusion \\
+T5 & Does the app resolve queue-wait uncertainty? & \textbf{Fastest median (11s)} \\
+T6 & Can users find and control stored payment/order data? & \textbf{Slowest (33.1s), lowest ease (4.00)} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+% =============================================================================
+\section{Primary Research Method}
+% =============================================================================
+
+\textbf{Method.} A structured, task-based walkthrough of the prototype,
+administered as a single online form. Each participant completed a ten-item
+background questionnaire, performed tasks T1--T6 while recording the outcome,
+an estimated time, an error count, a description of what happened, an ease
+rating and any confusion for each task, then completed the standard ten-item
+System Usability Scale, six custom trust and privacy items, and five open
+debrief questions.
+
+\subsection*{How this differed from the designed protocol}
+
+The written protocol specifies a \emph{moderated think-aloud} session with
+researcher-timed tasks. What actually ran was \textbf{self-administered with
+self-reported measurements}. Three consequences follow, and they are treated
+as limitations rather than smoothed over:
+
+\begin{enumerate}
+  \item \textbf{Times are estimates, not measurements.} One participant
+        reported 45 seconds for four consecutive tasks. Timing is therefore
+        used to rank tasks, not to measure them, and medians are reported
+        alongside means.
+  \item \textbf{Error counts and outcome labels were self-classified}, and
+        applied inconsistently --- one participant logged ``success with
+        difficulty'' while rating the same task 5/5 with nothing confusing.
+  \item \textbf{Some answers describe an app the participant expected}
+        rather than the prototype in front of them. These are excluded from
+        behavioural claims and retained as expectation data (\S7, Theme 6).
+\end{enumerate}
+
+\begin{keybox}[title={The most productive item in the instrument}]
+The debrief question \emph{``What is one thing you'd change first?''}
+produced four independent, specific and non-overlapping design proposals for
+the same defect. The Likert items, by contrast, clustered in a narrow
+3.43--4.71 band and would have supported almost no conclusions on their own.
+Keep that question verbatim in any future round.
+\end{keybox}
+
+
+% =============================================================================
+\section{Participants}
+% =============================================================================
+
+Seven real participants, recruited by convenience sampling from the
+researcher's campus peer group, tested the prototype on 15 September 2026.
+First names are used with permission; no contact details or form timestamps
+appear in any published artifact.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}llp{2.7cm}rrlrr@{}}
+\toprule
+\textbf{ID} & \textbf{Name} & \textbf{Role} & \textbf{Visits/wk} &
+\textbf{Comfort} & \textbf{Payment} & \textbf{Privacy} & \textbf{SUS} \\
+\midrule
+P1 & P1 & 4th-yr UG        & 7   & 5/5 & UPI  & 4/5 & 62.5 \\
+P2 & P2    & 2nd-yr UG        & 8+  & 5/5 & UPI  & 4/5 & 82.5 \\
+P3 & P3       & 4th-yr UG        & 12  & 5/5 & \textbf{Cash} & 3/5 & 97.5 \\
+P4 & P4        & 4th-yr UG        & 10  & 5/5 & UPI  & 4/5 & 100.0 \\
+P5 & P5     & 3rd-yr UG        & 6   & 4/5 & UPI  & 3/5 & 80.0 \\
+P6 & P6   & 4th-yr UG (ECE)  & 5   & 5/5 & UPI  & 4/5 & 90.0 \\
+P7 & P7  & 4th-yr UG        & 7   & 4/5 & UPI  & 4/5 & 85.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{keybox}[title={This sample is homogeneous, and it shapes every number in \S6}]
+All seven are undergraduates aged 19--22. All seven are habitual
+Swiggy/Zomato users. All rate their app comfort 4 or 5 out of 5. Six of seven
+prefer UPI and \textbf{none} prefers a campus wallet --- the method the v1
+prototype defaulted to. There are no staff, no postgraduates, no first-time
+app users, and --- because all seven answered ``none'' or left the question
+blank --- \textbf{no accessibility data at all}.
+\end{keybox}
+
+
+% =============================================================================
+\section{Quantitative Results}
+% =============================================================================
+
+All figures are computed by \texttt{research/analyze.py} from the raw CSVs.
+Timings are participant-reported estimates rather than stopwatch
+measurements, so medians are reported alongside means.
+
+\subsection*{Task performance (n = 7 per task)}
+
+\begin{center}
+\small
+\begin{tabular}{@{}R{4.4cm}rrrrrr@{}}
+\toprule
+\textbf{Task} & \textbf{Clean} & \textbf{Compl.} & \textbf{Avg time} &
+\textbf{Median} & \textbf{Errors} & \textbf{Ease} \\
+\midrule
+T1 --- Find veg item under Rs.60 & 100\% & 100\% & 22.4s & 19s & 3 & 4.86 \\
+T2 --- Add to cart, qty to 2     & 85.7\% & 100\% & 16.3s & 12s & 0 & \textbf{5.00} \\
+T3 --- Sold-out recovery         & \textbf{71.4\%} & 100\% & 26.9s & 26s & \textbf{6} & \textbf{4.14} \\
+T4 --- Checkout + confirm        & 100\% & 100\% & 23.9s & 21s & 0 & 4.71 \\
+T5 --- Track order/token         & 100\% & 100\% & 21.1s & \textbf{11s} & 4 & 4.71 \\
+T6 --- Find privacy controls     & \textbf{71.4\%} & 100\% & \textbf{33.1s} & \textbf{30s} & 5 & \textbf{4.00} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent\textbf{Overall: 100\% completion, 88.1\% clean success, zero
+failures, 18 errors across 42 task attempts, mean ease 4.57/5.}
+
+\subsection*{System Usability Scale}
+
+\textbf{Mean 85.4 (SD 12.5), range 62.5--100.} The published cross-study
+average is approximately 68 (Sauro, \S8), so this sits roughly 17 points above
+benchmark, inside the band usually labelled ``excellent'', with six of seven
+participants scoring 80 or above.
+
+\subsection*{Custom trust, privacy and clarity items (1--5)}
+
+\begin{center}
+\small
+\begin{tabular}{@{}R{9.5cm}r@{}}
+\toprule
+\textbf{Item} & \textbf{Average} \\
+\midrule
+C4 --- Order status/tracking was clear and reassuring & \textbf{4.71} \\
+C6 --- Comfortable using this daily & 4.43 \\
+C2 --- Clear what happens next & 4.29 \\
+C1 --- Trust this app with payment info & 4.14 \\
+C3 --- Felt in control, could undo/cancel & 3.71 \\
+C5 --- Understood what data is stored & \textbf{3.43} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{Three things the headline numbers hide}
+
+\begin{enumerate}
+  \item \textbf{T3 and T6 are weak on every measure at once} --- lowest clean
+        success, highest errors, lowest ease, and (for T6) slowest time.
+        Simultaneous weakness across independent measures is what makes them
+        trustworthy findings rather than noise, and both were redesigned.
+  \item \textbf{C5 is the only item nobody rated 5}, and it stays low even for
+        the two least privacy-concerned participants --- so it measures the
+        interface, not the audience.
+  \item \textbf{The gap between C1 (4.14) and C5 (3.43)} is the most
+        informative comparison in the dataset: participants will trust the app
+        with a \emph{transaction} while remaining unclear about what it
+        \emph{retains}.
+\end{enumerate}
+
+
+% =============================================================================
+\section{Qualitative Findings}
+\label{sec:qual}
+% =============================================================================
+
+Six themes emerged from affinity-clustering the free-text task notes and the
+five open debrief answers, ordered here by strength of evidence.
+
+\subsection*{Theme 1 --- Unavailability fails at the menu grid, not at the label}
+\textit{6 of 7 participants. T3 produced the most errors of any task.}
+
+Six participants described the same failure in different words: you only
+discover an item is sold out \emph{after} opening it, and the disabled control
+that meets you neither explains itself nor offers a next step. \emph{Four
+participants independently proposed four different fixes} --- a grid overlay
+(P2), a ``Sold Out --- Back Tomorrow'' banner (P3), a restock notification
+(P4), and a hide-sold-out toggle (P7). \textbf{All four were built into v2.}
+
+Critically, this is a \emph{signifier} problem, not a contrast problem.
+Nobody said they could not read the label.
+
+\begin{pquote}
+``The item card was still clickable even though the action button inside was
+disabled.''
+\attrib{P6, task T3}
+\end{pquote}
+
+\subsection*{Theme 2 --- Every participant has a data question, and they are all
+about retention and third-party visibility}
+\textit{7 of 7 participants. C5 is the lowest-rated item in the study.}
+
+The seven questions cluster into exactly four asks: how long is it kept (P6,
+P7); who else can see it --- stall staff, vendors, administrators (P3, P4,
+P5); is my location collected (P2); and are you profiling my spending (P1).
+\textbf{The v1 privacy screen answered none of them.} It stated what is stored
+and that card details are not kept --- a correct answer to a question nobody
+asked.
+
+\subsection*{Theme 3 --- Payment trust is conditional and structural}
+\textit{7 of 7 participants.}
+
+All seven said they would trust the app, and all seven attached a condition
+about \emph{architecture}: route through UPI or institute single sign-on, and
+store no credentials. Meanwhile \textbf{six of seven prefer UPI, one prefers
+cash, and nobody prefers a campus wallet} --- which is what v1 defaulted to,
+and what the T4 task script told them to use.
+
+\subsection*{Theme 4 --- Account and privacy controls are the hardest thing to
+find, and users look in ``Order History'' first}
+\textit{6 of 7 participants. T6 was the slowest task with the lowest ease rating.}
+
+Three participants went to Order History first. P5 asked for profile and
+payment settings to be moved ``to a persistent bottom navigation bar'' ---
+which the prototype \textbf{already had}, meaning the entry point existed but
+did not read as the place where payment and privacy live.
+
+\subsection*{Theme 5 --- Wait-time uncertainty is the motivating problem; the
+token solves it; users now want the estimate earlier}
+\textit{7 of 7 for the motivation, 3 of 7 for the extension.}
+
+C4 is the highest-rated item and T5 has the fastest median. Five participants
+named the token or tracker as what they liked most. But three want the
+preparation-time estimate \emph{before} committing to an order --- the point
+at which it could actually change what they order. One honest counter-signal:
+P1 logged 2 errors on T5 and called it ``a bit confusing to navigate''.
+
+\subsection*{Theme 6 --- Participants imported Swiggy/Zomato conventions and
+described features the prototype never had}
+\textit{5 of 7 participants; all seven are habitual food-delivery-app users.}
+
+A price slider, a bottom-sheet cart, haptic feedback, restock timers. This is
+both a methodological problem (excluded from behavioural claims) and a design
+finding (Jakob's Law, \S8): when five of seven describe a control that is not
+there, that gap is evidence of the conventions this population expects.
+
+\subsection*{Positive findings}
+
+\begin{itemize}
+  \item The core ordering flow is genuinely easy for this population: 100\%
+        completion, zero failures, mean ease 4.57/5.
+  \item Cart interaction was the best-performing element in the study --- a
+        perfect 5.00 ease with zero errors.
+  \item The confirm-before-pay dialog was named by P4 as a reason the app felt
+        reliable, validating a deliberate design decision.
+  \item Nobody was confused about what the app is for.
+\end{itemize}
+
+
+% =============================================================================
+\section{Secondary Research and Literature Review}
+% =============================================================================
+
+Two bodies of source material were used. The first is a practitioner
+bibliography: twelve real, verifiable sources, each tied to a specific
+design decision or finding rather than listed as a general bibliography.
+
+\begin{center}
+\small
+\begin{tabular}{@{}R{5.5cm}R{8.5cm}@{}}
+\toprule
+\textbf{Source} & \textbf{What it explains or justifies here} \\
+\midrule
+Nielsen (1994), 10 usability heuristics & Why status visibility (T5) succeeds and why the mute disabled state (T3) fails \\
+Brooke (1996), SUS & The instrument used verbatim, making 85.4 benchmarkable \\
+Sauro (2011), SUS norms & The $\approx$68 benchmark and the grade bands; basis for the ceiling-effect caution \\
+Rudd, Stern \& Isensee (1996) & Justifies the low-fidelity method; sets which v2 changes were in scope \\
+Maister (1985), waiting lines & Why the token/tracker is the strongest result, and why prep time must move upstream \\
+Adams \& Sasse (1999) & Reframes the seven conditional trust answers as a specification, not an objection \\
+WCAG 2.1 (W3C, 2018) & Applied \emph{normatively} to the new sold-out state. \textbf{No accessibility findings are claimed} \\
+Taylor (2020) & Campus mobile food-ordering adoption among students \\
+Fogg (2003), Prominence-Interpretation & Why a working privacy screen still scored lowest \\
+NN/g (2020), confirmation dialogs & Validates keeping the confirm-before-pay step \\
+\textbf{Norman (2013)}, affordances and signifiers & \emph{Added after the interviews} --- the mechanism behind Theme 1 \\
+\textbf{Jakob's Law} & \emph{Added after the interviews} --- explains Theme 6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The last two sources were added \emph{after} the interviews, because the
+original ten could not explain the two patterns the real data produced: a card
+that signals ``tappable'' while the control inside affords nothing (Norman),
+and participants describing controls from apps they already use (Jakob's Law).
+
+\begin{keybox}[title={WCAG 2.1 has been explicitly reframed}]
+An earlier draft of this study cited WCAG as evidence for an accessibility
+finding. This round produced no accessibility data, so WCAG is now used
+\emph{normatively} --- as the standard the new sold-out state is built to
+(icon plus text label, not shading alone) --- rather than as evidence of
+something observed.
+\end{keybox}
+
+\subsection*{Literature review}
+
+A literature review means looking at research work that other people have
+already done on a topic --- not to find a quote that agrees with a
+decision already made, but to see what the wider body of published
+research actually says, where it agrees with what this study found, and
+where this study could not have found it alone. This section does that
+for CanteenGo. It draws on eleven further real, published sources located
+by web search for this revision (full citations are collected at the end
+of this section), organised into five plain-language themes.
+
+\paragraph{Why students use food-ordering apps in the first place.}
+A handful of researchers have asked, directly, why people use mobile
+food-ordering apps and what makes them keep using one. Taylor (2020)
+surveyed college students and found that the busier and more
+time-pressured a student is, the more they care about the app actually
+working well --- a slow or confusing app costs a busy student more than it
+costs someone with time to spare. Alalwan (2020), studying a much larger
+group of food-app users, found that being able to \emph{track an order}
+was one of the strongest reasons people kept using an app at all, which
+lines up exactly with this study's own finding that the tracking screen
+was the single best-liked part of CanteenGo. Lee, Lee, and Jeon (2017)
+found that how polished an app looks and feels shapes how easy people
+\emph{expect} it to be, before they have even used it --- in other words,
+people judge a new app against the apps they already know, which is the
+same idea as Jakob's Law (Section~\ref{sec:qual}, Theme 6) and explains
+why participants expected features from Swiggy and Zomato that CanteenGo
+did not yet have.
+
+The closest match to this project is a 2022 study from Malaysia (Ahmad
+Fakri, Ismail, and Mohd Lokman) that tested a food-ordering app built for
+a school canteen, aimed at the exact same problem this project targets:
+short breaks and long queues. Their method was almost identical to this
+one --- questionnaires before and after, plus watching people complete
+tasks --- but with 50 participants instead of 7. Their app scored 91\% on
+their usability measure; CanteenGo scored 85.4 out of 100 on the System
+Usability Scale. Both are high scores for a first version of a canteen
+app. That matters here: it means this study's own high score is not just
+a fluke produced by a small, friendly group of participants. A much
+larger, independent study of a very similar product found the same
+pattern.
+
+\paragraph{Why waiting in line feels bad, and what an app changes about that.}
+Maister's (1985) idea is simple and well tested: a wait feels worse when
+you do not know how long it will be, and feels better once you do, even
+if the actual waiting time does not change. That is the direct explanation
+for this study's strongest result --- the order-tracking screen does not
+make food arrive any faster, it just tells people what is happening, and
+that alone was enough to turn queue anxiety into the highest-rated part of
+the app.
+
+There is a side to this that this study could not test on its own. Larson
+(1987) pointed out that a queue is not only about how long people wait ---
+it is also about whether the wait feels \emph{fair}. A more recent study
+by Robbins (2021) built a computer simulation of a fast-food restaurant
+with an order-ahead app and found that while the app makes the whole
+system faster, customers who are still standing in the physical line can
+feel slighted when app users walk straight past them to collect a
+pre-made order. Every participant in this study was already a CanteenGo
+app user; none of them was the classmate standing in the physical line
+watching someone else skip it. That is a real, literature-backed reason
+to recruit counter-only, non-app users in the next round, not just a
+general instinct to diversify the sample.
+
+\paragraph{Why people trust, or do not trust, paying through an app.}
+Adams and Sasse (1999) argued that when people do not trust a security
+feature, it is usually not because they are careless --- it is because the
+app never explained itself clearly enough to earn that trust. That
+27-year-old argument predicts, almost exactly, what this study's seven
+participants said in 2026: every one of them said they would trust
+CanteenGo only if it worked through UPI or their college login, and never
+stored their card details. That is not a coincidence specific to this
+sample; it is the same pattern researchers have documented for decades.
+
+This is also why CanteenGo keeps exactly one confirmation pop-up in the
+whole app --- the ``are you sure you want to pay?'' step --- and nowhere
+else. Research by Bravo-Lillo and colleagues (2014) explains why that
+restraint matters: show people a confirmation pop-up too often and they
+stop reading it, clicking through out of habit, which defeats the point
+of having it at all. Keeping it rare, and reserved for the one moment that
+actually involves money, is what makes it effective. One participant (P4)
+said this exact confirmation step was a reason he trusted the app; the
+Bravo-Lillo research is the reason to expect that his reaction generalises
+rather than being a one-off.
+
+Because this study is set in India, where UPI is the dominant payment
+method, it is also worth noting a large 2025 study of 416 real UPI users
+that found trust to be one of the strongest predictors of whether someone
+adopts and keeps using UPI (Kiran \& Vedala, 2025). Six of this study's
+seven participants preferred UPI too, and none preferred the campus wallet
+the prototype defaulted to at first --- so this is not just a quirk of
+seven people's personal taste; it matches a much larger study of the same
+payment method in the same country.
+
+\paragraph{Why apps rarely say how long they keep your data, and why that is worth fixing anyway.}
+The single biggest privacy-related finding in this study was that all
+seven participants wanted to know how long CanteenGo keeps their data, and
+the first version of the app never said. It would be easy to read that as
+a mistake specific to this project. A 2024 study that checked data-handling
+disclosures across thousands of real apps on the Google Play Store found
+that most apps do not state a retention period either (Rodriguez, Fernandez-Aller,
+Del Alamo, \& Sadeh, 2024) --- it is the normal, common behaviour across the
+industry, not an exception. CanteenGo was not unusually bad at this; it was
+doing what almost every app does. That actually makes fixing it more
+valuable rather than less, because stating a clear, specific retention
+period is something most competing apps still do not do.
+
+At the same time, a very recent 2026 study offers a useful caution (Wang,
+Liu, \& Shi, 2026). It found that telling people more about
+\emph{sensitive} information, such as payment data, makes them trust an
+app more --- but telling them more about things that barely matter can
+just tire them out and make them trust the app \emph{less}. So the right
+fix is not simply a longer privacy policy. It is answering the specific
+questions people actually asked. That is exactly what version 2's privacy
+screen does: four short, direct statements, not a wall of text.
+
+\paragraph{Why this study found nothing about accessibility, and why that might not be a coincidence.}
+Every one of the seven participants told this study they had no
+accessibility needs, so there is genuinely no data here on how CanteenGo
+works for someone who is blind, has low vision, or relies on a screen
+reader. That gap is stated plainly elsewhere in this report and is not
+hidden. But one source is worth mentioning here. A 2023 study surveyed 166
+blind and visually impaired people about food-delivery apps and
+interviewed 12 of them in depth (Nair, Mathew, Mei, Milallos, Chelladurai,
+\& Oh, 2023). It found real, documented problems --- and named Swiggy and
+Zomato specifically, the exact two apps every participant in this study
+already uses comfortably every week. That is suggestive: if the apps this
+sample is fluent in are already known to be difficult for blind users,
+then recruiting participants \emph{from} that same fluent, comfortable
+user base may have quietly excluded exactly the people who would have had
+the most to say about accessibility. This study's accessibility gap may
+not simply be bad luck in recruiting; it may be a smaller version of a
+pattern the wider research has already documented.
+
+\paragraph{A small correction, for accuracy.}
+This report describes SUS scores using words like ``excellent'', ``good'',
+and ``poor''. Those words come from a specific 2009 study (Bangor, Kortum,
+\& Miller) that asked almost 1,000 people to rate a system in both numbers
+and words, and found the two matched closely. Earlier drafts of this
+project credited that scale informally to Sauro (2011) alone. Sauro's work
+is the right source for the published cross-study average of about 68; the
+adjective labels themselves belong to Bangor, Kortum, and Miller. Both are
+now credited correctly.
+
+\paragraph{What this all adds up to.}
+None of CanteenGo's six qualitative themes turned out to be something only
+this study's seven participants happened to notice. Every one of them
+matches research done by someone else, often on a different app, in a
+different country, sometimes decades before this project began. That is
+reassuring: it means the seventeen changes made in version 2 are
+addressing real, well-documented patterns, not just one small group's
+personal preferences. It also points, honestly, at the two places the
+outside research goes further than this study could: fairness for people
+who do not use the app at all, and accessibility for people who cannot
+use these apps comfortably in their current form. Both are named directly
+in Section~\ref{sec:limits} as priorities for the next round, precisely
+because the published research says they matter, not only because good
+practice says to keep expanding the sample.
+
+\begin{keybox}[title={Sources for this section}]
+Taylor (2020); Alalwan, A.\ A.\ (2020), \emph{International Journal of
+Information Management}, 50, 28--44; Lee, E.\ Y., Lee, S.\ B., \& Jeon,
+Y.\ J.\ J.\ (2017), \emph{Social Behavior and Personality}, 45(9),
+1461--1474; Ahmad Fakri, N.\ Z., Ismail, A., \& Mohd Lokman, A.\ (2022),
+\emph{Malaysian Journal of Medicine and Health Sciences}, 18(Suppl 9),
+34--39; Larson, R.\ C.\ (1987), \emph{Operations Research}, 35(6),
+895--905; Robbins, T.\ R.\ (2021), \emph{Journal of Strategic Innovation
+and Sustainability}, 16(2), 72--87; Bravo-Lillo, C., Cranor, L.,
+Komanduri, S., Schechter, S., \& Sleeper, M.\ (2014), \emph{Proceedings of
+SOUPS 2014}, 105--111; Kiran, K.\ P., \& Vedala, N.\ S.\ (2025),
+\emph{Humanities and Social Sciences Communications}, 12, Article 1060;
+Rodriguez, D., Fernandez-Aller, C., Del Alamo, J.\ M., \& Sadeh, N.\
+(2024), \emph{2024 IEEE EuroS\&PW}, 19--23; Wang, J., Liu, W., \& Shi, G.\
+(2026), \emph{Behavioral Sciences}, 16(8), 1302; Nair, A., Mathew, R.,
+Mei, Z., Milallos, R., Chelladurai, P.\ K., \& Oh, T.\ (2023),
+\emph{Proceedings of MobileHCI '23}; Bangor, A., Kortum, P., \& Miller,
+J.\ (2009), \emph{Journal of Usability Studies}, 4(3), 114--123.
+\end{keybox}
+
+
+% =============================================================================
+\section{Analysis: Problem, Evidence, Change}
+% =============================================================================
+
+This traceability is the core of the study. Every row ends in a change that
+now exists in prototype v2.
+
+\begin{center}
+\footnotesize
+\begin{longtable}{@{}R{3.5cm}R{5.6cm}R{5.4cm}@{}}
+\toprule
+\textbf{User problem} & \textbf{Evidence from round 1} & \textbf{Change made in v2} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{User problem} & \textbf{Evidence from round 1} & \textbf{Change made in v2} \\
+\midrule
+\endhead
+Can't tell what's unavailable until too late & 6 errors on T3, the most of any task; 6 of 7 described it; 4 independent fix proposals & SOLD OUT ribbon with icon on the \textbf{grid card}, before any tap \\
+Disabled control explains nothing & P3: ``the disabled msg should have a small written down thing also''; P7: ``no popup explanation or restock timer'' & Panel stating ``sold out for today --- back tomorrow from 11:00'' \\
+Unavailability is a dead end & P4: ``lacked a `Suggest Similar' or `Notify when available' affordance'' & ``Notify me when it's back'' plus suggested in-stock alternatives \\
+Sold-out clutter & P7: ``toggle to hide sold-out items entirely'' & ``Hide sold-out items'' filter \\
+Nobody uses the default payment method & 6 of 7 prefer UPI, 1 cash, \textbf{0 wallet} & \textbf{UPI is first and default}; wallet second \\
+Hidden wallet balance & P2, P5 and P7 all described hunting for it & Balance and ``covers this order'' shown without selecting \\
+Subtle deduction & P7: ``balance deduction confirmation was subtle'' & Explicit receipt: amount deducted, resulting balance \\
+Trust requires not storing credentials & All 7 trust answers conditional on SSO/UPI/no storage & Campus SSO as primary login; UPI copy stating nothing is stored \\
+Privacy controls hard to find & Slowest task (33.1s), lowest ease (4.00), 5/7 erred & Payment \& Privacy promoted to the \textbf{top} of Profile, with icons \\
+Users look in Order History & P2, P3 and P7 all checked Order History first & Privacy link placed inside Order History \\
+Retention and visibility unknown & 7 of 7 asked a data question; C5 = 3.43, lowest item & Screen now states 90-day retention, what the stall sees, no location, no profiling \\
+Prep time unknown before ordering & P7, P5 and P2 & Prep estimate on card, detail, cart and checkout \\
+Noisy pickup counter & P6: ``people shout token numbers over background noise'' & Prominent ``READY --- collect at Counter N'' banner plus alert copy \\
+Price filtering expected & P3 and P7 described a price slider that does not exist; P3 said it \emph{skipped} values & Discrete max-price chips (can't skip a value) \\
+\bottomrule
+\end{longtable}
+\end{center}
+
+
+% =============================================================================
+\section{Insights and Conclusions}
+% =============================================================================
+
+\begin{enumerate}
+  \item \textbf{The concept is validated; the friction has moved.} With a
+        fluent sample, 100\% completion and SUS 85.4, the question is no
+        longer ``can they use it''. The two things that still failed are
+        \emph{recovering from unavailability} and \emph{understanding what the
+        app keeps} --- both outside the happy path, both inside this course's
+        subject matter.
+
+  \item \textbf{Unavailability is a flow state, not an edge case.} The single
+        most convergent result in the study, and the only one where four
+        participants each designed a different fix unprompted. A sold-out item
+        is not an error to be reported; it is a decision point that owes the
+        user information and an alternative.
+
+  \item \textbf{Privacy questions were specific, uniform, and answerable with
+        copy.} Not one of the four asks --- retention, third-party visibility,
+        location, profiling --- needed a new feature. This is the study's
+        cheapest high-impact finding and its clearest usable-privacy result:
+        \emph{a privacy screen that is correct but answers the wrong question
+        buys no trust.}
+
+  \item \textbf{Trust is architectural, not decorative.} Every participant's
+        condition was about where the credential lives, not about how the app
+        reassures them. The trustworthy design is the one that is never in a
+        position to lose the secret --- which is Adams \& Sasse's argument in
+        the participants' own words.
+
+  \item \textbf{The default was wrong, and only the pre-study questionnaire
+        caught it.} Nobody preferred the wallet the prototype defaulted to.
+        Task observation alone would have missed this entirely, because the
+        task script \emph{told} participants to use it --- measuring
+        compliance rather than behaviour.
+
+  \item \textbf{A high SUS with a homogeneous sample is a ceiling, not a
+        verdict.} The findings that survive are the ones that appeared
+        \emph{despite} an expert sample. What this study cannot tell you is
+        how the design performs for anyone outside it --- and that gap is the
+        most important output of the round.
+\end{enumerate}
+
+\begin{keybox}[title={Conclusion}]
+CanteenGo's core concept is validated by real users: every participant
+completed every task, the token-and-tracker feature directly answers the
+queue-and-wait uncertainty that all seven named as their biggest frustration,
+and the ordering flow itself needs no rework. The prototype was not, however,
+ready to be called \emph{usable} in the fullest sense at v1: it handled its
+happy path well and handled unavailability and data transparency poorly. v2
+addresses both with seventeen traceable changes. Whether those changes work is
+a question this round cannot answer --- it requires re-testing T3 and T6 with
+a sample that includes the users this one missed.
+\end{keybox}
+
+
+% =============================================================================
+\section{Recommendations}
+% =============================================================================
+
+\subsection*{Already implemented in v2}
+
+Grid-level sold-out status with notify-me and suggested alternatives; a
+hide-sold-out filter; UPI as the default with campus SSO login and no-storage
+microcopy; visible wallet balance and an explicit deduction receipt; Profile
+reordered with payment and privacy first; a privacy screen stating retention,
+third-party visibility, location and profiling; prep-time estimates before
+ordering; a prominent ready-for-pickup state; and discrete max-price filter
+chips.
+
+\subsection*{Not yet implemented: next design round}
+
+\begin{enumerate}
+  \item \textbf{Add a cancel window for a just-placed order.} C3 (``felt in
+        control / could undo'') is the second-lowest item at 3.71, with three
+        participants rating it 3/5. No participant raised this in free text,
+        so this is a flagged opportunity from the scale data, not a
+        demonstrated defect --- it should be validated before being built.
+  \item \textbf{Improve delete/clear iconography.} P4 noted the data-clearing
+        icon ``looked like a generic archive box rather than a direct
+        trash/delete action''.
+  \item \textbf{Show live stall busy-ness}, not just per-item prep time. P4
+        described ``sudden order bottlenecks right after major lectures
+        end'', which a static per-item estimate does not capture.
+\end{enumerate}
+
+\subsection*{Research recommendations, equally important}
+
+\begin{enumerate}\setcounter{enumi}{3}
+  \item \textbf{Moderate the next round.} Self-reported timing and error
+        counts were the largest source of noise in this study.
+  \item \textbf{Recruit beyond the peer group} --- at minimum two participants
+        with no prior food-app experience, one staff member, and one with a
+        stated accessibility need.
+  \item \textbf{Stop naming the payment method in T4.} Prescribing Campus
+        Wallet measured compliance, not preference.
+  \item \textbf{Re-test T3 and T6 specifically} against the v1 baselines (ease
+        4.14 and 4.00; 6 and 5 errors). If v2 does not move those numbers, the
+        redesign failed.
+\end{enumerate}
+
+
+% =============================================================================
+\section{Usable Security, Privacy and Accessibility}
+% =============================================================================
+
+\begin{itemize}
+  \item \textbf{Payment trust as architecture.} v2 leads with UPI redirect and
+        campus SSO, states plainly that no PIN, card number or CVV is stored,
+        and keeps the wallet as a secondary option with its balance visible up
+        front. This is a direct implementation of the seven conditional trust
+        answers, not an interpretation of them.
+
+  \item \textbf{Error prevention.} The confirm-before-pay modal is retained
+        and now names the amount, the method and the resulting wallet balance.
+        It remains confined to payment --- a costly, hard-to-reverse action
+        --- and is deliberately absent from cart actions to avoid confirmation
+        fatigue. P4 confirmed it is working as intended.
+
+  \item \textbf{Data transparency.} The Data \& Privacy screen now answers the
+        four questions participants actually asked: 90-day retention; the
+        stall sees only the token, items and pickup time; location is never
+        collected; and no spending profile is built or shared. ``Clear order
+        history'' is retained and ``Download my data'' was added.
+
+  \item \textbf{Accessibility, stated honestly.} This study produced
+        \textbf{no accessibility findings}, because all seven participants
+        reported no accessibility needs. No accessibility claim is made
+        anywhere in this report. WCAG 2.1 was applied proactively to the new
+        sold-out state (icon and text label rather than shading alone), and
+        recruiting participants with accessibility needs is the top priority
+        for round 2.
+\end{itemize}
+
+
+% =============================================================================
+\section{Limitations and Data Quality}
+\label{sec:limits}
+% =============================================================================
+
+Stated plainly, because several of these materially constrain what the numbers
+above can support.
+
+\subsection*{Sample limitations}
+
+\begin{itemize}
+  \item \textbf{n = 7}, the assignment minimum --- enough to surface recurring
+        usability problems, not enough for statistical inference. No
+        significance is claimed anywhere in this report.
+  \item \textbf{Convenience sampling from the researcher's peer group},
+        producing a homogeneous sample: all undergraduates aged 19--22, all
+        habitual food-delivery-app users, all self-rating app comfort 4--5/5.
+  \item \textbf{No staff, postgraduate, first-time-app-user or
+        accessibility-needs participants.} The high completion rate and SUS
+        should be read as ``this works for app-fluent frequent users'', which
+        is the population most predisposed to rate it well.
+\end{itemize}
+
+\subsection*{Measurement limitations}
+
+\begin{itemize}
+  \item \textbf{Self-reported timings}, not stopwatch-measured. One
+        participant reported 45 seconds for four consecutive tasks; another
+        reported 0 seconds for one task. Medians are reported alongside means
+        for this reason.
+  \item \textbf{Self-classified outcomes and error counts}, applied
+        inconsistently between participants.
+  \item \textbf{Near-endpoint-only SUS responding} by the two highest scorers:
+        P4 answered 1 or 5 on all ten items and P3 on nine of ten, which
+        inflates those scores and reduces the scale's discriminating power.
+  \item \textbf{Some responses describe an expected app rather than this
+        prototype}, and are excluded from behavioural claims while being
+        retained as expectation data.
+\end{itemize}
+
+\begin{keybox}[title={Data cleaning applied}]
+Free-text frequencies were normalised (``Everyday'' becomes 7). One
+participant's T4--T6 answers were offset by one field in the raw export and
+were re-matched to the sub-question each plainly answers, leaving two error
+counts absent --- recorded as 0, which makes the error totals a conservative
+lower bound rather than an inflated one. One blank outcome was recorded as
+Success on the evidence of the rest of that row, and one non-descriptive
+narrative field was recorded as ``no further detail recorded'' rather than
+reconstructed. \textbf{No response was discarded and no text was invented.}
+The unedited export is preserved at
+\texttt{research/raw\_form\_responses.csv} so any of these decisions can be
+checked independently.
+\end{keybox}
+
+\subsection*{Researcher position}
+
+Participants were recruited from the researcher's own peer group, which aids
+candour but risks acquiescence bias --- and six of seven scored the prototype
+80 or above on SUS.
+
+
+% =============================================================================
+\section{What Is Real in This Package}
+% =============================================================================
+
+\begin{center}
+\small
+\begin{tabular}{@{}R{7.2cm}R{7.0cm}@{}}
+\toprule
+\textbf{Component} & \textbf{Status} \\
+\midrule
+7 participants, task results, survey responses, quotes & \textbf{Real primary data}, collected 15 September 2026 \\
+Raw response export & Preserved unedited \\
+Statistics (\S6) & Computed by \texttt{analyze.py} from the raw CSVs \\
+Prototype v1 (tested) and v2 (revised) & Real, working, tested artifacts \\
+Protocol, research instrument, questionnaire & Original design work \\
+Secondary research sources (\S8) & Real, verifiable, published \\
+Themes, insights, recommendations & Interpretation of the real data, with evidence cited inline \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.4cm}
+\noindent To repeat this study: administer the questionnaire following the
+written protocol (with the round-2 changes in its \S8), replace the three
+\texttt{research/data\_*.csv} files in the same schema, re-run
+\texttt{python3 research/analyze.py}, and update \S6--\S7 and \S9--\S11 with
+the output.
+
+\end{document}

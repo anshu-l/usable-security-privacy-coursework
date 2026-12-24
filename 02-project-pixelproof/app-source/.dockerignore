@@ -1,0 +1,16 @@
+# Only server/Dockerfile builds from the repo root, and it needs server/, spec/ and deploy/.
+*
+!server/
+!spec/
+!deploy/
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.coverage
+**/*.db
+**/*.db-*
+**/.env
+**/.env.*
+deploy/docker/out/

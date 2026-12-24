@@ -1,0 +1,116 @@
+/*
+ * Base styles. Plain CSS files only: the CSP (style-src 'self') blocks inline styles.
+ * Verdict colours follow SPEC §4.2 rule 5: never green for "No signs"; always paired with
+ * an icon and text. All text/background pairs below meet WCAG 2.1 AA (4.5:1) or better.
+ */
+:root {
+  color-scheme: light;
+
+  --text: #1b1f24;
+  --text-muted: #4a5460; /* 7.9:1 on white */
+  --bg: #ffffff;
+  --surface: #f6f7f9;
+  --border: #c9cfd6;
+  --link: #1a4fb8; /* 7.0:1 on white */
+  --focus: #1a4fb8;
+
+  /* Verdicts: background / border / text */
+  --signs-bg: #fff4e0;
+  --signs-border: #b45309;
+  --signs-text: #6b3500; /* 8.9:1 on --signs-bg */
+  --cant-bg: #f1f3f5;
+  --cant-border: #5f6b7a;
+  --cant-text: #2b333d; /* 11.7:1 on --cant-bg */
+  --nosigns-bg: #eaf0f6;
+  --nosigns-border: #4a6078;
+  --nosigns-text: #203246; /* 11.6:1 on --nosigns-bg */
+
+  --radius: 10px;
+  --space: 1rem;
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font);
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+}
+
+/* Visible focus for keyboard users (SPEC §4.2 rule 6). */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: var(--space) calc(var(--space) * 1.5);
+  border-bottom: 1px solid var(--border);
+}
+
+.site-name {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.privacy-badge {
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.how-link {
+  margin-left: auto;
+}
+
+.page-main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: calc(var(--space) * 2) calc(var(--space) * 1.5);
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+.lab-notice {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--cant-border);
+  border-radius: var(--radius);
+  background: var(--cant-bg);
+  color: var(--cant-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

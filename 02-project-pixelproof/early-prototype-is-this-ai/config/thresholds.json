@@ -1,0 +1,8 @@
+{
+  "version": "2026-09-30-a",
+  "ai": 0.7,
+  "real": 0.3,
+  "maxModelSpread": 0.5,
+  "maxViewSpread": 0.35,
+  "reducedReliabilityMargin": 0.1
+}

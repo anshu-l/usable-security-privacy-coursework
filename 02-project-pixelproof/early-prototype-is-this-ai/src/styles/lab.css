@@ -1,0 +1,106 @@
+/* Researcher tools (lab.html). Plain CSS only (CSP style-src 'self'). */
+
+.page-wide {
+  max-width: 72rem;
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 1rem 0;
+  border-bottom: 2px solid var(--border);
+}
+
+.tab {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  background: var(--bg);
+  font-weight: 700;
+  border-color: var(--text-muted);
+}
+
+.lab-section {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.lab-section h2 {
+  margin-top: 0;
+  font-size: 1.15rem;
+}
+
+.button {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--link);
+  border-radius: 6px;
+  background: var(--link);
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:disabled {
+  background: var(--surface);
+  color: var(--text-muted);
+  border-color: var(--border);
+  cursor: progress;
+}
+
+.status {
+  min-height: 1.5em;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.hash {
+  word-break: break-all;
+  font-size: 0.8rem;
+}
+
+.ok {
+  color: #1d4d2b; /* text, not a verdict colour; always paired with words */
+}
+
+.bad {
+  color: #8a1c1c;
+}
+
+.result-json {
+  max-height: 28rem;
+  overflow: auto;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.result-json:empty {
+  display: none;
+}

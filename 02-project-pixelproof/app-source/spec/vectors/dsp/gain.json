@@ -1,0 +1,41 @@
+{
+ "doc": "Gain-search vector: slots c_s = step*(n_s + u_s + b_s/2), n_s = ((s*n_mult) mod n_mod) - n_off.",
+ "photo_id": "0123456789abcdef",
+ "delta": 14.0,
+ "gain": 0.83,
+ "effective_step": 11.62,
+ "n_mult": 37,
+ "n_mod": 61,
+ "n_off": 30,
+ "scores": [
+  {
+   "step": 11.62,
+   "score": 1.0
+  },
+  {
+   "step": 11.643239999999999,
+   "score": 0.9052091210735738
+  },
+  {
+   "step": 11.7362,
+   "score": -0.1600490248205761
+  },
+  {
+   "step": 14.0,
+   "score": 0.012650199287454296
+  },
+  {
+   "step": 12.0,
+   "score": -0.0315430413528047
+  },
+  {
+   "step": 16.0,
+   "score": -0.00573047806002352
+  },
+  {
+   "step": 20.0,
+   "score": -0.007399775486879954
+  }
+ ],
+ "expected_refined_peak": 11.627932166616633
+}

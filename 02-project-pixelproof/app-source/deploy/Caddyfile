@@ -1,0 +1,83 @@
+# PixelProof reverse proxy (docs/PRD.md sections 5 and 13).
+#
+# Caddy is the only listener on the VM. It terminates TLS with its internal CA,
+# caps request bodies, sets security headers and proxies /v1/* to uvicorn on
+# 127.0.0.1:8000. There is no access log: no `log` directive is set for the site,
+# so request lines (which would contain Photo IDs) are never written.
+#
+# PXP_HOST is the address phones use: a LAN IP (e.g. 10.0.0.5) or a hostname
+# (e.g. pixelproof.lan). It is set in /etc/caddy/caddy.env (see RUNBOOK.md).
+{
+	# Phones that connect to a bare IP send no SNI; serve the internal cert anyway.
+	default_sni {$PXP_HOST}
+	# No admin API on localhost:2019: anything that can reach it could load a new
+	# config (proxy anywhere, take over the TLS site). Change the config by
+	# restarting Caddy, not `caddy reload`.
+	admin off
+	# Offline VM: never try ACME or OCSP, and listen on 443 only (no :80 redirect).
+	ocsp_stapling off
+	skip_install_trust
+	auto_https disable_redirects
+
+	servers {
+		timeouts {
+			read_header 10s
+			read_body 10s
+			write 10s
+			idle 60s
+		}
+		protocols h1 h2
+	}
+
+	# Caddy's own runtime log only (no access log); warnings and errors.
+	log {
+		output stderr
+		level WARN
+	}
+}
+
+https://{$PXP_HOST} {
+	# Internal CA; the leaf gets an IP SAN when PXP_HOST is an IP.
+	tls internal
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		X-Frame-Options "DENY"
+		-Server
+	}
+
+	# Demo mail inbox (MOCK_MAIL=1 only): loopback only. The app refuses
+	# non-loopback callers too.
+	@devmail path /dev/mail /dev/mail/*
+	handle @devmail {
+		@remote not remote_ip 127.0.0.1/32 ::1/128
+		respond @remote 404
+		reverse_proxy 127.0.0.1:8000
+	}
+
+	# Signed APK and its checksum.
+	handle_path /download/* {
+		root * /srv/pixelproof/download
+		file_server
+	}
+
+	handle /v1/* {
+		request_body {
+			max_size 32KB
+		}
+		reverse_proxy 127.0.0.1:8000 {
+			# Caddy replaces any client-sent X-Forwarded-For with the real peer
+			# address; the app trusts it only because the peer is 127.0.0.1.
+			transport http {
+				dial_timeout 2s
+				response_header_timeout 10s
+			}
+		}
+	}
+
+	handle {
+		respond 404
+	}
+}

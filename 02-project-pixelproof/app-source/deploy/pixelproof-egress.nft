@@ -1,0 +1,25 @@
+# Egress allow-list for the registry's service user (deploy/RUNBOOK.md 4b).
+# Loaded by pixelproof-egress.service with `nft -f`. It only ever creates and
+# replaces its own table (the empty declaration makes the delete safe on first
+# load); it never flushes the ruleset, so ufw, Docker and other rules stay.
+#
+# The registry needs exactly: replies to Caddy (from 127.0.0.1:8000), DNS to
+# systemd-resolved's 127.0.0.53 stub, and TCP 587 for SMTP submission. Nothing
+# else on loopback: Caddy's admin API (localhost:2019) and other local services
+# stay unreachable even for code running as the service user. Direct DNS to
+# other servers is refused; queries through the stub still resolve, so DNS
+# tunnelling via the stub remains possible (see the runbook). Port 587 is open to
+# any IPv4 address because the mail provider's addresses change. IPv6 egress is
+# refused (the VM has no IPv6 route anyway).
+table inet pxp_egress
+delete table inet pxp_egress
+
+table inet pxp_egress {
+  chain out {
+    type filter hook output priority 0; policy accept;
+    meta skuid "pixelproof" oifname "lo" ip saddr 127.0.0.1 tcp sport 8000 accept
+    meta skuid "pixelproof" ip daddr 127.0.0.53 meta l4proto { tcp, udp } th dport 53 accept
+    meta skuid "pixelproof" meta nfproto ipv4 tcp dport 587 accept
+    meta skuid "pixelproof" counter reject
+  }
+}

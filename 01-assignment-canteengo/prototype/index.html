@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CanteenGo — Low-Fidelity Prototype v2</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="phone" id="phone">
+  <div class="statusbar"><span>9:41</span><span>CanteenGo Prototype v2</span></div>
+
+  <!-- LOGIN -->
+  <div class="screen active no-nav" id="screen-login">
+    <h1>CanteenGo</h1>
+    <p>Campus canteen ordering — skip the line, order ahead.</p>
+
+    <!-- v2: SSO promoted to primary path (Theme 3 — P2, P7 named institute
+         SSO as a precondition for trusting the app with payment) -->
+    <button class="btn" onclick="handleSSO()">Continue with Campus SSO</button>
+    <p class="trust-note">Signs you in through the university portal. CanteenGo
+      never sees your portal password. Data is stored on campus servers.</p>
+
+    <div class="divider"><span>or use a Student/Staff ID</span></div>
+
+    <div class="field">
+      <label for="loginId">Student / Staff ID</label>
+      <input type="text" id="loginId" placeholder="e.g. 21BCS045">
+    </div>
+    <div class="field">
+      <label for="loginPin">PIN (4 digits)</label>
+      <input type="password" id="loginPin" maxlength="4" placeholder="••••">
+      <div class="error-text" id="loginError">Please enter your ID and a 4-digit PIN.</div>
+    </div>
+    <button class="btn secondary" onclick="handleLogin()">Log In</button>
+    <button class="btn link" onclick="showScreen('home', true)">Continue as Guest</button>
+  </div>
+
+  <!-- HOME / BROWSE -->
+  <div class="screen" id="screen-home">
+    <div class="topbar">
+      <span class="title">CanteenGo</span>
+      <button class="icon-btn" onclick="showScreen('cart', true)">Cart<span class="badge" id="cartBadge" style="display:none">0</span></button>
+    </div>
+    <div class="search-row">
+      <input type="text" id="searchInput" placeholder="Search menu..." oninput="renderItems()">
+      <button class="filter-toggle" onclick="toggleFilterPanel()" title="Filter">Filter &#9660;</button>
+    </div>
+    <div class="filter-panel" id="filterPanel">
+      <label><input type="checkbox" id="vegOnly" onchange="renderItems()"> Vegetarian only</label>
+
+      <!-- v2: hide sold-out toggle (Theme 1 — P7 asked for exactly this) -->
+      <label><input type="checkbox" id="hideSoldOut" onchange="renderItems()"> Hide sold-out items</label>
+
+      <!-- v2: discrete max-price chips instead of a slider (Theme 6 — P3's
+           complaint was that a slider skipped ₹50 straight to ₹75) -->
+      <div class="chip-label">Max price</div>
+      <div class="chip-row" id="priceChips"></div>
+
+      <label>Sort by price:
+        <select id="sortSelect" onchange="renderItems()">
+          <option value="none">Default</option>
+          <option value="low">Low to High</option>
+          <option value="high">High to Low</option>
+        </select>
+      </label>
+    </div>
+    <div class="vendor-tabs" id="vendorTabs"></div>
+    <div class="item-grid" id="itemGrid"></div>
+  </div>
+
+  <!-- ITEM DETAIL -->
+  <div class="screen no-nav" id="screen-item">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title" id="itemVendorName">Item</span>
+    </div>
+    <div class="detail-img">IMG</div>
+    <h2 id="itemName"></h2>
+    <div class="veg-badge">VEG</div>
+    <p id="itemPrice" style="font-weight:700;"></p>
+    <!-- v2: prep time shown BEFORE adding to cart (Theme 5 — P7, P5, P2) -->
+    <div class="prep-line" id="itemPrep"></div>
+    <p id="itemDesc"></p>
+    <div class="allergen-tag" id="itemAllergens"></div>
+
+    <!-- v2: sold-out state now explains itself and offers a next action
+         (Theme 1 — P3 "the disabled msg should have a small written down
+         thing also"; P7 "no popup explanation or restock timer";
+         P4 "lacked a Suggest Similar or Notify when available affordance") -->
+    <div id="itemSoldOutBlock" style="display:none;">
+      <div class="soldout-panel">
+        <div class="soldout-panel-head"><span class="soldout-icon">&#10005;</span> Sold out for today</div>
+        <p class="soldout-panel-body">This stall expects it back <strong>tomorrow from 11:00 AM</strong>.
+          You can't order it right now.</p>
+        <button class="btn secondary" id="notifyBtn" onclick="toggleNotify()">Notify me when it's back</button>
+      </div>
+      <div class="section-label">Available now at this stall</div>
+      <div id="altItems" class="alt-list"></div>
+    </div>
+
+    <div id="itemAvailableBlock">
+      <div class="section-label">Quantity</div>
+      <div class="stepper">
+        <button onclick="changeDetailQty(-1)">&minus;</button>
+        <span class="qty" id="detailQty">1</span>
+        <button onclick="changeDetailQty(1)">+</button>
+      </div>
+      <button class="btn" id="addToCartBtn" onclick="addDetailToCart()">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <div class="screen" id="screen-cart">
+    <div class="topbar"><span class="title">Your Cart</span></div>
+    <div id="cartContent"></div>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div class="screen no-nav" id="screen-checkout">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title">Checkout</span>
+    </div>
+    <div class="section-label">Order Summary</div>
+    <div id="checkoutSummary"></div>
+    <div class="section-label">Pickup Time</div>
+    <div class="field">
+      <label><input type="radio" name="pickupTime" value="asap" checked> ASAP (<span id="checkoutEta">~15 min</span>)</label>
+    </div>
+    <div class="field">
+      <label><input type="radio" name="pickupTime" value="slot"> Choose a slot</label>
+      <select id="slotSelect">
+        <option>12:30 PM</option>
+        <option>12:45 PM</option>
+        <option>1:00 PM</option>
+        <option>1:15 PM</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="instructions">Special instructions (optional)</label>
+      <textarea id="instructions" rows="2" placeholder="e.g. no onions"></textarea>
+    </div>
+    <button class="btn" onclick="showScreen('payment')">Continue to Payment</button>
+  </div>
+
+  <!-- PAYMENT -->
+  <div class="screen no-nav" id="screen-payment">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title">Payment</span>
+    </div>
+    <div class="summary-row total"><span>Total to pay</span><span id="paymentTotal">₹0</span></div>
+
+    <!-- v2: UPI is first and default. 6 of 7 participants prefer UPI; none
+         preferred the wallet the v1 prototype defaulted to (Theme 3). -->
+    <div class="pay-option selected" data-method="upi" onclick="selectPayment('upi')">
+      <div class="pay-option-head"><span><input type="radio" name="payMethod" checked> UPI</span>
+        <span class="pay-tag">Most used</span></div>
+      <div class="microcopy">You'll be redirected to your UPI app to approve the payment.
+        CanteenGo never sees or stores your UPI PIN, card number or CVV.</div>
+    </div>
+
+    <div class="pay-option" data-method="wallet" onclick="selectPayment('wallet')">
+      <div class="pay-option-head"><span><input type="radio" name="payMethod"> Campus Wallet</span></div>
+      <!-- v2: balance + coverage shown without needing to select first
+           (Theme 3 — P2, P5, P7 all had to hunt for the balance) -->
+      <div class="wallet-line" id="walletLine">Balance ₹450</div>
+      <div class="microcopy">Pre-loaded from the Student Portal. Deducted immediately on confirmation.</div>
+    </div>
+
+    <div class="pay-option" data-method="cash" onclick="selectPayment('cash')">
+      <div class="pay-option-head"><span><input type="radio" name="payMethod"> Cash on Pickup</span></div>
+      <div class="microcopy">Pay at the counter when you collect. Nothing is stored.</div>
+    </div>
+
+    <div class="privacy-inline">
+      What happens to this order's data? <button class="btn link inline" onclick="showScreen('privacy', true)">Data &amp; Privacy &rsaquo;</button>
+    </div>
+
+    <button class="btn" onclick="openConfirmModal()">Pay &amp; Confirm Order</button>
+  </div>
+
+  <!-- CONFIRMATION -->
+  <div class="screen no-nav" id="screen-confirmation">
+    <div class="topbar"><span class="title">Order Placed</span></div>
+    <h2>Your order is confirmed</h2>
+    <div class="token-box">
+      <div style="font-size:11px;color:#444;">PICKUP TOKEN</div>
+      <div class="token-num" id="confTokenNum">#000</div>
+      <div style="font-size:12px;margin-top:6px;" id="confVendorCounter"></div>
+    </div>
+    <!-- v2: explicit deduction + resulting balance (Theme 3 — P7 found the
+         deduction confirmation "subtle") -->
+    <div class="pay-receipt" id="confReceipt"></div>
+    <p id="confEta"></p>
+    <button class="btn" onclick="showScreen('tracking', true)">Track Order</button>
+    <button class="btn secondary" onclick="showScreen('home', true)">Back to Home</button>
+  </div>
+
+  <!-- TRACKING / ORDERS -->
+  <div class="screen" id="screen-tracking">
+    <div class="topbar"><span class="title">Orders</span></div>
+    <div id="trackingContent"></div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="screen-profile">
+    <div class="topbar"><span class="title">Profile</span></div>
+    <p style="font-size:12px;color:#444;" id="profileAccountLine">Guest session</p>
+    <!-- v2: payment + privacy promoted to the top of the menu and given
+         icons (Theme 4 — P6 asked for exactly this ordering; P4 asked for
+         clearer icons; T6 was the slowest task in the study) -->
+    <div class="menu-list">
+      <div class="menu-item" onclick="showScreen('payments', true)">
+        <span class="mi-icon">&#128179;</span>
+        <span class="mi-text"><strong>Payment Methods &amp; Security</strong><small>UPI IDs, wallet, saved methods</small></span>
+        <span class="chev">&rsaquo;</span>
+      </div>
+      <div class="menu-item" onclick="showScreen('privacy', true)">
+        <span class="mi-icon">&#128274;</span>
+        <span class="mi-text"><strong>Data &amp; Privacy</strong><small>What's stored, for how long, who sees it</small></span>
+        <span class="chev">&rsaquo;</span>
+      </div>
+      <div class="menu-item" onclick="showScreen('tracking', true)">
+        <span class="mi-icon">&#128203;</span>
+        <span class="mi-text"><strong>Order History</strong><small>Past and active orders</small></span>
+        <span class="chev">&rsaquo;</span>
+      </div>
+      <div class="menu-item" onclick="handleLogout()">
+        <span class="mi-icon">&#8629;</span>
+        <span class="mi-text"><strong>Log Out</strong></span>
+        <span class="chev">&rsaquo;</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT METHODS & SECURITY -->
+  <div class="screen no-nav" id="screen-payments">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title">Payment Methods &amp; Security</span>
+    </div>
+    <div class="section-label">Saved methods</div>
+    <div class="saved-method">
+      <span><strong>UPI</strong><br><small id="savedUpiLine">student@upi</small></span>
+      <button class="danger-btn" onclick="removeUpi()">&#128465; Remove</button>
+    </div>
+    <div class="saved-method">
+      <span><strong>Campus Wallet</strong><br><small>Balance ₹<span id="savedWalletBal">450</span></small></span>
+      <span class="muted-tag">Managed in Student Portal</span>
+    </div>
+    <ul class="privacy-list">
+      <li><strong>No card numbers or CVV are stored.</strong> Card payments, if used, go through the gateway only.</li>
+      <li>UPI payments are approved in your own UPI app — CanteenGo never receives your PIN.</li>
+    </ul>
+    <button class="btn secondary" onclick="showScreen('privacy', true)">View Data &amp; Privacy &rsaquo;</button>
+  </div>
+
+  <!-- DATA & PRIVACY -->
+  <div class="screen no-nav" id="screen-privacy">
+    <div class="topbar">
+      <button class="back-btn" onclick="goBack()">&#8592;</button>
+      <span class="title">Data &amp; Privacy</span>
+    </div>
+    <!-- v2: rewritten to answer the four questions participants actually
+         asked (Theme 2). Every line below maps to a participant question. -->
+    <div class="section-label">How long we keep things</div>
+    <ul class="privacy-list">
+      <li><strong>Order history: 90 days</strong>, then permanently deleted. It is not carried over between semesters.</li>
+      <li><strong>Payment records: 90 days</strong> for refund and dispute handling, then deleted.</li>
+    </ul>
+
+    <div class="section-label">Who can see your orders</div>
+    <ul class="privacy-list">
+      <li>The <strong>stall preparing your order</strong> sees your token number, the items, and the pickup time — <strong>not</strong> your name, phone number, or any other order you've placed.</li>
+      <li><strong>Canteen vendors cannot see</strong> your transaction history or personal details.</li>
+      <li>Campus administrators can see anonymised totals only (e.g. "180 orders on Tuesday").</li>
+    </ul>
+
+    <div class="section-label">What we never collect</div>
+    <ul class="privacy-list">
+      <li><strong>Location is never collected</strong> — not in the background, and not at pickup.</li>
+      <li><strong>No spending profile is built</strong>, and nothing is sold or shared with advertisers.</li>
+      <li>No card number or CVV is ever stored.</li>
+    </ul>
+
+    <div class="section-label">Your controls</div>
+    <button class="btn secondary" onclick="clearHistory()">Clear Order History Now</button>
+    <button class="btn secondary" onclick="downloadData()">Download My Data</button>
+  </div>
+
+  <!-- Payment confirm modal -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-box">
+      <h2>Confirm &amp; Pay</h2>
+      <p id="modalText"></p>
+      <div class="modal-actions">
+        <button class="btn secondary" onclick="closeConfirmModal()">Cancel</button>
+        <button class="btn" onclick="confirmPayment()">Confirm &amp; Pay</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="bottom-nav" id="bottomNav">
+    <button class="nav-btn" data-tab="home" onclick="showScreen('home', true)"><span class="nav-icon">&#8962;</span>Home</button>
+    <button class="nav-btn" data-tab="cart" onclick="showScreen('cart', true)"><span class="nav-icon">&#128722;</span>Cart</button>
+    <button class="nav-btn" data-tab="tracking" onclick="showScreen('tracking', true)"><span class="nav-icon">&#9201;</span>Orders</button>
+    <button class="nav-btn" data-tab="profile" onclick="showScreen('profile', true)"><span class="nav-icon">&#9782;</span>Profile</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,378 @@
+<title>CanteenGo Usability Report</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --ink:#14181c; --ink-muted:#565f66; --line:#dcdfd9;
+  --accent:#2a3d66; --accent-soft:#e4e9f2; --amber:#a8671c; --amber-soft:#f4e6d3;
+  --green:#2e6b2e; --green-soft:#e3f0e0; --red:#a13d2f; --red-soft:#f5e2de;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#14171b; --surface:#1c2025; --ink:#eceef0; --ink-muted:#9aa3ab; --line:#33383e;
+    --accent:#8fa8dd; --accent-soft:#212a3c; --amber:#d99a4e; --amber-soft:#3a2c18;
+    --green:#8fce8a; --green-soft:#1c2b1c; --red:#e0998a; --red-soft:#33201c;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#14171b; --surface:#1c2025; --ink:#eceef0; --ink-muted:#9aa3ab; --line:#33383e;
+  --accent:#8fa8dd; --accent-soft:#212a3c; --amber:#d99a4e; --amber-soft:#3a2c18;
+  --green:#8fce8a; --green-soft:#1c2b1c; --red:#e0998a; --red-soft:#33201c;
+}
+*{box-sizing:border-box;}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",Arial,sans-serif;margin:0;padding-block:0;}
+a{color:var(--accent);}
+code{font-family:"IBM Plex Mono",monospace;font-size:0.92em;background:var(--accent-soft);padding:1px 5px;border-radius:3px;}
+
+.layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:40px;max-width:1180px;margin:0 auto;padding:0 20px;}
+.toc{position:sticky;top:24px;align-self:start;padding-block:40px 24px;display:flex;flex-direction:column;gap:2px;font-size:12.5px;}
+.toc a{display:block;color:var(--ink-muted);text-decoration:none;padding:5px 10px;border-radius:4px;border-left:2px solid transparent;}
+.toc a:hover{color:var(--ink);background:var(--accent-soft);}
+.toc .toc-label{font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--amber);margin:14px 10px 4px;}
+.toc .toc-label:first-child{margin-top:0;}
+
+main{padding-block:40px 60px;min-width:0;}
+
+.masthead{border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:34px;display:flex;flex-direction:column;gap:12px;}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);}
+h1{font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:clamp(30px,4.4vw,44px);margin:0;text-wrap:balance;}
+.sub{color:var(--ink-muted);font-size:16px;max-width:70ch;line-height:1.6;margin:0;}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-muted);}
+.meta-chip{border:1px solid var(--line);border-radius:3px;padding:3px 9px;background:var(--surface);}
+.meta-chip.real{border-color:var(--green);color:var(--green);}
+
+.link-tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px;}
+.link-card{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:12px 14px;text-decoration:none;display:flex;flex-direction:column;gap:3px;}
+.link-card:hover{border-color:var(--accent);}
+.link-card .lc-label{font-family:"IBM Plex Mono",monospace;font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--amber);}
+.link-card .lc-title{font-weight:600;font-size:13.5px;color:var(--ink);}
+
+section{margin-bottom:46px;}
+.sec-head{display:flex;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:16px;}
+.sec-num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--accent);}
+h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:23px;margin:0;}
+h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:17px;margin:22px 0 8px;}
+p{line-height:1.68;font-size:14.5px;max-width:72ch;}
+ul,ol{line-height:1.68;font-size:14.5px;max-width:72ch;padding-left:22px;}
+li{margin-bottom:6px;}
+
+.callout{background:var(--amber-soft);border:1px solid var(--amber);border-radius:6px;padding:12px 15px;font-size:13px;line-height:1.6;margin:16px 0;max-width:76ch;}
+.callout b{color:var(--amber);}
+.callout.good{background:var(--green-soft);border-color:var(--green);}
+.callout.good b{color:var(--green);}
+
+.stat-row{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0;}
+.stat-tile{
+  background:var(--surface); border:1px solid var(--line); border-radius:5px;
+  padding:12px 16px 10px; min-width:130px;
+  background-image: radial-gradient(circle at 0 50%, var(--bg) 6px, transparent 6.5px), radial-gradient(circle at 100% 50%, var(--bg) 6px, transparent 6.5px);
+}
+.stat-tile .st-val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:22px;font-variant-numeric:tabular-nums;}
+.stat-tile .st-lbl{font-size:11px;color:var(--ink-muted);margin-top:2px;}
+.stat-tile.warn .st-val{color:var(--red);}
+.stat-tile.good .st-val{color:var(--green);}
+
+table{border-collapse:collapse;width:100%;font-size:13px;margin:14px 0;}
+.table-wrap{overflow-x:auto;}
+th{text-align:left;font-family:"IBM Plex Mono",monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink-muted);border-bottom:2px solid var(--ink);padding:7px 10px;white-space:nowrap;}
+td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+tr:nth-child(even) td{background:var(--accent-soft);}
+td.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;}
+
+.quote{border-left:3px solid var(--accent);background:var(--accent-soft);padding:10px 14px;font-size:13.5px;font-style:italic;line-height:1.55;margin:14px 0;max-width:66ch;}
+.quote cite{display:block;font-style:normal;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-muted);margin-top:5px;}
+
+.theme-list{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.theme-item{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--surface);}
+.theme-item .ti-head{display:flex;align-items:center;gap:8px;margin-bottom:4px;flex-wrap:wrap;}
+.theme-item .ti-num{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent);}
+.theme-item .ti-title{font-weight:600;font-size:14px;}
+.theme-item .ti-prio{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:10px;text-transform:uppercase;padding:2px 7px;border-radius:9px;}
+.prio-high{background:var(--red-soft);color:var(--red);}
+.prio-med{background:var(--amber-soft);color:var(--amber);}
+.prio-low{background:var(--green-soft);color:var(--green);}
+.theme-item p{margin:4px 0 0;font-size:13px;}
+.freq{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:var(--ink-muted);}
+
+.rec-list{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.rec-item{display:flex;gap:12px;border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--surface);}
+.rec-item.done{border-left:4px solid var(--green);}
+.rec-item.next{border-left:4px solid var(--amber);}
+.rec-item .rnum{font-family:"Source Serif 4",serif;font-weight:700;font-size:20px;color:var(--accent);flex-shrink:0;width:26px;}
+.rec-item h4{margin:0 0 3px;font-size:14px;}
+.rec-item p{margin:0;font-size:13px;}
+
+footer{border-top:1px solid var(--line);padding-top:20px;margin-top:40px;font-size:12px;color:var(--ink-muted);line-height:1.6;}
+
+@media (max-width: 860px){
+  .layout{grid-template-columns:1fr;}
+  .toc{position:static;flex-direction:row;flex-wrap:wrap;padding-block:20px 0;gap:6px;}
+  .toc .toc-label{display:none;}
+  .toc a{border:1px solid var(--line);border-radius:14px;padding:4px 10px;}
+}
+</style>
+
+<div class="layout">
+  <nav class="toc">
+    <span class="toc-label">Report</span>
+    <a href="#overview">1 · Project details</a>
+    <a href="#prototype">2 · Prototype</a>
+    <a href="#protocol">3 · Protocol</a>
+    <span class="toc-label">Research</span>
+    <a href="#primary">4 · Primary method</a>
+    <a href="#participants">5 · Participants</a>
+    <a href="#quant">6 · Quant. results</a>
+    <a href="#qual">7 · Qual. findings</a>
+    <a href="#secondary">8 · Secondary research</a>
+    <span class="toc-label">Synthesis</span>
+    <a href="#analysis">9 · Problem → change</a>
+    <a href="#insights">10 · Insights</a>
+    <a href="#recs">11 · Recommendations</a>
+    <a href="#security">12 · Security &amp; privacy</a>
+    <a href="#limits">13 · Limitations</a>
+  </nav>
+
+  <main>
+    <div class="masthead">
+      <span class="eyebrow">CSE 347/547 · DES306/525 — Usable Security &amp; Privacy · Assignment I</span>
+      <h1>CanteenGo — Usability Study Report</h1>
+      <p class="sub">A usability study of CanteenGo, a mobile ordering app for a university campus canteen — tested with seven real participants, then redesigned around what they said.</p>
+      <div class="meta-row">
+        <span class="meta-chip">Individual project</span>
+        <span class="meta-chip real">7 real participants · 15 Sept 2026</span>
+        <span class="meta-chip">6 tasks · 12 secondary sources</span>
+        <span class="meta-chip real">17 prototype changes from findings</span>
+      </div>
+      <div class="link-tray">
+        <a class="link-card" href="https://claude.ai/code/artifact/6cfca620-dc1f-4fb5-b699-5bb48cd61e21" target="_blank" rel="noopener">
+          <span class="lc-label">Live artifact</span><span class="lc-title">Low-fidelity prototype →</span>
+        </a>
+        <a class="link-card" href="https://claude.ai/code/artifact/35ccb99c-a1f0-4f48-a225-d03911439c10" target="_blank" rel="noopener">
+          <span class="lc-label">Live artifact</span><span class="lc-title">Protocol / task-flow flowchart →</span>
+        </a>
+        <a class="link-card" href="https://claude.ai/code/artifact/6437dfc2-6021-4e1f-8e70-24c3d8320317" target="_blank" rel="noopener">
+          <span class="lc-label">Live artifact</span><span class="lc-title">Visual insight board →</span>
+        </a>
+      </div>
+    </div>
+
+    <section id="overview">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Project details</h2></div>
+      <p><strong>Product:</strong> CanteenGo, a mobile ordering app for a university food-court-style canteen with multiple vendor stalls (North Indian, South Indian, Chinese/Asian, café/bakery).</p>
+      <p><strong>Core problem, in participants' own words.</strong> All seven pre-study answers to "what frustrates you most about ordering food on campus today?" describe queueing and wait-time uncertainty:</p>
+      <div class="quote">"Rushing between breaks only to wait in line behind 20 people just to punch an order token."<cite>— P3, pre-study (D7)</cite></div>
+      <div class="quote">"Crowded pick-up counters where people shout token numbers over background noise."<cite>— P6, pre-study (D7)</cite></div>
+      <div class="stat-row">
+        <div class="stat-tile"><div class="st-val">7.9</div><div class="st-lbl">avg. canteen visits / week</div></div>
+        <div class="stat-tile"><div class="st-val">4.71</div><div class="st-lbl">avg. self-rated app comfort /5</div></div>
+        <div class="stat-tile"><div class="st-val">7 / 7</div><div class="st-lbl">already use food-delivery apps</div></div>
+      </div>
+      <p><strong>Why it matters:</strong> the average participant eats on campus more than once a day, so this is repeated friction, not occasional friction. Because this is a usable-security-and-privacy course, payment trust and data handling were treated as first-class usability concerns — and that is exactly where the study's two most durable findings landed.</p>
+    </section>
+
+    <section id="prototype">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Prototype</h2></div>
+      <p>A clickable, wireframe-style prototype in plain HTML/CSS/JavaScript — no framework, no backend. <strong>v1 is what the seven participants tested; v2 is the current prototype, revised because of what they said</strong> — seventeen changes, each traceable to a participant quote or a metric (§9).</p>
+      <p>Flow: <strong>Login (Campus SSO / ID+PIN / guest) → Browse, search, filter → Item detail → Cart → Checkout → Payment → Confirm modal → Order confirmation (token + receipt) → Live tracking (status + ready state) → Profile → Payment Methods &amp; Security / Data &amp; Privacy.</strong></p>
+      <div class="callout good"><b>Evidence cuts both ways.</b> v1's notes described its small cart stepper as a deliberate defect awaiting discovery. The cart task then scored a <strong>perfect 5.00/5 ease with zero errors across all seven participants</strong> — the best result in the study. There is no evidence for changing it, so it was left alone. Requests for "smooth animations" and haptics were also declined as out of scope for this fidelity.</div>
+      <p>v2 was verified end-to-end by an automated headless run covering all six task paths plus every new state — <strong>44 checks, all passing</strong>. Live in-browser testing was unavailable in the build environment.</p>
+    </section>
+
+    <section id="protocol">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Protocol design / task flow</h2></div>
+      <p>Full protocol: <code>protocol/study_protocol.md</code>; visual flowchart at the link above.</p>
+      <div class="table-wrap"><table>
+        <tr><th>Task</th><th>Question it answers</th><th>Round-1 result</th></tr>
+        <tr><td>T1</td><td>Can users find an item matching diet + price constraints?</td><td>100% clean, ease 4.86</td></tr>
+        <tr><td>T2</td><td>Is cart quantity control fast and error-free?</td><td>Best task — ease 5.00, 0 errors</td></tr>
+        <tr><td>T3</td><td>Do users notice and recover from an unavailable item?</td><td style="color:var(--red);font-weight:600;">Weakest — 6 errors, ease 4.14</td></tr>
+        <tr><td>T4</td><td>Is checkout clear enough to complete with confidence?</td><td>100% clean, but 3 flagged wallet confusion</td></tr>
+        <tr><td>T5</td><td>Does the app resolve queue-wait uncertainty?</td><td style="color:var(--green);font-weight:600;">Fastest median (11s)</td></tr>
+        <tr><td>T6</td><td>Can users find and control stored payment/order data?</td><td style="color:var(--red);font-weight:600;">Slowest (33.1s), lowest ease (4.00)</td></tr>
+      </table></div>
+    </section>
+
+    <section id="primary">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Primary research method</h2></div>
+      <p>A structured, task-based walkthrough of the prototype administered as a single online form: a ten-item background questionnaire, tasks T1–T6 (recording outcome, time, errors, description, ease rating and confusion per task), then the standard SUS, six custom trust/privacy items, and five open debrief questions.</p>
+      <div class="callout"><b>How this differed from the designed protocol.</b> The protocol specifies a moderated think-aloud with researcher-timed tasks; what ran was <strong>self-administered with self-reported measurements</strong>. So: times are estimates (one participant reported 45s for four consecutive tasks), error counts and outcome labels were self-classified and applied inconsistently, and several answers describe an app the participant <em>expected</em> rather than the prototype in front of them. The third is excluded from behavioural claims and kept as expectation data (§7, Theme 6).</div>
+      <p><strong>The most productive item in the instrument</strong> was the debrief question <em>"What is one thing you'd change first?"</em> — it produced four independent, non-overlapping design proposals for the same defect. The Likert items clustered in a narrow 3.43–4.71 band and would have supported almost nothing on their own.</p>
+    </section>
+
+    <section id="participants">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Participants</h2></div>
+      <p>Seven real participants, recruited by convenience sampling from the researcher's campus peer group. First names used with permission; no contact details or timestamps appear in any published artifact.</p>
+      <div class="table-wrap"><table>
+        <tr><th>ID</th><th>Name</th><th>Role</th><th>Visits/wk</th><th>App comfort</th><th>Payment</th><th>Privacy concern</th><th>SUS</th></tr>
+        <tr><td>P1</td><td>P1</td><td>4th-yr UG</td><td class="num">7</td><td class="num">5/5</td><td>UPI</td><td class="num">4/5</td><td class="num">62.5</td></tr>
+        <tr><td>P2</td><td>P2</td><td>2nd-yr UG</td><td class="num">8+</td><td class="num">5/5</td><td>UPI</td><td class="num">4/5</td><td class="num">82.5</td></tr>
+        <tr><td>P3</td><td>P3</td><td>4th-yr UG</td><td class="num">12</td><td class="num">5/5</td><td><strong>Cash</strong></td><td class="num">3/5</td><td class="num">97.5</td></tr>
+        <tr><td>P4</td><td>P4</td><td>4th-yr UG</td><td class="num">10</td><td class="num">5/5</td><td>UPI</td><td class="num">4/5</td><td class="num">100.0</td></tr>
+        <tr><td>P5</td><td>P5</td><td>3rd-yr UG</td><td class="num">6</td><td class="num">4/5</td><td>UPI</td><td class="num">3/5</td><td class="num">80.0</td></tr>
+        <tr><td>P6</td><td>P6</td><td>4th-yr UG (ECE)</td><td class="num">5</td><td class="num">5/5</td><td>UPI</td><td class="num">4/5</td><td class="num">90.0</td></tr>
+        <tr><td>P7</td><td>P7</td><td>4th-yr UG</td><td class="num">7</td><td class="num">4/5</td><td>UPI</td><td class="num">4/5</td><td class="num">85.0</td></tr>
+      </table></div>
+      <div class="callout"><b>This sample is homogeneous, and it shapes every number in §6.</b> All undergraduates aged 19–22, all habitual Swiggy/Zomato users, all rating app comfort 4–5/5. Six of seven prefer UPI and <strong>none prefers a campus wallet</strong> — the method v1 defaulted to. There are no staff, no postgraduates, no first-time app users, and <strong>no accessibility data at all</strong>.</div>
+    </section>
+
+    <section id="quant">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Quantitative results</h2></div>
+      <div class="stat-row">
+        <div class="stat-tile good"><div class="st-val">100%</div><div class="st-lbl">task completion, 0 failures</div></div>
+        <div class="stat-tile"><div class="st-val">88.1%</div><div class="st-lbl">clean success (no difficulty)</div></div>
+        <div class="stat-tile good"><div class="st-val">85.4</div><div class="st-lbl">mean SUS (SD 12.5) vs ≈68 benchmark</div></div>
+        <div class="stat-tile"><div class="st-val">4.57</div><div class="st-lbl">mean ease rating / 5</div></div>
+      </div>
+      <div class="table-wrap"><table>
+        <tr><th>Task</th><th>Clean success</th><th>Avg. time</th><th>Median</th><th>Errors</th><th>Avg. ease</th></tr>
+        <tr><td>T1 — Find veg item &lt;₹60</td><td class="num">100%</td><td class="num">22.4s</td><td class="num">19s</td><td class="num">3</td><td class="num">4.86</td></tr>
+        <tr><td>T2 — Add to cart, qty→2</td><td class="num">85.7%</td><td class="num">16.3s</td><td class="num">12s</td><td class="num">0</td><td class="num" style="color:var(--green);font-weight:600;">5.00</td></tr>
+        <tr><td>T3 — Sold-out recovery</td><td class="num" style="color:var(--red);font-weight:600;">71.4%</td><td class="num">26.9s</td><td class="num">26s</td><td class="num" style="color:var(--red);font-weight:600;">6</td><td class="num" style="color:var(--red);font-weight:600;">4.14</td></tr>
+        <tr><td>T4 — Checkout + confirm</td><td class="num">100%</td><td class="num">23.9s</td><td class="num">21s</td><td class="num">0</td><td class="num">4.71</td></tr>
+        <tr><td>T5 — Track order/token</td><td class="num">100%</td><td class="num">21.1s</td><td class="num" style="color:var(--green);font-weight:600;">11s</td><td class="num">4</td><td class="num">4.71</td></tr>
+        <tr><td>T6 — Find privacy controls</td><td class="num" style="color:var(--red);font-weight:600;">71.4%</td><td class="num" style="color:var(--red);font-weight:600;">33.1s</td><td class="num">30s</td><td class="num">5</td><td class="num" style="color:var(--red);font-weight:600;">4.00</td></tr>
+      </table></div>
+      <div class="table-wrap"><table>
+        <tr><th>Custom item (1–5 agreement)</th><th>Average</th></tr>
+        <tr><td>C4 — Order status/tracking was clear</td><td class="num" style="color:var(--green);font-weight:600;">4.71 (highest)</td></tr>
+        <tr><td>C6 — Comfortable using this daily</td><td class="num">4.43</td></tr>
+        <tr><td>C2 — Clear what happens next</td><td class="num">4.29</td></tr>
+        <tr><td>C1 — Trust this app with payment info</td><td class="num">4.14</td></tr>
+        <tr><td>C3 — Felt in control, could undo/cancel</td><td class="num">3.71</td></tr>
+        <tr><td>C5 — Understood what data is stored</td><td class="num" style="color:var(--red);font-weight:600;">3.43 (lowest)</td></tr>
+      </table></div>
+      <p><strong>Three things the headline numbers hide:</strong></p>
+      <ol>
+        <li><strong>T3 and T6 are weak on every measure at once</strong> — lowest clean success, highest errors, lowest ease and (for T6) slowest time. Simultaneous weakness across independent measures is what makes these trustworthy findings rather than noise.</li>
+        <li><strong>C5 is the only item nobody rated 5</strong>, and it stays low even for the two least privacy-concerned participants — so it measures the interface, not the audience.</li>
+        <li><strong>The C1 (4.14) vs C5 (3.43) gap</strong> is the most informative comparison in the dataset: participants will trust the app with a <em>transaction</em> while remaining unclear what it <em>retains</em>.</li>
+      </ol>
+    </section>
+
+    <section id="qual">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Qualitative findings</h2></div>
+      <div class="theme-list">
+        <div class="theme-item"><div class="ti-head"><span class="ti-num">THEME 1</span><span class="ti-title">Unavailability fails at the menu grid, not at the label</span><span class="ti-prio prio-high">Highest</span></div>
+          <p><span class="freq">6 of 7 participants · T3 produced the most errors of any task</span><br>You only discover an item is sold out <em>after</em> opening it, and the disabled control neither explains itself nor offers a next step. Four participants independently proposed four different fixes — a grid overlay, a "back tomorrow" banner, a restock notification, and a hide-sold-out toggle. <strong>All four were built.</strong></p></div>
+        <div class="theme-item"><div class="ti-head"><span class="ti-num">THEME 2</span><span class="ti-title">Every participant has a data question — all about retention and who else can see it</span><span class="ti-prio prio-high">High</span></div>
+          <p><span class="freq">7 of 7 · C5 = 3.43, the study's lowest item</span><br>Four distinct asks: how long is it kept (P6, P7), who else sees it — stall staff, vendors, admins (P3, P4, P5), is my location collected (P2), are you profiling my spending (P1). <strong>The v1 privacy screen answered none of them</strong> — it was a correct answer to a question nobody asked.</p></div>
+        <div class="theme-item"><div class="ti-head"><span class="ti-num">THEME 3</span><span class="ti-title">Payment trust is conditional and structural</span><span class="ti-prio prio-high">High</span></div>
+          <p><span class="freq">7 of 7 · C1 = 4.14, nobody below 4</span><br>All seven would trust the app, and all seven attached a condition about <em>architecture</em>: route through UPI or institute SSO, store no credentials. Meanwhile six of seven prefer UPI, one cash, and <strong>nobody prefers the campus wallet v1 defaulted to</strong>.</p></div>
+        <div class="theme-item"><div class="ti-head"><span class="ti-num">THEME 4</span><span class="ti-title">Privacy controls are hardest to find — and users look in "Order History" first</span><span class="ti-prio prio-med">Medium-high</span></div>
+          <p><span class="freq">6 of 7 · T6 slowest task, lowest ease</span><br>Three went to Order History first. P5 asked for settings to move "to a persistent bottom navigation bar" — which the prototype <em>already had</em>, meaning the entry point existed but didn't read as the place where payment and privacy live.</p></div>
+        <div class="theme-item"><div class="ti-head"><span class="ti-num">THEME 5</span><span class="ti-title">The token solves queue anxiety; users now want the estimate earlier</span><span class="ti-prio prio-low">Protect + extend</span></div>
+          <p><span class="freq">7 of 7 motivation · C4 = 4.71, highest item</span><br>Five named the token or tracker as what they liked most. But three want prep time <em>before</em> committing — the point at which it could change what they order. Honest counter-signal: P1 logged 2 errors on T5 and called it "a bit confusing to navigate".</p></div>
+        <div class="theme-item"><div class="ti-head"><span class="ti-num">THEME 6</span><span class="ti-title">Participants described features the prototype never had</span><span class="ti-prio prio-med">Method + design</span></div>
+          <p><span class="freq">5 of 7 · all are habitual Swiggy/Zomato users</span><br>A price slider, a bottom-sheet cart, haptics, restock timers. Both a methodological problem (excluded from behavioural claims) and a design finding: when five of seven describe a control that isn't there, the gap is evidence (Jakob's Law, §8).</p></div>
+      </div>
+      <div class="quote">"Discovering an item was sold out only after clicking into its detailed view."<cite>— P2, on what frustrated her most</cite></div>
+      <div class="quote">"The item card was still clickable even though the action button inside was disabled."<cite>— P6, task T3</cite></div>
+    </section>
+
+    <section id="secondary">
+      <div class="sec-head"><span class="sec-num">08</span><h2>Secondary research and literature review</h2></div>
+      <p>Two documents. <code>research/05_secondary_research.md</code> is the practitioner bibliography — twelve sources, each tied to one specific design decision:</p>
+      <ul>
+        <li><strong>Nielsen (1994)</strong>, 10 usability heuristics — why status visibility (T5) succeeds and the mute disabled state (T3) fails.</li>
+        <li><strong>Brooke (1996)</strong> &amp; <strong>Sauro (2011)</strong> — the SUS instrument and its ≈68 benchmark; also the basis for the ceiling-effect caution.</li>
+        <li><strong>Rudd, Stern &amp; Isensee (1996)</strong> — justifies the fidelity level and sets which v2 changes were in scope.</li>
+        <li><strong>Maister (1985)</strong>, psychology of waiting lines — why the tracker is the strongest result, and why prep time must move upstream.</li>
+        <li><strong>Adams &amp; Sasse (1999)</strong> — reframes seven conditional trust answers as a specification, not an objection.</li>
+        <li><strong>WCAG 2.1 (W3C, 2018)</strong> — applied <em>normatively</em> to the new sold-out state. <strong>No accessibility findings are claimed.</strong></li>
+        <li><strong>Taylor (2020)</strong> — campus mobile food-ordering adoption among students.</li>
+        <li><strong>Fogg (2003)</strong>, Prominence-Interpretation — why a working privacy screen still scored lowest.</li>
+        <li><strong>NN/g (2020)</strong>, confirmation dialogs — validates keeping the confirm-before-pay step.</li>
+        <li><strong>Norman (2013)</strong>, affordances &amp; signifiers — <em>added after the interviews</em>; the mechanism behind Theme 1.</li>
+        <li><strong>Jakob's Law</strong> — <em>added after the interviews</em>; explains Theme 6 and which expectations to adopt.</li>
+      </ul>
+      <p><code>research/06_literature_review.md</code> is a <strong>thematic literature review</strong>, gathered by web search for this revision, adding eleven further real sources across six themes — campus food-ordering adoption, the psychology and economics of queueing, usable security and mobile payment trust, data-retention transparency, food-app accessibility, and a correction to the SUS adjective-rating citation. It synthesises rather than lists: each theme compares multiple sources and states what they do for this study.</p>
+      <div class="callout"><b>Three results stand out.</b> A near-identical study — Ahmad Fakri, Ismail &amp; Mohd Lokman (2022), a Malaysian school-canteen ordering app tested with the same instrument design at 7× this sample — scored in the same high band (91% usability vs. this study's SUS 85.4), making these numbers plausible rather than suspicious. Rodriguez et al. (2024), auditing the Play Store, found retention-period opacity is the <em>industry norm</em> — CanteenGo v1's silence on retention was typical, not unusual, which reframes v2's fix as a differentiator. And Nair et al. (2023) documents accessibility failures specifically in Swiggy and Zomato — the two apps every participant in this sample already uses fluently — suggesting this study's accessibility gap has a structural cause, not just a sampling one.</div>
+    </section>
+
+    <section id="analysis">
+      <div class="sec-head"><span class="sec-num">09</span><h2>Analysis — problem → evidence → change</h2></div>
+      <p>Every row ends in a change that now exists in the prototype.</p>
+      <div class="table-wrap"><table>
+        <tr><th>User problem</th><th>Evidence from round 1</th><th>Change made in v2</th></tr>
+        <tr><td>Can't tell what's unavailable until too late</td><td>6 errors on T3; 6/7 described it</td><td>SOLD OUT ribbon with icon on the <strong>grid card</strong></td></tr>
+        <tr><td>Disabled control explains nothing</td><td>P3: "the disabled msg should have a small written down thing also"</td><td>Panel stating "sold out for today — back tomorrow"</td></tr>
+        <tr><td>Unavailability is a dead end</td><td>P4: "lacked a 'Suggest Similar' or 'Notify when available' affordance"</td><td>Notify-me + suggested in-stock alternatives</td></tr>
+        <tr><td>Sold-out clutter</td><td>P7: "toggle … to hide sold-out items entirely"</td><td>"Hide sold-out items" filter</td></tr>
+        <tr><td>Nobody uses the default payment method</td><td>6/7 prefer UPI, 1 cash, <strong>0 wallet</strong></td><td><strong>UPI first and default</strong>; wallet second</td></tr>
+        <tr><td>Hidden wallet balance</td><td>P2, P5, P7 all hunted for it</td><td>Balance + "covers this order" shown unselected</td></tr>
+        <tr><td>Subtle deduction</td><td>P7: "balance deduction confirmation was subtle"</td><td>Explicit receipt: amount deducted, resulting balance</td></tr>
+        <tr><td>Trust requires not storing credentials</td><td>All 7 trust answers conditional on SSO/UPI/no storage</td><td>Campus SSO login; UPI copy stating nothing is stored</td></tr>
+        <tr><td>Privacy controls hard to find</td><td>Slowest task (33.1s), lowest ease, 5/7 erred</td><td>Payment &amp; Privacy promoted to <strong>top</strong> of Profile, with icons</td></tr>
+        <tr><td>Users look in Order History</td><td>P2, P3, P7 all checked there first</td><td>Privacy link placed inside Order History</td></tr>
+        <tr><td>Retention and visibility unknown</td><td>7/7 asked a data question; C5 lowest item</td><td>90-day retention, what the stall sees, no location, no profiling</td></tr>
+        <tr><td>Prep time unknown before ordering</td><td>P7, P5, P2</td><td>Prep estimate on card, detail, cart and checkout</td></tr>
+        <tr><td>Noisy pickup counter</td><td>P6: "people shout token numbers over background noise"</td><td>Prominent "READY — collect at Counter N" banner</td></tr>
+        <tr><td>Price filtering expected</td><td>P3: the slider "skipped from ₹50 directly to ₹75"</td><td>Discrete max-price chips (can't skip a value)</td></tr>
+      </table></div>
+    </section>
+
+    <section id="insights">
+      <div class="sec-head"><span class="sec-num">10</span><h2>Insights &amp; conclusions</h2></div>
+      <ol>
+        <li><strong>The concept is validated; the friction has moved.</strong> With 100% completion and SUS 85.4, the question is no longer "can they use it". What still failed is recovering from unavailability and understanding what the app keeps — both off the happy path, both inside this course's subject matter.</li>
+        <li><strong>Unavailability is a flow state, not an edge case.</strong> The most convergent result in the study, and the only one where four participants each designed a different fix unprompted.</li>
+        <li><strong>Privacy questions were specific, uniform and answerable with copy.</strong> None of the four asks needed a new feature. A privacy screen that is correct but answers the wrong question buys no trust.</li>
+        <li><strong>Trust is architectural, not decorative.</strong> Every condition was about where the credential lives, not about how the app reassures you.</li>
+        <li><strong>The default was wrong, and only the pre-study questionnaire caught it.</strong> Task observation alone would have missed it, because the task script <em>told</em> participants to use the wallet — measuring compliance rather than behaviour.</li>
+        <li><strong>A high SUS with a homogeneous sample is a ceiling, not a verdict.</strong> The findings that survive are the ones that appeared <em>despite</em> an expert sample.</li>
+      </ol>
+      <p><strong>Conclusion.</strong> Every participant completed every task, and the token-and-tracker feature directly answers the queue uncertainty all seven named as their biggest frustration. But v1 handled its happy path well and handled unavailability and data transparency poorly. v2 addresses both with seventeen traceable changes. Whether those changes work is a question this round cannot answer — it requires re-testing T3 and T6 with a sample that includes the users this one missed.</p>
+    </section>
+
+    <section id="recs">
+      <div class="sec-head"><span class="sec-num">11</span><h2>Recommendations</h2></div>
+      <h3>Already implemented in v2</h3>
+      <p>Grid-level sold-out status with notify-me and alternatives; hide-sold-out filter; UPI default with SSO login and no-storage microcopy; visible wallet balance and explicit deduction receipt; Profile reordered with payment and privacy first; privacy screen stating retention, third-party visibility, location and profiling; prep-time estimates before ordering; prominent ready-for-pickup state; discrete max-price chips.</p>
+      <h3>Next design round</h3>
+      <div class="rec-list">
+        <div class="rec-item next"><span class="rnum">1</span><div><h4>Add a cancel window for a just-placed order</h4><p>C3 ("felt in control") is the second-lowest item at 3.71. No participant raised it in free text, so this is a flagged opportunity from scale data — validate before building.</p></div></div>
+        <div class="rec-item next"><span class="rnum">2</span><div><h4>Improve delete/clear iconography</h4><p>P4: the data-clearing icon "looked like a generic archive box rather than a direct trash/delete action".</p></div></div>
+        <div class="rec-item next"><span class="rnum">3</span><div><h4>Show live stall busy-ness</h4><p>P4 described "sudden order bottlenecks right after major lectures end" — a static per-item estimate does not capture this.</p></div></div>
+      </div>
+      <h3>Research recommendations — equally important</h3>
+      <div class="rec-list">
+        <div class="rec-item next"><span class="rnum">4</span><div><h4>Moderate the next round</h4><p>Self-reported timing and error counts were the largest source of noise in this study.</p></div></div>
+        <div class="rec-item next"><span class="rnum">5</span><div><h4>Recruit beyond the peer group</h4><p>At minimum: two participants with no prior food-app experience, one staff member, one with a stated accessibility need.</p></div></div>
+        <div class="rec-item next"><span class="rnum">6</span><div><h4>Stop naming the payment method in T4</h4><p>Prescribing Campus Wallet measured compliance, not preference.</p></div></div>
+        <div class="rec-item next"><span class="rnum">7</span><div><h4>Re-test T3 and T6 against the v1 baselines</h4><p>Ease 4.14 and 4.00; 6 and 5 errors. If v2 doesn't move those numbers, the redesign failed.</p></div></div>
+      </div>
+    </section>
+
+    <section id="security">
+      <div class="sec-head"><span class="sec-num">12</span><h2>Usable security, privacy &amp; accessibility</h2></div>
+      <ul>
+        <li><strong>Payment trust as architecture.</strong> v2 leads with UPI redirect and campus SSO, states plainly that no PIN, card number or CVV is stored, and keeps the wallet secondary with its balance visible up front — a direct implementation of the seven conditional trust answers.</li>
+        <li><strong>Error prevention.</strong> The confirm-before-pay modal is retained, now naming amount, method and resulting balance. It stays confined to payment and is deliberately absent from cart actions to avoid confirmation fatigue.</li>
+        <li><strong>Data transparency.</strong> The privacy screen now answers the four questions participants actually asked: 90-day retention; the stall sees only token, items and pickup time; location is never collected; no spending profile is built. "Download my data" added alongside "Clear order history".</li>
+        <li><strong>Accessibility — stated honestly.</strong> This study produced <strong>no accessibility findings</strong>, because all seven participants reported no accessibility needs. No accessibility claim is made anywhere in this report. WCAG 2.1 was applied proactively to the new sold-out state, and recruiting participants with accessibility needs is the top priority for round 2.</li>
+      </ul>
+    </section>
+
+    <section id="limits">
+      <div class="sec-head"><span class="sec-num">13</span><h2>Limitations &amp; data quality</h2></div>
+      <h3>Sample</h3>
+      <ul>
+        <li><strong>n = 7</strong>, the assignment minimum — enough to surface recurring problems, not enough for inference. No significance is claimed anywhere.</li>
+        <li><strong>Convenience sampling from the researcher's peer group</strong>: all undergraduates 19–22, all habitual food-app users, all app comfort 4–5/5.</li>
+        <li><strong>No staff, postgraduate, first-time-user or accessibility-needs participants.</strong></li>
+      </ul>
+      <h3>Measurement</h3>
+      <ul>
+        <li><strong>Self-reported timings</strong> (one participant reported 45s for four consecutive tasks; another 0s for one task). Medians reported alongside means for this reason.</li>
+        <li><strong>Self-classified outcomes and error counts</strong>, applied inconsistently between participants.</li>
+        <li><strong>Near-endpoint-only SUS responding</strong> by the two highest scorers — P4 answered 1 or 5 on all ten items, P3 on nine of ten — which inflates those scores and reduces the scale's discriminating power.</li>
+        <li><strong>Some responses describe an expected app</strong>, not this prototype — excluded from behavioural claims.</li>
+      </ul>
+      <div class="callout"><b>Data cleaning.</b> Every transformation is listed in <code>research/02_participants.md</code>. In summary: frequencies normalised ("Everyday" → 7); one participant's T4–T6 answers were offset by one field in the raw export and were re-matched to the sub-question each plainly answers, leaving two error counts absent (recorded as 0, making error totals a conservative lower bound); one blank outcome recorded as Success on the evidence of the rest of that row; one non-descriptive field recorded as "no further detail recorded". <strong>No response was discarded and no text was invented.</strong> The unedited export is preserved at <code>research/raw_form_responses.csv</code>.</div>
+      <p><strong>Researcher position.</strong> Participants were recruited from the researcher's own peer group, which aids candour but risks acquiescence bias — and six of seven scored the prototype 80+ on SUS.</p>
+    </section>
+
+    <footer>
+      CanteenGo Usability Study Report — CSE 347/547 · DES306/525, Assignment I. Based on 7 real participant sessions conducted 15 September 2026. Companion package: <code>prototype/</code>, <code>protocol/</code>, <code>research/</code>, <code>questionnaire/</code>, <code>miro/</code>, <code>explainer/</code>.
+    </footer>
+  </main>
+</div>
