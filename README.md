@@ -4,26 +4,10 @@ My coursework for Usable Security and Privacy at IIIT-Delhi, Semester 7, Monsoon
 Instructor: Dr. Arun Balaji Buduru.
 
 ## Result
+got 9 at 88.5
 
-| | Grade | Percentage |
-|---|---|---|
-| **My result** | **9** | **88.5%** |
-| Cutoff for the next grade | 10 | 89.5% |
 
 ## Topics covered
-
-Introduction to usable security, network authentication, usability studies,
-mental models, and user behavior analysis.
-
-## Assignment I: CanteenGo
-
-An individual usability study of a campus canteen app with seven participants,
-a clickable low-fidelity prototype, a study protocol and the analysis.
-
-- [Usability study report](01-assignment-canteengo/report/Usability_Study_Report.md)
-- [Prototype](01-assignment-canteengo/prototype)
-- [Project README](01-assignment-canteengo/README.md)
-
 ## Course project: PixelProof (Group 16)
 
 *Who protected this photo, and has it changed?* An Android app and server that
